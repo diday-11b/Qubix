@@ -2,6 +2,12 @@
 
 The project is maintained in `D:\QBIX`.
 
+## Hosting
+
+- Production site — https://qbix-pi.vercel.app
+- Repository — https://github.com/diday-11b/QBIX
+- Vercel builds the repository root on pushes to `main` and serves `frontend/dist/`.
+
 ## Folders
 
 - `frontend/` contains the pages, games, browser assets, authentication UI, frontend tests, and build scripts.
