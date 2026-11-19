@@ -20,7 +20,7 @@ git remote add origin YOUR_REPOSITORY_URL
 git push -u origin main
 ```
 
-No repository visibility is assumed. Choose private/public deliberately when creating it. Do not add the ignored `assets/supabase-config.js`, `.env` files, or Supabase `.temp` files.
+No repository visibility is assumed. Choose private/public deliberately when creating it. Do not add the ignored `frontend/assets/supabase-config.js`, `.env` files, or Supabase `.temp` files.
 
 ## 2. Import into Vercel
 
@@ -33,7 +33,7 @@ Import the pushed GitHub repository into the intended Vercel team/project. Use:
 | Node.js Version | 24.x |
 | Install Command | npm ci --ignore-scripts |
 | Build Command | npm run build |
-| Output Directory | dist |
+| Output Directory | frontend/dist |
 | Production Branch | main |
 
 These build/output settings are also recorded in `vercel.json`. Git pushes can use Vercel's normal Git deployment integration; the GitHub workflow validates source and the static build.
@@ -43,9 +43,9 @@ Before deploying, set both variables for the intended Preview and Production env
 - `SUPABASE_URL`: the existing project's HTTPS URL.
 - `SUPABASE_PUBLISHABLE_KEY`: its `sb_publishable_...` browser key.
 
-Set the same values for Development if using Vercel CLI locally. This build does not automatically read `.env` files. It reads process environment variables; local builds can reuse the existing ignored `assets/supabase-config.js`. A clean local/CI checkout can build local practice with account features disabled. Vercel builds fail clearly if the public configuration is missing, rather than publishing a broken login.
+Set the same values for Development if using Vercel CLI locally. This build does not automatically read `.env` files. It reads process environment variables; local builds can reuse the existing ignored `frontend/assets/supabase-config.js`. A clean local/CI checkout can build local practice with account features disabled. Vercel builds fail clearly if the public configuration is missing, rather than publishing a broken login.
 
-The browser receives these two public values. A service-role key, Supabase secret key, Google OAuth client secret, database password, or Vercel token must never be bundled in `dist/`.
+The browser receives these two public values. A service-role key, Supabase secret key, Google OAuth client secret, database password, or Vercel token must never be bundled in `frontend/dist/`.
 
 ## 3. Configure authentication for the actual domain
 
@@ -55,7 +55,7 @@ After the real Vercel/custom hostname is known, add that exact HTTPS origin as t
 - `/16._qbix_unified_sign_in_sign_up/code.html`
 - `/16._qbix_unified_sign_in_sign_up/code.html?mode=reset-password`
 
-Keep working local callbacks if local development is needed. Google sign-in also needs the Google provider enabled in Supabase, and its OAuth client credentials configured there. Google Cloud uses the Supabase provider callback `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`, not the application's callback. Follow `GOOGLE_AUTH_SETUP.md` using the actual domain.
+Keep working local callbacks if local development is needed. Google sign-in also needs the Google provider enabled in Supabase, and its OAuth client credentials configured there. Google Cloud uses the Supabase provider callback `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`, not the application's callback. Follow `frontend/GOOGLE_AUTH_SETUP.md` using the actual domain.
 
 No database migrations or remote auth/provider changes are run by the Vercel build.
 

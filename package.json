@@ -2,15 +2,18 @@
   "name": "qbix",
   "version": "1.0.0",
   "private": true,
-  "description": "QBIX static learning games and classroom tools",
+  "description": "QBIX frontend and Supabase backend",
   "engines": {
     "node": "24.x"
   },
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs",
-    "test": "node scripts/check.mjs",
-    "preview": "node scripts/preview.mjs",
-    "verify:build": "node scripts/verify-build.mjs"
+    "build": "npm run build --workspace frontend",
+    "check": "npm run check --workspace frontend",
+    "test": "npm run test --workspace frontend",
+    "preview": "npm run preview --workspace frontend",
+    "verify:build": "npm run verify:build --workspace frontend"
   }
 }

@@ -3,12 +3,14 @@
 .vercel/
 node_modules/
 dist/
+frontend/dist/
+frontend/node_modules/
 .env
 .env.*
 !.env.example
-assets/supabase-config.js
-supabase/
-tests/
+frontend/assets/supabase-config.js
+backend/
+frontend/tests/
 *.md
 *.log
 __pycache__/

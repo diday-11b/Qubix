@@ -1,5 +1,5 @@
 # Local credentials and environment files
-assets/supabase-config.js
+frontend/assets/supabase-config.js
 .env
 .env.*
 !.env.example
@@ -15,5 +15,5 @@ __pycache__/
 Thumbs.db
 .codex/
 .agents/
-supabase/.temp/
-supabase/.branches/
+backend/supabase/.temp/
+backend/supabase/.branches/

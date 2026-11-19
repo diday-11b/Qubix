@@ -18,5 +18,5 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
       - run: npm run check
-      - run: python tests/verify_navigation.py
+      - run: python frontend/tests/verify_navigation.py
       - run: npm run build

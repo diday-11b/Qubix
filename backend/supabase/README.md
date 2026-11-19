@@ -1,4 +1,4 @@
-# QB Interactive Learning Kits — Supabase setup
+# QBIX backend — Supabase setup
 
 This repository is a static HTML prototype. Supabase provides Auth and PostgreSQL data; it does not convert the site into a server-rendered app. Browser requests use a project URL and a **publishable** key, while PostgreSQL row-level security (RLS) enforces access. Never put a secret/service-role key in browser code.
 
@@ -6,12 +6,12 @@ This repository is a static HTML prototype. Supabase provides Auth and PostgreSQ
 
 1. Create a Supabase project in the Supabase dashboard. Keep the database password and secret keys private.
 2. Install the Supabase CLI using its [official instructions](https://supabase.com/docs/guides/cli), then run `supabase login`.
-3. From this repository folder, run `supabase link --project-ref YOUR_PROJECT_REF`.
+3. From the `backend/` folder, run `supabase link --project-ref YOUR_PROJECT_REF`.
 4. Start the local Supabase stack with `supabase start`, then run `supabase test db` against the local database before applying migrations remotely.
 5. Review the SQL migrations, then apply them to the linked project with `supabase db push`.
-6. In **Project Settings → API Keys**, copy the Project URL and publishable key. Create `assets/supabase-config.js` by copying `assets/supabase-config.example.js`; replace only the URL and publishable key. This local file is ignored by Git.
+6. In **Project Settings → API Keys**, copy the Project URL and publishable key. From the repository root, create `frontend/assets/supabase-config.js` by copying `frontend/assets/supabase-config.example.js`; replace only the URL and publishable key. This local file is ignored by Git.
 7. Ensure the browser can reach `https://unpkg.com/@supabase/supabase-js@2` (the pages load the SDK from the official documented browser distribution). Auth redirect URLs need to match the local and deployed origins in Supabase Auth settings.
-8. Serve this directory over HTTP (for example, `python -m http.server 8000`). The auth page supports email/password sign-in, student self-registration, password reset, and Google OAuth when enabled in Supabase Auth. Add the local callback URL shown in the auth page setup to Supabase Auth's redirect allow list.
+8. From the repository root, run `npm run build` followed by `npm run preview` to serve the frontend. The auth page supports email/password sign-in, student self-registration, password reset, and Google OAuth when enabled in Supabase Auth. Add the local callback URL shown in the auth page setup to Supabase Auth's redirect allow list.
 
 ## Data and roles
 
@@ -37,8 +37,8 @@ This repository is a static HTML prototype. Supabase provides Auth and PostgreSQ
 - `tests/game_engine.test.sql` — rolled-back fixtures for question validation, the 10-question picture rule, hidden answer keys, duplicate submissions, and server scoring for each player type.
 - `tests/question_sets.test.sql` — draft persistence, publishing, teacher isolation, playable-activity creation, and duplicate prevention.
 - `tests/media_management.test.sql` — media table/RPC grants, missing storage-reference rejection, and student upload denial.
-- `../assets/qb-supabase.js` — small browser client wrapper with sign-in, sign-out, session, and RLS-backed dashboard and catalog read methods.
-- `../assets/teacher-dashboard.js` — renders the teacher dashboard only from the `get_teacher_dashboard` database RPC. The RPC scopes every classroom and learner record to the authenticated teacher.
+- `../../frontend/assets/qbix-supabase.js` — small browser client wrapper with sign-in, sign-out, session, and RLS-backed dashboard and catalog read methods.
+- `../../frontend/assets/teacher-dashboard.js` — renders the teacher dashboard only from the `get_teacher_dashboard` database RPC. The RPC scopes every classroom and learner record to the authenticated teacher.
 - `migrations/20261025000600_teacher_dashboard.sql` — teacher-only dashboard summary (30-day activity window; configurable up to 90 days). Completion is distinct learner/assignment pairs completed in the window divided by current active assignment learner slots. “Needs practice” lists each learner's latest recorded completed score below 60 in that period.
 - `migrations/20261026000700_teacher_dashboard_recipient_scope.sql` — hardens assignment progress and activity summaries to count only current class members who were actual assignment recipients and completed the assigned activity.
 - `migrations/20261025000700_teacher_classroom_management.sql` — teacher-owned class create/edit, roster/history reads, removal, rotated invitation codes, and student-only code redemption. Class codes are 16-character random hex values; direct client reads cannot expose them.
@@ -52,10 +52,10 @@ This repository is a static HTML prototype. Supabase provides Auth and PostgreSQ
 - `migrations/20261026000300_rewards_achievements.sql` — admin-configurable reward rules, private reward ledger, idempotent stars and points for verified game/literacy completion, and one-time badge/sticker milestones at 1, 5, 10, and 25 completed activities.
 - `migrations/20261026000400_account_accessibility_preferences.sql` — authenticated, self-scoped account settings for language, sound, reduced motion, and higher contrast. Profile role and sign-in credentials remain outside the editable settings surface.
 - `tests/account_accessibility_preferences.test.sql` — default language, profile and preference persistence across reads, and role/preference ownership checks.
-- `../assets/qb-account-settings.js` and `../assets/qb-account-settings.css` — bilingual English/Khmer account settings with responsive, keyboard-accessible controls and an explicit save state.
-- `../assets/qb-accessibility.js` — applies saved motion, contrast, and game sound preferences to signed-in routes. The game library and literacy/reading screens continue to use actual published data and account language preferences.
-- Progress pages at `../15._qb_child_progress_learning_analytics/code.html`, `../14._qb_parent_dashboard_weekly_digest/code.html`, and `../09._qb_results_progress_analytics/code.html` use the shared live report. Attempts include all sessions started in the selected range; completed activities count completed rounds; answer accuracy includes saved answers even on unfinished rounds; score and time include completed rounds only. Skill labels require five answers, with strengths at 80%+ and practice below 60%. Activity suggestions are separate from completions.
-- `../assets/classroom-management.js` and `../assets/qb-child-dashboard.js` — teacher review-before-publish UI, class or multi-learner assignment, due dates and instructions, saved assignment state, result links, and assignment-aware child player links.
+- `../../frontend/assets/qbix-account-settings.js` and `../../frontend/assets/qbix-account-settings.css` — bilingual English/Khmer account settings with responsive, keyboard-accessible controls and an explicit save state.
+- `../../frontend/assets/qbix-accessibility.js` — applies saved motion, contrast, and game sound preferences to signed-in routes. The game library and literacy/reading screens continue to use actual published data and account language preferences.
+- Progress pages at `../../frontend/15._qbix_child_progress_learning_analytics/code.html`, `../../frontend/14._qbix_parent_dashboard_weekly_digest/code.html`, and `../../frontend/09._qbix_results_progress_analytics/code.html` use the shared live report. Attempts include all sessions started in the selected range; completed activities count completed rounds; answer accuracy includes saved answers even on unfinished rounds; score and time include completed rounds only. Skill labels require five answers, with strengths at 80%+ and practice below 60%. Activity suggestions are separate from completions.
+- `../../frontend/assets/classroom-management.js` and `../../frontend/assets/qbix-child-dashboard.js` — teacher review-before-publish UI, class or multi-learner assignment, due dates and instructions, saved assignment state, result links, and assignment-aware child player links.
 - `tests/classroom_management.test.sql` — database checks for private codes, owner-only class access, code joins without duplicate memberships, student-only assignment visibility, and roster removal.
 - `migrations/20261026000800_classroom_student_history_scope.sql` — scopes roster stats and history to current class members and matching assignment recipients; serializes per-teacher class-name duplicate checks during create and rename.
 - `tests/assignment_workflow.test.sql` — database checks for class/learner publishing, instructions, safe retries, saved progress, and teacher ownership.
@@ -64,16 +64,16 @@ This repository is a static HTML prototype. Supabase provides Auth and PostgreSQ
 - `tests/literacy_activities.test.sql` — catalog language visibility, hidden answer keys, server validation, duplicate answer rejection, and persistence of unfinished attempts.
 - `tests/reading_library.test.sql` — content and progress RLS, direct-write restrictions, and authorization for reading position updates.
 - `tests/rewards_achievements.test.sql` — completion rewards, rewards after an incorrect answer, persisted milestone progress, client-write denial, and duplicate completion protection.
-- `../assets/qb-progress-report.js` and `../assets/qb-progress-report.css` — shared, responsive progress UI with date ranges, category evidence, history, parent/teacher student selection, and learner suggestions.
-- The parent route at `../14._qb_parent_dashboard_weekly_digest/code.html` uses the same authorized report pipeline, defaults to a seven-day check-in, supports multiple linked children, and reads only earned rewards allowed by parent-child row policies. The SQL report tests cover linked, unlinked, and no-child parent states.
-- `../assets/qb-game-library.js` — database-backed search, filters, cards, loading/empty/error states, and player-route links.
-- `../literacy.html` and `../assets/qb-literacy.js` — student literacy activity browser, English/Khmer switch, interactive practice, recorded-audio playback when attached, and saved completion history. The literacy page keeps Luckiest Guy for Latin characters and uses Noto Sans Khmer for Khmer glyphs.
-- `../reading-library.html` and `../assets/qb-reading-library.js` — responsive book/worksheet library, page reader with server-saved resume position, optional narration, preview/print support, and download links shown only after an authorized stored PDF can be signed.
-- `../assets/qb-question-set-editor.js` and `../assets/qb-question-set-manager.js` — teacher-authorized editor and private question-set list.
-- `../media-library.html` and `../assets/qb-media-library.js` — reusable image/audio library with upload progress/retry, previews, browser recording, and Khmer/English metadata.
+- `../../frontend/assets/qbix-progress-report.js` and `../../frontend/assets/qbix-progress-report.css` — shared, responsive progress UI with date ranges, category evidence, history, parent/teacher student selection, and learner suggestions.
+- The parent route at `../../frontend/14._qbix_parent_dashboard_weekly_digest/code.html` uses the same authorized report pipeline, defaults to a seven-day check-in, supports multiple linked children, and reads only earned rewards allowed by parent-child row policies. The SQL report tests cover linked, unlinked, and no-child parent states.
+- `../../frontend/assets/qbix-game-library.js` — database-backed search, filters, cards, loading/empty/error states, and player-route links.
+- `../../frontend/literacy.html` and `../../frontend/assets/qbix-literacy.js` — student literacy activity browser, English/Khmer switch, interactive practice, recorded-audio playback when attached, and saved completion history. The literacy page keeps Luckiest Guy for Latin characters and uses Noto Sans Khmer for Khmer glyphs.
+- `../../frontend/reading-library.html` and `../../frontend/assets/qbix-reading-library.js` — responsive book/worksheet library, page reader with server-saved resume position, optional narration, preview/print support, and download links shown only after an authorized stored PDF can be signed.
+- `../../frontend/assets/qbix-question-set-editor.js` and `../../frontend/assets/qbix-question-set-manager.js` — teacher-authorized editor and private question-set list.
+- `../../frontend/media-library.html` and `../../frontend/assets/qbix-media-library.js` — reusable image/audio library with upload progress/retry, previews, browser recording, and Khmer/English metadata.
 - The media library also accepts PDF worksheet files and book/worksheet images. Book page text is stored in `digital_books` and `book_pages`; a book or worksheet becomes visible only after its metadata is published and references files owned by that same teacher.
-- `../game-player.html` and `../assets/qb-game-engine.js` — one responsive student player for picture guessing, multiple choice, matching pairs, and flashcards.
-- `../assets/supabase-config.example.js` — safe local configuration template.
+- `../../frontend/game-player.html` and `../../frontend/assets/qbix-game-engine.js` — one responsive student player for picture guessing, multiple choice, matching pairs, and flashcards.
+- `../../frontend/assets/supabase-config.example.js` — safe local configuration template.
 
 No live Supabase project is currently linked to this checkout. Applying the migration, creating test users, and checking actual cross-account results require the project to be configured first.
 
