@@ -5,7 +5,7 @@ import {gameHref} from './question-selection.js?v=11';
 import {readSettings,saveSettings,changeSetting,validateSettings,describeSettings} from './settings-state.js?v=11';
 export function renderSettings(root,game,selection){
  const schema=game.settings;
- document.title=schema.title+' — QB Interactive Learning Kits';
+ document.title=schema.title+' — QBIX';
  applyGameStyles(game);
  root.classList.add('game-introduction','game-configuration');root.dataset.game=game.slug;
  const steps=journey(selection,true);steps.querySelector('[aria-current="step"]').href='#game-settings';

@@ -2,11 +2,11 @@ import {element,link,applyGameStyles} from './dom.js?v=11';
 import {journey,selectedSet} from './navigation.js?v=11';
 import {gameHref} from './question-selection.js?v=11';
 export function renderIntroduction(root,game,selection) {
- document.title=game.introductionTitle+' — QB Interactive Learning Kits';
+ document.title=game.introductionTitle+' — QBIX';
  applyGameStyles(game);
  root.replaceChildren(journey(selection,true));root.classList.add('game-introduction');root.dataset.game=game.slug;
  const hero=element('header','game-intro-heading');hero.id='game-introduction';
- hero.append(element('span','qb-badge','QB Interactive Learning Kits · Learn through play'),element('h1','',game.introductionTitle),element('p','game-intro-lead',game.lead));
+ hero.append(element('span','qb-badge','QBIX · Learn through play'),element('h1','',game.introductionTitle),element('p','game-intro-lead',game.lead));
  const image=element('img','game-hero-art');image.src=game.hero;image.alt=game.heroAlt;image.width=1000;image.height=450;image.decoding='async';
  const panel=element('section','game-welcome');panel.setAttribute('aria-labelledby','welcome-title');
  const title=element('h2','','Meet your next learning adventure');title.id='welcome-title';panel.append(title,element('p','',game.introduction));

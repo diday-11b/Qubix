@@ -27,7 +27,7 @@ export function filterGames(items,{search='',view='all',language=''}={}) {
  return items.filter(game => (!term || [game.title,game.description,game.category,game.language==='dual'?'English Khmer bilingual':'English'].join(' ').toLocaleLowerCase().includes(term)) && (view==='all' || (view==='literacy'?literacy.has(game.category):!literacy.has(game.category))) && (!language || game.language===language || game.language==='dual'));
 }
 export function renderCatalog(root,selection) {
- document.title='Choose a Game — QB Interactive Learning Kits';
+ document.title='Choose a Game — QBIX';
  root.replaceChildren(journey(selection));
  const heading=element('header','page-title');heading.append(element('h1','','Choose a Game!'),element('p','subtitle','Pick your next learning adventure'));root.append(heading,selectedSet(selection));
  const searchRow=element('div','search-row');

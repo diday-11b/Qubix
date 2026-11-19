@@ -1,6 +1,6 @@
 # Rabbit Racing
 
-Standalone game in the original QB Interactive Learning Kits project. Open `/games/rabbit-racing/` or choose Rabbit Racing in either Games to Explore listing.
+Standalone game in the original QBIX project. Open `/games/rabbit-racing/` or choose Rabbit Racing in either Games to Explore listing.
 
 ## Files
 

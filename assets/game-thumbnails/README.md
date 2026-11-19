@@ -1,7 +1,7 @@
 # Replace game thumbnails
 
 1. Put your PNG, JPG, WebP, or SVG image in this folder.
-2. Open `../qb-game-thumbnails.js` and change the path for the matching game.
+2. Open `../qbix-game-thumbnails.js` and change the path for the matching game.
 3. Refresh Choose a Game. If the old image remains, press Ctrl+F5.
 
 Example:

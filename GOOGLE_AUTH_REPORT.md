@@ -11,10 +11,10 @@ The new common `QBAuthFlow` resolves both Google and password-auth destinations 
 Expected flow: Google button → Supabase → Google → hosted Supabase callback → same-origin `/auth/callback.html` → verified user → database profile → display-name completion if needed → role-appropriate destination. The `next` hint is a finite allowlisted value held in tab-local sessionStorage for 15 minutes; the OAuth app redirect URL itself stays exact. A blocked storage API safely falls back to the role default.
 
 ## Created files
-- `assets/qb-auth-flow.js`: shared Google start, duplicate-start protection, bounded waits, role destination map, verified profile resolution and safe error messages.
-- `assets/qb-auth-callback.js`: callback orchestration, token/query cleanup, single navigation and retry state.
-- `assets/qb-auth-onboarding.js`: authenticated existing-profile display-name update and sign-out; no browser profile insertion or role selection.
-- `assets/qb-auth-callback.css`: responsive accessible callback/onboarding UI.
+- `assets/qbix-auth-flow.js`: shared Google start, duplicate-start protection, bounded waits, role destination map, verified profile resolution and safe error messages.
+- `assets/qbix-auth-callback.js`: callback orchestration, token/query cleanup, single navigation and retry state.
+- `assets/qbix-auth-onboarding.js`: authenticated existing-profile display-name update and sign-out; no browser profile insertion or role selection.
+- `assets/qbix-auth-callback.css`: responsive accessible callback/onboarding UI.
 - `auth/callback.html`: dedicated OAuth completion route.
 - `auth/onboarding.html`: minimal profile completion route.
 - `tests/google-auth.test.cjs`: 17 mocked regression/security/lifecycle tests.
@@ -22,36 +22,36 @@ Expected flow: Google button → Supabase → Google → hosted Supabase callbac
 - `GOOGLE_AUTH_REPORT.md`: this report.
 
 ## Modified files
-- `assets/qb-supabase.js`: duplicate-client guard, explicit existing implicit mode, Google same-origin callback restriction/minimum identity scopes, verified-user/profile-update/auth-subscription helpers.
-- `assets/qb-auth-ui.js`: centralized post-login routing, shared Google handler, loading/retry states, email/Google concurrency guard, logout/password-recovery events and recovery after blocked navigation.
-- `16._qb_unified_sign_in_sign_up/code.html`: shared flow script, pinned verified Supabase browser SDK 2.118.0, mascot, responsive close button and OAuth disabled-state styling; existing email fields, password toggle and reset controls retained.
+- `assets/qbix-supabase.js`: duplicate-client guard, explicit existing implicit mode, Google same-origin callback restriction/minimum identity scopes, verified-user/profile-update/auth-subscription helpers.
+- `assets/qbix-auth-ui.js`: centralized post-login routing, shared Google handler, loading/retry states, email/Google concurrency guard, logout/password-recovery events and recovery after blocked navigation.
+- `16._qbix_unified_sign_in_sign_up/code.html`: shared flow script, pinned verified Supabase browser SDK 2.118.0, mascot, responsive close button and OAuth disabled-state styling; existing email fields, password toggle and reset controls retained.
 - The existing HTML consumers listed below only received a shared-client cache-version update; new auth pages are listed separately above.
 
 - `game-player.html`
 - `literacy.html`
 - `media-library.html`
 - `reading-library.html`
-- `02._qb_explore_games_catalog/code.html`
-- `04._qb_teacher_dashboard/code.html`
-- `05._qb_question_sets_manager/code.html`
-- `06._qb_create_edit_question_set/code.html`
-- `07._qb_game_library_arena_selection/code.html`
-- `08._qb_play_game_setup_live_host_lobby/code.html`
-- `09._qb_results_progress_analytics/code.html`
-- `10._qb_student_welcome_pin_entry/code.html`
-- `14._qb_parent_dashboard_weekly_digest/code.html`
-- `15._qb_child_progress_learning_analytics/code.html`
-- `17._qb_classroom_student_roster_manager/code.html`
-- `18._qb_user_profile_system_preferences/code.html`
-- `20._qb_teacher_classroom_utility_suite/code.html`
-- `qb_student_game_hub_rewards_arena/code.html`
+- `02._qbix_explore_games_catalog/code.html`
+- `04._qbix_teacher_dashboard/code.html`
+- `05._qbix_question_sets_manager/code.html`
+- `06._qbix_create_edit_question_set/code.html`
+- `07._qbix_game_library_arena_selection/code.html`
+- `08._qbix_play_game_setup_live_host_lobby/code.html`
+- `09._qbix_results_progress_analytics/code.html`
+- `10._qbix_student_welcome_pin_entry/code.html`
+- `14._qbix_parent_dashboard_weekly_digest/code.html`
+- `15._qbix_child_progress_learning_analytics/code.html`
+- `17._qbix_classroom_student_roster_manager/code.html`
+- `18._qbix_user_profile_system_preferences/code.html`
+- `20._qbix_teacher_classroom_utility_suite/code.html`
+- `qbix_student_game_hub_rewards_arena/code.html`
 
 No files were deleted. No production deployment, data mutation, provider modification, secret creation or schema migration was performed.
 
 ## Google Cloud and Supabase setup
 See `GOOGLE_AUTH_SETUP.md` for the full checklist.
 
-- Google application type: Web application; client name: QB Interactive Learning Kits Web.
+- Google application type: Web application; client name: QBIX Web.
 - Local JavaScript origin: `http://127.0.0.1:8000` (no path).
 - Google authorized redirect URI: `https://xsrymntpmenpruitvqqs.supabase.co/auth/v1/callback`.
 - Supabase app redirect allowlist: `http://127.0.0.1:8000/auth/callback.html`, plus existing email-confirmation/password-recovery routes.
@@ -68,7 +68,7 @@ Live read-only probes: Google provider disabled; email enabled. Anonymous profil
 Credential-pattern scan: no detected sb_secret, Google OAuth client secret, or decoded service_role JWT in scanned browser JS/HTML/JSON. The existing Supabase publishable key is intentionally public; it is not a privileged credential. Pattern scanning is not a complete secret-audit guarantee.
 
 ## Duplicate audit
-Exactly one actual Supabase `createClient` implementation remains (`qb-supabase.js`) and one SDK `auth.signInWithOAuth` call. Login/signup use one handler and the same callback. Existing session-aware account/classroom/live/progress handlers were retained; they have different protected data responsibilities and were not blindly deleted. The new verified routing replaces the duplicate role routing previously in auth UI.
+Exactly one actual Supabase `createClient` implementation remains (`qbix-supabase.js`) and one SDK `auth.signInWithOAuth` call. Login/signup use one handler and the same callback. Existing session-aware account/classroom/live/progress handlers were retained; they have different protected data responsibilities and were not blindly deleted. The new verified routing replaces the duplicate role routing previously in auth UI.
 
 ## Test evidence
 PASS: `node --test tests/google-auth.test.cjs` — 17 mocked tests. Covers same-origin callback, finite redirect map, no metadata-based privilege, verified identity lookup, existing/default/missing profiles, duplicate Google starts, retry after failure, email API contracts, one client, callback cancellation, expired session, URL cleanup and one callback navigation. These tests do NOT authenticate a real account or prove database/deployed/mobile behavior.

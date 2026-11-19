@@ -6,7 +6,7 @@ export async function verifyBuild(output) {
   async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){const name=path.join(dir,e.name);if(e.isDirectory())await walk(name);else files.push(name);}}
   await walk(root);
   const available=new Set(files.map(f=>path.relative(root,f).split(path.sep).join('/')));
-  const required=['index.html','01._qb_public_homepage/code.html','02._qb_explore_games_catalog/code.html','03._qb_game_details_ship_battle/code.html','16._qb_unified_sign_in_sign_up/code.html','auth/callback.html','auth/onboarding.html','games/rabbit-racing/index.html','games/rabbit-racing/app.js','assets/qb-adventure-setup.js','assets/brand/qb-lion-mark.svg','assets/supabase-config.js'];
+  const required=['index.html','01._qbix_public_homepage/code.html','02._qbix_explore_games_catalog/code.html','03._qbix_game_details_ship_battle/code.html','16._qbix_unified_sign_in_sign_up/code.html','auth/callback.html','auth/onboarding.html','games/rabbit-racing/index.html','games/rabbit-racing/app.js','assets/qbix-adventure-setup.js','assets/brand/qbix-lion-mark.svg','assets/supabase-config.js'];
   const failures=required.filter(f=>!available.has(f)).map(f=>'Missing entry: '+f);
   for(const file of available)if(/(^|\/)(?:\.env[^/]*|supabase|tests|scripts|\.git)(\/|$)|\.(?:sql|md|log)$/i.test(file))failures.push('Non-public file in output: '+file);
   function reference(ref,owner){

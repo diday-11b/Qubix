@@ -1,10 +1,10 @@
 # Ocean Word Adventure: audit and implementation plan
 
 ## Existing architecture
-- Static HTML/CSS/JavaScript; target route: `03._qb_game_details_ship_battle/code.html`.
+- Static HTML/CSS/JavaScript; target route: `03._qbix_game_details_ship_battle/code.html`.
 - Shared lion-logo header and common learning-flow styles already exist.
 - Current detail renderer provides short practice rounds; it does not satisfy the ocean-game specification.
-- `qb-supabase.js` already exposes startGameSession, submitGameAnswer, finishGameSession, restartGameSession, and getQuestionSet. Reuse authorized session RPCs; do not write arbitrary client scores to tables.
+- `qbix-supabase.js` already exposes startGameSession, submitGameAnswer, finishGameSession, restartGameSession, and getQuestionSet. Reuse authorized session RPCs; do not write arbitrary client scores to tables.
 - Existing game engine demonstrates session question payload and answer submission contracts.
 
 ## Implementation

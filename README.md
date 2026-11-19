@@ -1,4 +1,4 @@
-# QB Interactive Learning Kits
+# QBIX
 
 Static HTML, CSS, and JavaScript learning games and classroom pages. This is the original site. It does not need React, Next.js, or a frontend dependency install.
 
@@ -18,7 +18,7 @@ The built-site preview runs at `http://127.0.0.1:8002`. The existing source prev
 
 ## Hosting
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for Git and Vercel setup. `vercel.json` uses `npm run build` and serves only `dist/`. Existing `.html` URLs, game folders, and authentication callbacks remain intact.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Git and Vercel setup. `vercel.json` uses `npm run build` and serves only `dist/`. Branded filenames and page folders use QBIX. Compatibility routes in `vercel.json` support existing links and authentication callback URLs. The local built-site preview applies these routes too.
 
 Only browser-safe Supabase values are generated into the hosted site. The local `assets/supabase-config.js`, environment files, logs, generated output, and Supabase runtime metadata are ignored by Git. SQL migrations remain source-controlled but are not copied to the hosted output.
 

@@ -1,11 +1,11 @@
 # Ocean Word Adventure verification — 4 November 2026
 
-Scope: original project only, D:\QB Interactive Learning Kits\QB Interactive Learning Kits. The new D:\qb-interactive-learning-kits project was not edited.
+Scope: original project only, D:\QBIX\QBIX. The new D:\qb-interactive-learning-kits project was not edited.
 
 Changed game files:
 - assets/ocean-adventure.js
 - assets/ocean-adventure.css
-- 03._qb_game_details_ship_battle/code.html (asset cache versions)
+- 03._qbix_game_details_ship_battle/code.html (asset cache versions)
 
 Changes: pausable feedback timers and ship animation; phase-aware controls that keep correct answers locked after resume; immediate star HUD updates; exit/pagehide cancellation; Challenge locks Hard; full settings summary includes order, sound, and appearance; selected questionSet preserved in game-library actions; visible local-bank/difficulty/account limitations on every screen. Existing ocean artwork, celebration, shared branding, font, header and footer retained.
 

@@ -10,7 +10,7 @@ Set an actual commit identity locally before the first commit (a GitHub noreply 
 git config user.name "YOUR NAME"
 git config user.email "YOUR VERIFIED OR NOREPLY EMAIL"
 git status --short
-git commit -m "Prepare QB learning site for Vercel"
+git commit -m "Prepare QBIX site for Vercel"
 ```
 
 Create an empty GitHub repository, copy its exact URL, then:
@@ -52,8 +52,8 @@ The browser receives these two public values. A service-role key, Supabase secre
 After the real Vercel/custom hostname is known, add that exact HTTPS origin as the Supabase Auth Site URL and allow these application callbacks on that origin:
 
 - `/auth/callback.html`
-- `/16._qb_unified_sign_in_sign_up/code.html`
-- `/16._qb_unified_sign_in_sign_up/code.html?mode=reset-password`
+- `/16._qbix_unified_sign_in_sign_up/code.html`
+- `/16._qbix_unified_sign_in_sign_up/code.html?mode=reset-password`
 
 Keep working local callbacks if local development is needed. Google sign-in also needs the Google provider enabled in Supabase, and its OAuth client credentials configured there. Google Cloud uses the Supabase provider callback `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`, not the application's callback. Follow `GOOGLE_AUTH_SETUP.md` using the actual domain.
 

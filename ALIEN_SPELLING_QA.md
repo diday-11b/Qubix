@@ -44,14 +44,14 @@ The first nine missions included two wrong submissions on the first word, then a
 1. The Alien library card still described an old fuel-canister mechanic and advertised English + Khmer. Its local metadata now describes choosing one of four spelling answers to power the shuttle and correctly labels the interface English.
 2. The library entry used the old ui=20261030-game-screen link, which opened a cached pre-fix game in the browser. The Alien route now uses ui=20261104-alien-mission, and the library script cache version was updated. The complete browser round trip then opened the corrected game with its current disclosures, controls and selected-set context.
 
-Changed files in this audit: assets/qb-game-library.js (Alien entry only), 07._qb_game_library_arena_selection/code.html (library asset cache version), this report, and the implementation report. JavaScript syntax checks pass. Game-controller and reviewed-bank files did not require further changes.
+Changed files in this audit: assets/qbix-game-library.js (Alien entry only), 07._qbix_game_library_arena_selection/code.html (library asset cache version), this report, and the implementation report. JavaScript syntax checks pass. Game-controller and reviewed-bank files did not require further changes.
 
 ## Reproducible automated checks
 
 ```powershell
 node --check assets/alien-spelling.js
 node --check assets/alien-spelling-timing.js
-node --check assets/qb-game-library.js
+node --check assets/qbix-game-library.js
 node --test tests/alien-spelling.test.cjs tests/alien-spelling-timing.test.cjs
 ```
 

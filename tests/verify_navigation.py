@@ -50,7 +50,7 @@ def run(http=False):
         targets.setdefault(web,[]).append(source)
     for file,parser in parsed.items():
         for href in parser.links: check(href,file.relative_to(ROOT).as_posix())
-    for source in ['assets/qb-design-system.js','assets/qb-game-detail-screen.js']:
+    for source in ['assets/qbix-design-system.js','assets/qbix-game-detail-screen.js']:
         text=(ROOT/source).read_text(encoding='utf-8-sig').replace(chr(92)+'"','"')
         for href in re.findall(r'href="([^"<>]+)"',text):
             if href.startswith('/') and '${' not in href: check(href,source)

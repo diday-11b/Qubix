@@ -32,10 +32,10 @@ const startTrigger = document.querySelector('#get-started-trigger');
     const languageCurrent = document.querySelector('#language-current');
     const translations = {
   "en": {
-    "title": "QB Interactive Learning Kits — Big Adventures. Little Learners.",
+    "title": "QBIX — Big Adventures. Little Learners.",
     "brandTag": "Playful learning for curious kids",
-    "brandHome": "QB Interactive Learning Kits home",
-    "brandLogo": "QB Learning Kits lion mascot",
+    "brandHome": "QBIX home",
+    "brandLogo": "QBIX lion mascot",
     "heroAlt": "A friendly lion explorer mascot waving from a mint display stand, holding a book.",
     "description": "Playful English and Khmer learning adventures for children, families, and teachers.",
     "footerMenu": "Footer navigation",
@@ -77,10 +77,10 @@ const startTrigger = document.querySelector('#get-started-trigger');
     "games": "Games"
   },
   "km": {
-    "title": "QB Interactive Learning Kits — ដំណើរផ្សងព្រេងដ៏អស្ចារ្យ សម្រាប់អ្នករៀនតូចៗ",
+    "title": "QBIX — ដំណើរផ្សងព្រេងដ៏អស្ចារ្យ សម្រាប់អ្នករៀនតូចៗ",
     "brandTag": "ការរៀនដ៏រីករាយសម្រាប់កុមារដែលចង់ស្វែងយល់",
-    "brandHome": "ទំព័រដើម QB Interactive Learning Kits",
-    "brandLogo": "រូបតោ mascot របស់ QB Learning Kits",
+    "brandHome": "ទំព័រដើម QBIX",
+    "brandLogo": "រូបតោ mascot របស់ QBIX",
     "heroAlt": "តោដ៏រួសរាយកំពុងគ្រវីដៃ និងកាន់សៀវភៅលើជើងតាំងពណ៌បៃតង។",
     "description": "ដំណើរផ្សងព្រេងសិក្សាភាសាអង់គ្លេស និងខ្មែរដ៏រីករាយ សម្រាប់កុមារ គ្រួសារ និងគ្រូបង្រៀន។",
     "footerMenu": "ម៉ឺនុយបាតទំព័រ",

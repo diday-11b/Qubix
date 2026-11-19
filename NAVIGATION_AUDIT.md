@@ -1,6 +1,6 @@
 # Header and footer navigation audit
 
-4 November 2026. Original project: `D:\QB Interactive Learning Kits\QB Interactive Learning Kits`.
+4 November 2026. Original project: `D:\QBIX\QBIX`.
 
 ## Outcome
 
@@ -45,27 +45,27 @@ Counts describe source markup. Some games hide or replace their legacy header at
 
 | Page | Header tags | Shared headers | Footer tags |
 | --- | ---: | ---: | ---: |
-| `01._qb_public_homepage/code.html` | 1 | 0 | 1 |
-| `02._qb_explore_games_catalog/code.html` | 0 | 1 | 1 |
-| `03._qb_game_details_ship_battle/code.html` | 0 | 1 | 1 |
-| `04._qb_teacher_dashboard/code.html` | 1 | 0 | 0 |
-| `05._qb_question_sets_manager/code.html` | 1 | 0 | 0 |
-| `06._qb_create_edit_question_set/code.html` | 1 | 0 | 0 |
-| `07._qb_game_library_arena_selection/code.html` | 0 | 1 | 1 |
-| `08._qb_play_game_setup_live_host_lobby/code.html` | 1 | 0 | 1 |
-| `09._qb_results_progress_analytics/code.html` | 1 | 0 | 0 |
-| `10._qb_student_welcome_pin_entry/code.html` | 1 | 1 | 1 |
-| `11._qb_student_game_selection_arena/code.html` | 1 | 0 | 1 |
-| `12b._qb_student_learning_moment_gentle_clue_retry/code.html` | 1 | 0 | 0 |
-| `14._qb_parent_dashboard_weekly_digest/code.html` | 0 | 0 | 0 |
-| `15._qb_child_progress_learning_analytics/code.html` | 1 | 0 | 0 |
-| `16._qb_unified_sign_in_sign_up/code.html` | 1 | 0 | 0 |
-| `17._qb_classroom_student_roster_manager/code.html` | 1 | 0 | 0 |
-| `18._qb_user_profile_system_preferences/code.html` | 1 | 0 | 1 |
-| `19._qb_student_gameplay_alien_spelling_shuttle/code.html` | 1 | 0 | 0 |
-| `20._qb_teacher_classroom_utility_suite/code.html` | 1 | 0 | 0 |
-| `21._qb_plans_pricing_district_licensing/code.html` | 1 | 0 | 0 |
-| `22._qb_learning_kits_student_avatar_locker_quest_badge_showcase/code.html` | 1 | 0 | 0 |
+| `01._qbix_public_homepage/code.html` | 1 | 0 | 1 |
+| `02._qbix_explore_games_catalog/code.html` | 0 | 1 | 1 |
+| `03._qbix_game_details_ship_battle/code.html` | 0 | 1 | 1 |
+| `04._qbix_teacher_dashboard/code.html` | 1 | 0 | 0 |
+| `05._qbix_question_sets_manager/code.html` | 1 | 0 | 0 |
+| `06._qbix_create_edit_question_set/code.html` | 1 | 0 | 0 |
+| `07._qbix_game_library_arena_selection/code.html` | 0 | 1 | 1 |
+| `08._qbix_play_game_setup_live_host_lobby/code.html` | 1 | 0 | 1 |
+| `09._qbix_results_progress_analytics/code.html` | 1 | 0 | 0 |
+| `10._qbix_student_welcome_pin_entry/code.html` | 1 | 1 | 1 |
+| `11._qbix_student_game_selection_arena/code.html` | 1 | 0 | 1 |
+| `12b._qbix_student_learning_moment_gentle_clue_retry/code.html` | 1 | 0 | 0 |
+| `14._qbix_parent_dashboard_weekly_digest/code.html` | 0 | 0 | 0 |
+| `15._qbix_child_progress_learning_analytics/code.html` | 1 | 0 | 0 |
+| `16._qbix_unified_sign_in_sign_up/code.html` | 1 | 0 | 0 |
+| `17._qbix_classroom_student_roster_manager/code.html` | 1 | 0 | 0 |
+| `18._qbix_user_profile_system_preferences/code.html` | 1 | 0 | 1 |
+| `19._qbix_student_gameplay_alien_spelling_shuttle/code.html` | 1 | 0 | 0 |
+| `20._qbix_teacher_classroom_utility_suite/code.html` | 1 | 0 | 0 |
+| `21._qbix_plans_pricing_district_licensing/code.html` | 1 | 0 | 0 |
+| `22._qbix_learning_kits_student_avatar_locker_quest_badge_showcase/code.html` | 1 | 0 | 0 |
 | `auth/callback.html` | 0 | 0 | 0 |
 | `auth/onboarding.html` | 0 | 0 | 0 |
 | `explore-questions.html` | 1 | 1 | 1 |
@@ -74,47 +74,47 @@ Counts describe source markup. Some games hide or replace their legacy header at
 | `index.html` | 0 | 0 | 0 |
 | `literacy.html` | 1 | 0 | 0 |
 | `media-library.html` | 1 | 0 | 0 |
-| `qb_gameplay_action_cannon_blast_splash_impact/code.html` | 1 | 0 | 0 |
-| `qb_gameplay_action_victory_treasure_chest_reward/code.html` | 1 | 0 | 0 |
-| `qb_interactive_learning_kits_logo/code.html` | 0 | 0 | 0 |
-| `qb_interactive_learning_platform/code.html` | 1 | 0 | 1 |
-| `qb_learning_kits_lion_mascot_logo/code.html` | 0 | 0 | 0 |
-| `qb_live_classroom_game_host_arena/code.html` | 1 | 0 | 0 |
-| `qb_master_interactive_demo_prototype_showcase/code.html` | 1 | 0 | 0 |
-| `qb_project_presentation_client_showcase/code.html` | 1 | 0 | 0 |
-| `qb_responsive_multi_device_learning_platform_1/code.html` | 1 | 0 | 1 |
-| `qb_responsive_multi_device_learning_platform_2/code.html` | 1 | 0 | 1 |
-| `qb_student_game_hub_rewards_arena/code.html` | 0 | 0 | 0 |
-| `qb_student_gameplay_ship_battle_arena/code.html` | 1 | 0 | 0 |
-| `qb_teacher_studio_question_editor/code.html` | 1 | 0 | 0 |
-| `qb_teacher_studio_question_engine/code.html` | 1 | 0 | 0 |
+| `qbix_gameplay_action_cannon_blast_splash_impact/code.html` | 1 | 0 | 0 |
+| `qbix_gameplay_action_victory_treasure_chest_reward/code.html` | 1 | 0 | 0 |
+| `qbix_interactive_learning_kits_logo/code.html` | 0 | 0 | 0 |
+| `qbix_interactive_learning_platform/code.html` | 1 | 0 | 1 |
+| `qbix_learning_kits_lion_mascot_logo/code.html` | 0 | 0 | 0 |
+| `qbix_live_classroom_game_host_arena/code.html` | 1 | 0 | 0 |
+| `qbix_master_interactive_demo_prototype_showcase/code.html` | 1 | 0 | 0 |
+| `qbix_project_presentation_client_showcase/code.html` | 1 | 0 | 0 |
+| `qbix_responsive_multi_device_learning_platform_1/code.html` | 1 | 0 | 1 |
+| `qbix_responsive_multi_device_learning_platform_2/code.html` | 1 | 0 | 1 |
+| `qbix_student_game_hub_rewards_arena/code.html` | 0 | 0 | 0 |
+| `qbix_student_gameplay_ship_battle_arena/code.html` | 1 | 0 | 0 |
+| `qbix_teacher_studio_question_editor/code.html` | 1 | 0 | 0 |
+| `qbix_teacher_studio_question_engine/code.html` | 1 | 0 | 0 |
 | `reading-library.html` | 1 | 0 | 0 |
 
 ## Validated local targets
 
-- `/01._qb_public_homepage/code.html`
-- `/16._qb_unified_sign_in_sign_up/code.html?next=student`
-- `/16._qb_unified_sign_in_sign_up/code.html?mode=signup`
-- `/10._qb_student_welcome_pin_entry/code.html`
+- `/01._qbix_public_homepage/code.html`
+- `/16._qbix_unified_sign_in_sign_up/code.html?next=student`
+- `/16._qbix_unified_sign_in_sign_up/code.html?mode=signup`
+- `/10._qbix_student_welcome_pin_entry/code.html`
 - `/literacy.html`
-- `/14._qb_parent_dashboard_weekly_digest/code.html`
-- `/04._qb_teacher_dashboard/code.html`
-- `/16._qb_unified_sign_in_sign_up/code.html`
-- `/07._qb_game_library_arena_selection/code.html`
+- `/14._qbix_parent_dashboard_weekly_digest/code.html`
+- `/04._qbix_teacher_dashboard/code.html`
+- `/16._qbix_unified_sign_in_sign_up/code.html`
+- `/07._qbix_game_library_arena_selection/code.html`
 - `/explore-questions.html`
-- `/06._qb_create_edit_question_set/code.html`
-- `/18._qb_user_profile_system_preferences/code.html`
+- `/06._qbix_create_edit_question_set/code.html`
+- `/18._qbix_user_profile_system_preferences/code.html`
 - `/index.html`
-- `/17._qb_classroom_student_roster_manager/code.html`
-- `/09._qb_results_progress_analytics/code.html`
-- `/05._qb_question_sets_manager/code.html`
+- `/17._qbix_classroom_student_roster_manager/code.html`
+- `/09._qbix_results_progress_analytics/code.html`
+- `/05._qbix_question_sets_manager/code.html`
 - `/media-library.html`
-- `/02._qb_explore_games_catalog/code.html`
-- `/20._qb_teacher_classroom_utility_suite/code.html`
-- `/qb_student_game_hub_rewards_arena/code.html`
+- `/02._qbix_explore_games_catalog/code.html`
+- `/20._qbix_teacher_classroom_utility_suite/code.html`
+- `/qbix_student_game_hub_rewards_arena/code.html`
 - `/reading-library.html`
-- `/15._qb_child_progress_learning_analytics/code.html`
-- `/21._qb_plans_pricing_district_licensing/code.html`
-- `/11._qb_student_game_selection_arena/code.html`
-- `/qb_project_presentation_client_showcase/code.html`
-- `/assets/qb-design-system.css?v=20261104-shell-links`
+- `/15._qbix_child_progress_learning_analytics/code.html`
+- `/21._qbix_plans_pricing_district_licensing/code.html`
+- `/11._qbix_student_game_selection_arena/code.html`
+- `/qbix_project_presentation_client_showcase/code.html`
+- `/assets/qbix-design-system.css?v=20261104-shell-links`

@@ -2,7 +2,7 @@
 
 Ship Battle is the reference for every game before play.
 
-All games use `assets/qb-adventure-setup.js` and `assets/qb-adventure-setup.css`, including Ship Battle. Change this shared component instead of adding a separate setup design.
+All games use `assets/qbix-adventure-setup.js` and `assets/qbix-adventure-setup.css`, including Ship Battle. Change this shared component instead of adding a separate setup design.
 
 The order is: Choose your adventure; How to Play; Questions for this adventure; Adventure Settings; (1) learning activity; (2) play mode; (3) difficulty and question count; question order and sound; character; live summary; Back to Game Library and Play.
 

@@ -107,7 +107,7 @@
     try {
       const session = await QBSupabase.getSession();
       if (!session) {
-        showError("Sign in with your teacher account to view your classes and student activity.", { label: "Teacher sign in", href: "/16._qb_unified_sign_in_sign_up/code.html?next=teacher-tools" });
+        showError("Sign in with your teacher account to view your classes and student activity.", { label: "Teacher sign in", href: "/16._qbix_unified_sign_in_sign_up/code.html?next=teacher-tools" });
         return;
       }
       signOut.hidden = false;
@@ -118,7 +118,7 @@
       }
       const result = await QBSupabase.getTeacherDashboard(30);
       if (!result.authenticated) {
-        showError("Your session ended. Sign in with your teacher account to continue.", { label: "Teacher sign in", href: "/16._qb_unified_sign_in_sign_up/code.html?next=teacher-tools" });
+        showError("Your session ended. Sign in with your teacher account to continue.", { label: "Teacher sign in", href: "/16._qbix_unified_sign_in_sign_up/code.html?next=teacher-tools" });
         return;
       }
       render(result);
