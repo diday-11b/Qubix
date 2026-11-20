@@ -1,5 +1,48 @@
 /* Visual identity for Ship Battle. Shared layout lives in ../shared/styles.css. */
-.game-introduction[data-game="ship-battle"] { --game-accent:#75c9f5; --game-soft:#e4f6ff; }
+.game-introduction[data-game='ship-battle'] {
+  --game-accent: #75c9f5;
+  --game-soft: #e4f6ff;
+}
 
-.game-configuration[data-game="ship-battle"] .settings-ship-choice[data-value="mint"] img{filter:hue-rotate(100deg)}
-.game-configuration[data-game="ship-battle"] .settings-ship-choice[data-value="violet"] img{filter:hue-rotate(245deg)}
+.game-configuration[data-game='ship-battle'] .settings-ship-choice[data-value='mint'] img {
+  filter: hue-rotate(100deg);
+}
+.game-configuration[data-game='ship-battle'] .settings-ship-choice[data-value='violet'] img {
+  filter: hue-rotate(245deg);
+}
+
+.battle-ship-art {
+  display: block;
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+}
+.battle-ship-art[data-color='mint'] {
+  filter: hue-rotate(100deg);
+}
+.battle-ship-art[data-color='violet'] {
+  filter: hue-rotate(245deg);
+}
+.battle-ship-art[data-color='enemy'] {
+  filter: hue-rotate(300deg);
+  transform: scaleX(-1);
+}
+.battle-hit {
+  animation: battle-impact 0.65s ease;
+}
+@keyframes battle-impact {
+  20%,
+  60% {
+    translate: -8px 0;
+    filter: brightness(1.6);
+  }
+  40%,
+  80% {
+    translate: 8px 0;
+  }
+}
+@media (max-width: 600px) {
+  .battle-ship-art {
+    height: 90px;
+  }
+}

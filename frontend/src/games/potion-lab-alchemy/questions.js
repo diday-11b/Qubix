@@ -1,8 +1,19 @@
-import {WORDS} from '../shared/content/words.js?v=11';
-export const practiceName=c=>'Word meanings practice · '+c.difficulty+' · 5 words';
-export function buildQuestions(c){const words=WORDS[c.difficulty];return words.map((w,i)=>({
- id:'word-'+w.word,input:'choice',word:w.word,definition:w.definition,image:w.image,hint:w.hint,
- prompt:true?'Match each word to its meaning.':w.definition,
- answer:true?w.word:w.word,
- options:(true?words:words.filter((_,j)=>j!==((i+4)%5))).map(other=>({value:other.word,label:true?other.definition:other.word,image:other.image}))
-}));}
+import { WORDS } from '../shared/content/words.js?v=11';
+export const practiceName = (c) => 'Vocabulary · ' + c.difficulty + ' · 10 distinct questions';
+export function buildQuestions(c) {
+  const words = WORDS[c.difficulty];
+  if (!words) throw Error('Choose a valid difficulty.');
+  return words.map((w, i) => ({
+    id: 'word-' + w.word,
+    input: 'choice',
+    word: w.word,
+    definition: w.definition,
+    hint: w.hint,
+    prompt: w.definition,
+    answer: w.word,
+    options: [w, ...[1, 3, 5].map((offset) => words[(i + offset) % words.length])].map((other) => ({
+      value: other.word,
+      label: other.word
+    }))
+  }));
+}

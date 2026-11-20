@@ -1,76 +1,389 @@
-import {isAvailable} from './availability.js?v=11';
-import {element,link,applyGameStyles} from './dom.js?v=11';
-import {journey} from './navigation.js?v=11';
-import {gameHref} from './question-selection.js?v=11';
-import {validateSettings} from './settings-state.js?v=11';
-import {takeLaunch} from './launch.js?v=11';
-import {Session,shuffle} from './session.js?v=11';
-let disposeCurrent=()=>{};
-export async function startGame(root,game,selection,suppliedLaunch){
- if(!isAvailable(game)){
-  root.replaceChildren(element('h1','',game.title),element('p','','Coming Soon'),link('Back to Game Library',gameHref(null,selection)));return;
- }
- disposeCurrent();
- const storedLaunch=takeLaunch(game,selection);
- const launch=suppliedLaunch||storedLaunch;
- if(!launch?.accepted||!game.gameplay||validateSettings(game.settings,launch.config).length){
-  root.replaceChildren(element('h1','','Choose your game options first'),element('p','','Review the local practice bank and confirm it before starting.'),link('Review Game Settings',gameHref(game.slug,selection,'settings')));return;
- }
- const config=structuredClone(launch.config);applyGameStyles(game);
- const engine=await game.gameplay();
- function begin(){
+import { isAvailable } from './availability.js?v=11';
+import { element, link, applyGameStyles } from './dom.js?v=11';
+import { journey } from './navigation.js?v=11';
+import { gameHref } from './question-selection.js?v=11';
+import { validateSettings } from './settings-state.js?v=11';
+import { takeLaunch } from './launch.js?v=11';
+import { Session, shuffle } from './session.js?v=11';
+import { MatchBot, MatchClock, winner, storeResult } from './competition.js';
+let disposeCurrent = () => {};
+const identities = {
+  'ship-battle': 'Enemy Ship Bot',
+  'claw-machine-toy-drop': 'Claw Machine Bot',
+  'potion-lab-alchemy': 'Wizard Bot',
+  'balloon-pop-math-sprint': 'Math Bot',
+  'alien-spelling': 'Alien Bot'
+};
+export async function startGame(root, game, selection, suppliedLaunch) {
   disposeCurrent();
-  let questions=engine.buildQuestions(config);if(config.randomize)questions=shuffle(questions);if(questions.length<config.count)throw Error('This bank does not have enough reviewed questions.');
-  questions=questions.slice(0,config.count).map(q=>({...q,...(q.options?{options:shuffle(q.options)}:{})}));
-  const session=new Session(questions),source=game.practiceLabel(config);
-  let sound=config.sound!==false,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null,deadline=0,remaining=0,callback=null,disposed=false,last='';
-  const abort=new AbortController();
-  const steps=journey(selection,true);steps.querySelector('[aria-current="step"]').href='#active-game';
-  const heading=element('header','play-heading');heading.id='active-game';heading.append(element('h1','',game.introductionTitle),element('p','practice-source',source+' · Local practice'));
-  const context=element('p','play-context',selection.questionSet ? 'Library preview: '+selection.questionSet.name+' (not the active question bank).' : 'Using the local practice bank selected in Game Settings.');
-  const hud=element('div','play-hud');const progress=element('strong');progress.setAttribute('aria-live','polite');const tools=element('div','play-tools');
-  const wrap=element('div','play-stage');const area=element('div','play-area');const cover=element('div','pause-cover','Game paused');cover.hidden=true;wrap.append(area,cover);
-  const feedback=element('section','play-feedback');feedback.setAttribute('aria-live','polite');
-  root.classList.remove('game-configuration');root.classList.add('game-introduction','playing-game');root.dataset.game=game.slug;root.replaceChildren(steps,heading,context,hud,wrap,feedback);
-  function button(text,action,className='qb-button'){const b=element('button',className,text);b.type='button';b.addEventListener('click',action);return b;}
-  function stop(){disposed=true;clearTimeout(timer);abort.abort();engineView.dispose?.();if('speechSynthesis'in window)speechSynthesis.cancel();}
-  disposeCurrent=stop;window.addEventListener('pagehide',stop,{signal:abort.signal});
-  function schedule(){deadline=performance.now()+remaining;timer=setTimeout(()=>{if(disposed||session.paused)return;const done=callback;callback=null;done?.();},remaining);}
-  function setPaused(){
-   session.paused=!session.paused;pause.textContent=session.paused?'Resume':'Pause';root.classList.toggle('is-paused',session.paused);cover.hidden=!session.paused;area.inert=session.paused;feedback.inert=session.paused;
-   if(session.paused){if(callback){clearTimeout(timer);remaining=Math.max(0,deadline-performance.now());}if('speechSynthesis'in window)speechSynthesis.cancel();}else if(callback)schedule();
+  if (!isAvailable(game)) {
+    root.replaceChildren(
+      element('h1', '', game.title),
+      element('p', '', 'Coming Soon'),
+      link('Back to Game Library', gameHref(null, selection))
+    );
+    return;
   }
-  const pause=button('Pause',setPaused);const audio=button(sound?'Sound on':'Sound off',()=>{sound=!sound;audio.textContent=sound?'Sound on':'Sound off';audio.setAttribute('aria-pressed',String(sound));if(!sound&&'speechSynthesis'in window)speechSynthesis.cancel();});audio.setAttribute('aria-pressed',String(sound));
-  const motion=button(reduced?'Motion off':'Reduce motion',()=>{reduced=!reduced;root.classList.toggle('reduce-motion',reduced);motion.textContent=reduced?'Motion off':'Reduce motion';motion.setAttribute('aria-pressed',String(reduced));});motion.setAttribute('aria-pressed',String(reduced));root.classList.toggle('reduce-motion',reduced);
-  tools.append(pause,audio,motion,link('Exit Game',gameHref(null,selection),'qb-button'));hud.append(progress,tools);
-  const rt={session,config,game,element,button,paint,
-   answer(value){const answer=session.submit(value);if(answer.accepted)last=answer.correct?'Correct! Your game action is unlocked.':'Not quite. Try again—you can do this.';return answer;},
-   reward(bonus=0){if(!session.reward(bonus))return false;progress.textContent=`Turn ${Math.min(session.solved+1,session.total)} / ${session.total} · Stars ${session.solved} / ${session.total}`;area.querySelectorAll('button,input').forEach(b=>b.disabled=true);feedback.replaceChildren(element('p','correct-answer-message','Correct! +1 star'+(bonus?' · '+bonus+' bonus points':'')));return true;},
-   animate(ms,fn){remaining=reduced?0:ms;callback=fn;schedule();},
-   next(){if(!session.advance())return;last=session.phase==='complete'?'Round complete!':'Great work! Your next turn is ready.';paint();},
-   hint(panel,q){if(config.mode==='practice'&&q.hint)panel.append(element('p','play-hint',q.hint));},
-   speak(text){if(!sound)return false;if(!('speechSynthesis'in window)){last='Audio is unavailable in this browser. Use the written clue.';paint();return false;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';speechSynthesis.speak(utterance);return true;}
+  const launch = suppliedLaunch || takeLaunch(game, selection);
+  if (!launch?.accepted || validateSettings(game.settings, launch.config).length) {
+    root.replaceChildren(
+      element('h1', '', 'Choose your game options first'),
+      link('Review Game Settings', gameHref(game.slug, selection, 'settings'))
+    );
+    return;
+  }
+  const accountOwner = window.QBPracticeResults.sessionOwner();
+  const config = structuredClone(launch.config);
+  applyGameStyles(game);
+  const engine = await game.gameplay();
+  let questions = engine.buildQuestions(config);
+  if (config.randomize) questions = shuffle(questions);
+  if (questions.length < config.count) throw Error('Not enough questions for this match.');
+  questions = questions
+    .slice(0, config.count)
+    .map((q) => ({ ...q, ...(q.options ? { options: shuffle(q.options) } : {}) }));
+  const session = new Session(questions),
+    clock = new MatchClock(),
+    bot = new MatchBot({ level: config.difficulty, clock });
+  let sound = config.sound !== false,
+    disposed = false,
+    finished = false,
+    playerScore = 0,
+    last = '',
+    botMessage = 'Thinking about the next challenge…',
+    timerId = null,
+    turnId = null,
+    seconds = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const abort = new AbortController(),
+    steps = journey(selection, true);
+  const heading = element('header', 'play-heading');
+  heading.append(
+    element('h1', '', game.title),
+    element('p', 'practice-source', game.practiceLabel(config) + ' · Local practice')
+  );
+  const hud = element('div', 'play-hud'),
+    progress = element('strong'),
+    tools = element('div', 'play-tools'),
+    scoreboard = element('section', 'competition-scoreboard');
+  scoreboard.setAttribute('aria-label', 'Player and bot scores');
+  scoreboard.setAttribute('aria-live', 'polite');
+  const playerLabel = element('strong'),
+    botLabel = element('strong'),
+    botStatus = element('p'),
+    timerLabel = element('span');
+  const playerTile = element('div'),
+    botTile = element('div');
+  playerTile.append(element('span', '', '🧒 You'), playerLabel);
+  botTile.append(element('span', '', '🤖 ' + identities[game.slug]), botLabel, botStatus);
+  scoreboard.append(playerTile, botTile, timerLabel);
+  const wrap = element('div', 'play-stage'),
+    area = element('div', 'play-area'),
+    cover = element('div', 'pause-cover', 'Game paused');
+  cover.hidden = true;
+  wrap.append(area, cover);
+  const feedback = element('section', 'play-feedback');
+  feedback.setAttribute('aria-live', 'polite');
+  root.classList.remove('game-configuration');
+  root.classList.add('game-introduction', 'playing-game');
+  root.dataset.game = game.slug;
+  root.replaceChildren(steps, heading, hud, scoreboard, wrap, feedback);
+  function button(text, action, className = 'qb-button') {
+    const b = element('button', className, text);
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      if (!disposed) action();
+    });
+    return b;
+  }
+  function stop() {
+    disposed = true;
+    bot.dispose();
+    abort.abort();
+    engineView.dispose?.();
+    window.speechSynthesis?.cancel();
+  }
+  disposeCurrent = stop;
+  window.addEventListener('pagehide', stop, { signal: abort.signal });
+  function sync() {
+    progress.textContent = finished
+      ? 'Match complete'
+      : 'Round ' + Math.min(session.solved + 1, session.total) + ' / ' + session.total;
+    playerLabel.textContent = playerScore + ' points';
+    botLabel.textContent = bot.score + ' points';
+    botStatus.textContent = botMessage;
+    if (game.slug === 'balloon-pop-math-sprint')
+      timerLabel.textContent = seconds
+        ? 'Thinking time: ' + seconds + ' seconds · take your time'
+        : 'Keep trying! You can still finish this question.';
+    engineView.update?.();
+  }
+  function setPaused() {
+    if (finished) return;
+    session.paused = !session.paused;
+    pause.textContent = session.paused ? 'Resume' : 'Pause';
+    root.classList.toggle('is-paused', session.paused);
+    cover.hidden = session.paused === false;
+    area.inert = feedback.inert = session.paused;
+    if (session.paused) {
+      clock.pause();
+      window.speechSynthesis?.cancel();
+    } else clock.resume();
+  }
+  const pause = button('Pause', setPaused),
+    audio = button(sound ? 'Sound on' : 'Sound off', () => {
+      sound = !sound;
+      audio.textContent = sound ? 'Sound on' : 'Sound off';
+      audio.setAttribute('aria-pressed', String(sound));
+      if (!sound) window.speechSynthesis?.cancel();
+    });
+  audio.setAttribute('aria-pressed', String(sound));
+  tools.append(
+    pause,
+    audio,
+    button('Restart', () => {
+      stop();
+      startGame(root, game, selection, launch);
+    }),
+    link('Exit Game', gameHref(null, selection), 'qb-button')
+  );
+  hud.append(progress, tools);
+  const rt = {
+    session,
+    config,
+    game,
+    element,
+    button,
+    paint,
+    bot,
+    clock,
+    get score() {
+      return playerScore;
+    },
+    get seconds() {
+      return seconds;
+    },
+    answer(value) {
+      const result = session.submit(value);
+      if (result.accepted) {
+        last = result.correct
+          ? 'Correct! Your game action is unlocked.'
+          : 'Good try! Read the clue and try again.';
+        if (!result.correct) engineView.onWrong?.();
+      }
+      return result;
+    },
+    reward(points) {
+      const gain =
+        points ?? Math.max(4, 10 - 2 * ((session.attempts.get(session.question.id) || 1) - 1));
+      if (!session.reward(gain)) return false;
+      playerScore += gain;
+      clock.cancel(timerId);
+      sync();
+      area.querySelectorAll('button,input').forEach((b) => (b.disabled = true));
+      feedback.replaceChildren(
+        element('p', 'correct-answer-message', 'Well done! +' + gain + ' points')
+      );
+      return true;
+    },
+    animate(ms, fn) {
+      clock.schedule(reduced ? 0 : ms, () => {
+        if (!disposed && !finished) fn();
+      });
+    },
+    next() {
+      if (finished || disposed) return;
+      const id = session.question.id;
+      botMessage = 'Waiting for the bot’s turn to finish…';
+      sync();
+      bot.after(id, () => {
+        if (disposed || finished) return;
+        if (engineView.shouldEnd?.()) {
+          results();
+          return;
+        }
+        if (session.advance()) {
+          last = 'Your next challenge is ready.';
+          paint();
+        }
+      });
+    },
+    hint(panel, q) {
+      if (config.mode === 'practice' && q.hint) panel.append(element('p', 'play-hint', q.hint));
+    },
+    speak(text) {
+      if (!sound || !window.speechSynthesis) return false;
+      speechSynthesis.cancel();
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.lang = 'en-US';
+      speechSynthesis.speak(speech);
+      return true;
+    }
   };
-  const engineView=engine.mount(rt);
-  function results(){
-   const result=session.result();
-   const card=element('section','play-card results-card');card.setAttribute('aria-label','Round results');card.append(element('h2','','Game Completed'),element('p','results-intro',game.title+' · You completed every turn. Well done!'));
-   const stats=element('dl','result-stats');for(const [label,value]of [['Stars earned',result.completed+' / '+result.total],['Correct first try',result.firstTry+' / '+result.total],['Wrong attempts',String(result.wrongAttempts)],['First-try accuracy',result.accuracy+'%'],...(result.bonus?[['Bonus points',String(result.bonus)]]:[])]){const tile=element('div');tile.append(element('dt','',label),element('dd','',value));stats.append(tile);}card.append(stats);
-   const actions=element('div','play-result-actions');
-   const retry=link('Retry',gameHref(game.slug,selection,'settings'),'qb-button qb-button--mint');
-   const exit=link('Exit','/','qb-button qb-button--blue');
-   actions.append(retry,exit);card.append(element('p','practice-source',source),actions);
-   area.replaceChildren(card);feedback.replaceChildren();tools.hidden=true;progress.textContent='Completed · '+result.completed+' / '+result.total+' stars';
-   retry.focus();
+  const engineView = engine.mount(rt);
+  bot.onChange = () => {
+    if (finished || disposed) return;
+    sync();
+    if (engineView.shouldEnd?.()) results();
+  };
+  function beginTurn() {
+    const q = session.question;
+    if (turnId === q.id) return;
+    turnId = q.id;
+    seconds = { easy: 60, medium: 45, hard: 35, advanced: 35 }[config.difficulty] || 60;
+    botMessage = identities[game.slug] + ' is thinking…';
+    if (game.slug === 'balloon-pop-math-sprint') {
+      function tick() {
+        if (finished || disposed || turnId !== q.id || session.phase === 'animating') return;
+        seconds = Math.max(0, seconds - 1);
+        sync();
+        if (seconds) timerId = clock.schedule(1000, tick);
+      }
+      timerId = clock.schedule(1000, tick);
+    }
+    bot.challenge(q.id, (decision) => {
+      if (finished || disposed) return {};
+      botMessage = decision.correct
+        ? 'Answered correctly and took a turn!'
+        : 'Missed this challenge. Keep going!';
+      const gain = engineView.botAction?.(decision) || { score: decision.correct ? 10 : 0 };
+      botTile.classList.remove('bot-action-pulse');
+      void botTile.offsetWidth;
+      botTile.classList.add('bot-action-pulse');
+      botMessage = gain.message || botMessage;
+      return gain;
+    });
   }
-  function paint(){
-   if(disposed)return;if(session.phase==='complete'){results();return;}
-   progress.textContent=`Turn ${Math.min(session.solved+1,session.total)} / ${session.total} · Stars ${session.solved} / ${session.total}`;
-   area.replaceChildren();engineView.render(area);feedback.replaceChildren(element('p','',last));
-   if(session.phase==='question')feedback.append(button('Hear question',()=>rt.speak(session.question.prompt)));
-   if(session.phase==='feedback')feedback.append(button('Try again',()=>{if(!session.retry())return;last='Try again. Read the clue carefully.';paint();},'qb-button qb-button--blue'));
+  function results() {
+    if (finished || disposed) return;
+    finished = true;
+    clock.reset();
+    bot.dispose();
+    botMessage = 'Match complete.';
+    timerLabel.hidden = true;
+    session.phase = 'complete';
+    const result = session.result(),
+      values = engineView.matchValues?.() || [playerScore, bot.score],
+      outcome = winner(...values);
+    const card = element('section', 'play-card results-card');
+    card.setAttribute('aria-label', 'Match results');
+    card.dataset.winner = outcome;
+    const celebration = element('div', 'match-celebration', '🎉');
+    celebration.setAttribute('aria-hidden', 'true');
+    card.append(celebration);
+    card.append(
+      element(
+        'h2',
+        '',
+        outcome === 'tie'
+          ? 'It’s a tie!'
+          : outcome === 'player'
+            ? 'You win!'
+            : identities[game.slug] + ' wins!'
+      ),
+      element('p', '', 'Every challenge helped you learn. Great effort!')
+    );
+    const stats = element('dl', 'result-stats');
+    for (const [label, value] of [
+      ['Your score', playerScore],
+      ['Bot score', bot.score],
+      ['Completed rounds', result.completed + ' / ' + result.total],
+      ['Correct first try', result.firstTry],
+      ['Retries', result.wrongAttempts],
+      ...(engineView.resultDetails?.() || [])
+    ]) {
+      const tile = element('div');
+      tile.append(element('dt', '', label), element('dd', '', String(value)));
+      stats.append(tile);
+    }
+    const summary = window.QBPracticeResults.record({
+      game: game.slug,
+      difficulty: config.difficulty,
+      playerScore,
+      botScore: bot.score,
+      winner: outcome,
+      completed: result.completed,
+      total: result.total
+    });
+    const saved = storeResult(summary);
+    card.append(stats);
+    window.QBPracticeResults.attachStatus(card, summary, accountOwner, saved);
+    const actions = element('div', 'play-result-actions');
+    actions.append(
+      button(
+        'Retry',
+        () => {
+          stop();
+          startGame(root, game, selection, launch);
+        },
+        'qb-button qb-button--mint'
+      )
+    );
+    const levels = game.settings.fields.find((f) => f.key === 'difficulty').options,
+      at = levels.findIndex((o) => o.value === config.difficulty);
+    if (at < levels.length - 1)
+      actions.append(
+        button(
+          'Next Level',
+          () => {
+            stop();
+            const next = structuredClone(launch);
+            next.config.difficulty = levels[at + 1].value;
+            next.config.mode = 'adventure';
+            startGame(root, game, selection, next);
+          },
+          'qb-button qb-button--blue'
+        )
+      );
+    actions.append(link('Exit', gameHref(null, selection), 'qb-button'));
+    card.append(actions);
+    area.replaceChildren(card);
+    feedback.replaceChildren();
+    tools.hidden = true;
+    progress.textContent = 'Match complete';
+    sync();
+    window.QBCorrectConfetti?.play();
   }
-  paint();root.scrollIntoView({block:'start',behavior:'auto'});
- }
- begin();
+  function paint() {
+    if (disposed || finished) return;
+    if (session.phase === 'complete') {
+      results();
+      return;
+    }
+    beginTurn();
+    area.replaceChildren();
+    engineView.render(area);
+    feedback.replaceChildren(element('p', '', last));
+    if (session.phase === 'question')
+      feedback.append(button('Hear question', () => rt.speak(session.question.prompt)));
+    if (session.phase === 'feedback')
+      feedback.append(
+        button(
+          'Try again',
+          () => {
+            if (session.retry()) {
+              last = 'You can do this!';
+              paint();
+            }
+          },
+          'qb-button qb-button--blue'
+        )
+      );
+    sync();
+  }
+  if (game.slug === 'balloon-pop-math-sprint') {
+    let count = 3;
+    const countdown = element('h2', '', 'Get ready · ' + count);
+    area.replaceChildren(countdown);
+    function step() {
+      if (disposed) return;
+      count--;
+      if (count) {
+        countdown.textContent = 'Get ready · ' + count;
+        clock.schedule(1000, step);
+      } else paint();
+    }
+    clock.schedule(1000, step);
+  } else paint();
+  root.scrollIntoView({ block: 'start', behavior: 'auto' });
 }

@@ -93,3 +93,9 @@ Question content shapes:
 - Flashcards: `{"front":"…","back":"…"}`. The learner self-rates each revealed card as `know` or `practice`; the server computes the score from those saved choices.
 
 The player links to `/game-player.html?activity_id=<published-activity-uuid>`. Assignment-only activities use the student's matching class assignment. The server stores question snapshots, hides answer keys from browser queries, accepts one answer per question in order, safely handles duplicate answer calls, allows unfinished sessions to resume, and calculates completion only after all round answers are saved. These two starter activities are seeded by `20261027000100_make_two_public_games_playable.sql`; new teacher-authored activities still use the question-set workflow.
+
+## Bot practice history
+
+migrations/20261120110834_bot_practice_results.sql adds private, self-reported practice summaries for the six competitive games. Only the owning signed-in user can insert or read a result. Clients cannot update history, change the server timestamp, or relabel practice results as verified. A stable match UUID makes save retries idempotent. Guest and anonymous sessions do not write account results.
+
+This table is separate from verified game_sessions, assignment completion, achievements, and reward calculations. tests/bot_practice_results.test.sql covers ownership, duplicate protection, and restricted permissions.
