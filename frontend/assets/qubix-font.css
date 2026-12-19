@@ -1,0 +1,97 @@
+/* Qubix typography source of truth. Licenses accompany both self-hosted faces. */
+@font-face {
+  font-family: "Luckiest Guy";
+  src: url("/assets/fonts/luckiest-guy.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Khmer";
+  src: url("/assets/fonts/noto-sans-khmer.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root, :host {
+  --font-primary: "Luckiest Guy", "Noto Sans Khmer", system-ui, sans-serif;
+  --font-khmer: "Noto Sans Khmer", "Luckiest Guy", system-ui, sans-serif;
+  --font-icons: "Material Symbols Outlined";
+  --font-symbols: "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
+  --font-emoji: "Segoe UI Emoji", sans-serif;
+  --qb-font: var(--font-primary); /* Existing components retain their public token. */
+
+  /* Luckiest Guy has one real weight. Use scale and spacing for hierarchy. */
+  --font-weight-regular: 400;
+  --font-weight-heading: 400;
+  --font-weight-label: 400;
+  --font-size-display: clamp(2.5rem, 5vw, 4.5rem);
+  --font-size-page: clamp(2rem, 4vw, 3rem);
+  --font-size-section: clamp(1.5rem, 3vw, 2.25rem);
+  --font-size-card: 1.375rem;
+  --font-size-body: 1rem;
+  --font-size-description: .9375rem;
+  --font-size-button: .9375rem;
+  --font-size-label: .875rem;
+  --font-size-caption: .75rem;
+  --font-size-question: clamp(1.75rem, 3.5vw, 3rem);
+  --font-size-answer: clamp(1.25rem, 2vw, 1.6875rem);
+  --font-size-score: 1.125rem;
+  --font-line-display: 1.1;
+  --font-line-heading: 1.25;
+  --font-line-body: 1.65;
+  --font-line-control: 1.35;
+  --font-spacing-heading: .01em;
+  --font-spacing-body: normal;
+}
+
+/* Icons and language text have explicit, narrowly scoped exceptions below. */
+html, body,
+body *:not(.material-symbols-outlined):not(.material-symbols-rounded):not(.material-icons):not(.material-icons-outlined):not(.qb-practice-step-symbol):not(.qb-catalog-tab-icon):not(.qb-catalog-community-icon):not(.subject-icon):not(:lang(km)) {
+  font-family: var(--font-primary) !important;
+}
+:lang(km) {
+  font-family: var(--font-khmer) !important;
+}
+.material-symbols-outlined, .material-symbols-rounded, .material-icons, .material-icons-outlined {
+  font-family: var(--font-icons) !important;
+}
+.qb-practice-step-symbol { font-family: var(--font-symbols) !important; }
+.qb-catalog-tab-icon, .qb-catalog-community-icon,
+#ocean-game[data-view="config"] .subject-icon { font-family: var(--font-emoji) !important; }
+
+/* Opt-in roles for new components; existing game sizes/layouts are preserved. */
+.qb-type-display { font-size: var(--font-size-display); line-height: var(--font-line-display); }
+.qb-type-page { font-size: var(--font-size-page); line-height: var(--font-line-heading); }
+.qb-type-section { font-size: var(--font-size-section); line-height: var(--font-line-heading); }
+.qb-type-card { font-size: var(--font-size-card); line-height: var(--font-line-heading); }
+.qb-type-body { font-size: var(--font-size-body); line-height: var(--font-line-body); }
+.qb-type-description { font-size: var(--font-size-description); line-height: var(--font-line-body); }
+.qb-type-button { font-size: var(--font-size-button); line-height: var(--font-line-control); }
+.qb-type-label { font-size: var(--font-size-label); line-height: var(--font-line-control); }
+.qb-type-caption { font-size: var(--font-size-caption); line-height: var(--font-line-body); }
+.qb-type-question { font-size: var(--font-size-question); line-height: var(--font-line-heading); }
+.qb-type-answer { font-size: var(--font-size-answer); line-height: var(--font-line-control); }
+.qb-type-score { font-size: var(--font-size-score); line-height: var(--font-line-control); }
+:where(.qb-type-display,.qb-type-page,.qb-type-section,.qb-type-card,.qb-type-body,.qb-type-description,.qb-type-button,.qb-type-label,.qb-type-caption,.qb-type-question,.qb-type-answer,.qb-type-score) {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
+  font-synthesis: none;
+}
+:where(.qb-type-display,.qb-type-page,.qb-type-section,.qb-type-card) { letter-spacing: var(--font-spacing-heading); }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--qb-focus, #176ba0) !important;
+  outline-offset: 3px !important;
+}
+html[data-qb-reduced-motion="true"] *,
+html[data-qb-reduced-motion="true"] *::before,
+html[data-qb-reduced-motion="true"] *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: .01ms !important;
+}
+html[data-qb-high-contrast="true"] body { color: #111 !important; filter: contrast(1.18); }
+html[data-qb-high-contrast="true"] :where(a, button, input, select, textarea) { outline-offset: 3px; }
+

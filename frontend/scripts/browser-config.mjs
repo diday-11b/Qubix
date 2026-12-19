@@ -1,12 +1,17 @@
 // Only public Supabase configuration may enter the static output.
 export function validateConfig(config) {
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(config.url || '') || /YOUR_|REPLACE|EXAMPLE/i.test(config.url)) {
-    throw new Error('SUPABASE_URL must be your HTTPS Supabase project URL.');
+  const url = String(config.url || '');
+  const local = /^http:\/\/(?:127\.0\.0\.1|localhost):54321$/i.test(url);
+  if ((!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) && !local) || /YOUR_|REPLACE|EXAMPLE/i.test(url)) {
+    throw new Error('SUPABASE_URL must be an HTTPS Supabase project URL or the local loopback URL.');
   }
-  if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(config.publishableKey || '') || /REPLACE|YOUR_|EXAMPLE/i.test(config.publishableKey)) {
-    throw new Error('SUPABASE_PUBLISHABLE_KEY must be a browser publishable key, never a secret/service-role key.');
+  const key = String(config.publishableKey || '');
+  const browserKey = /^sb_publishable_[A-Za-z0-9_-]+$/.test(key);
+  const localAnonKey = local && /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(key);
+  if ((!browserKey && !localAnonKey) || /REPLACE|YOUR_|EXAMPLE|service_role|secret/i.test(key)) {
+    throw new Error('Supabase browser publishable key configuration must use a publishable key or local anon key, never a secret/service-role key.');
   }
-  return { url: config.url, publishableKey: config.publishableKey };
+  return { url, publishableKey: key };
 }
 export function browserConfig(env, localSource = '') {
   const url = env.SUPABASE_URL?.trim(), key = env.SUPABASE_PUBLISHABLE_KEY?.trim();
@@ -18,4 +23,9 @@ export function browserConfig(env, localSource = '') {
     return validateConfig({ url: localUrl, publishableKey: localKey });
   }
   return null;
+}
+
+export function browserConfigScript(config) {
+  const value = config ?? { url: '', publishableKey: '' };
+  return 'window.QB_SUPABASE_CONFIG = Object.freeze(' + JSON.stringify(value) + ');\n';
 }

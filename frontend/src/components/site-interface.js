@@ -11,10 +11,10 @@ const startTrigger = document.querySelector('#get-started-trigger');
       const open = startTrigger.getAttribute('aria-expanded') !== 'true';
       startTrigger.setAttribute('aria-expanded', String(open));
       startMenu.hidden = !open;
-      if (open) (startMenu.querySelector('button:not(:disabled)') || startMenu).focus();
+      if (open) (startMenu.querySelector('a[href]') || startMenu).focus();
     });
     startMenu.addEventListener('click', event => {
-      if (event.target.closest('button:not(:disabled)')) closeStartMenu();
+      if (event.target.closest('a[href]')) closeStartMenu();
     });
     document.addEventListener('pointerdown', event => {
       if (!event.composedPath().includes(startTrigger.parentElement)) closeStartMenu();
@@ -26,17 +26,13 @@ const startTrigger = document.querySelector('#get-started-trigger');
       }
     });
 
-    const languageTrigger = document.querySelector('#language-trigger');
-    const languageMenu = document.querySelector('#language-menu');
-    const languageOptions = [...languageMenu.querySelectorAll('[data-language-option]')];
-    const languageCurrent = document.querySelector('#language-current');
     const translations = {
   "en": {
-    "title": "QBIX — Big Adventures. Little Learners.",
+    "title": "Qubix — Big Adventures. Little Learners.",
     "brandTag": "Playful learning for curious kids",
-    "brandHome": "QBIX home",
-    "brandLogo": "QBIX lion mascot",
-    "heroAlt": "A friendly lion explorer mascot waving from a mint display stand, holding a book.",
+    "brandHome": "Qubix home",
+    "brandLogo": "Qubix owl mascot",
+    "heroAlt": "A friendly Qubix owl welcoming learners.",
     "description": "Playful English and Khmer learning adventures for children, families, and teachers.",
     "footerMenu": "Footer navigation",
     "login": "Log In",
@@ -77,11 +73,11 @@ const startTrigger = document.querySelector('#get-started-trigger');
     "games": "Games"
   },
   "km": {
-    "title": "QBIX — ដំណើរផ្សងព្រេងដ៏អស្ចារ្យ សម្រាប់អ្នករៀនតូចៗ",
+    "title": "Qubix — ដំណើរផ្សងព្រេងដ៏អស្ចារ្យ សម្រាប់អ្នករៀនតូចៗ",
     "brandTag": "ការរៀនដ៏រីករាយសម្រាប់កុមារដែលចង់ស្វែងយល់",
-    "brandHome": "ទំព័រដើម QBIX",
-    "brandLogo": "រូបតោ mascot របស់ QBIX",
-    "heroAlt": "តោដ៏រួសរាយកំពុងគ្រវីដៃ និងកាន់សៀវភៅលើជើងតាំងពណ៌បៃតង។",
+    "brandHome": "ទំព័រដើម Qubix",
+    "brandLogo": "រូបសត្វទីទុយរបស់ Qubix",
+    "heroAlt": "សត្វទីទុយ Qubix ដ៏រួសរាយកំពុងស្វាគមន៍អ្នកសិក្សា។",
     "description": "ដំណើរផ្សងព្រេងសិក្សាភាសាអង់គ្លេស និងខ្មែរដ៏រីករាយ សម្រាប់កុមារ គ្រួសារ និងគ្រូបង្រៀន។",
     "footerMenu": "ម៉ឺនុយបាតទំព័រ",
     "login": "ចូលគណនី",
@@ -123,8 +119,8 @@ const startTrigger = document.querySelector('#get-started-trigger');
   }
 };
     const translationsBySelector = {
-      '#get-started-trigger': 'getStarted', '#get-started-menu button:nth-child(1)': 'login', '#get-started-menu button:nth-child(2)': 'signup',
-      '.lp-actions > .qb-button': 'join', '.lp-kicker': 'kicker', '.lp-lede': 'heroLead', '.lp-hero-actions .qb-button:nth-child(1)': 'explore',
+      '#get-started-trigger': 'getStarted', '#get-started-menu a:nth-child(1)': 'login', '#get-started-menu a:nth-child(2)': 'signup',
+      '.lp-actions > .qb-button[href*="student_welcome_pin_entry"]': 'join', '.lp-actions > .qb-button[href*="explore_games_catalog"]': 'games', '.lp-kicker': 'kicker', '.lp-lede': 'heroLead', '.lp-hero-actions .qb-button:nth-child(1)': 'explore',
 
       '#activities .lp-heading p': 'gamesCopy', '#games-title': 'gamesTitle', '#games .lp-heading p': 'gamesCopy',
       '#families-title': 'teamTitle', '#families .lp-heading p': 'teamCopy',
@@ -177,11 +173,12 @@ const startTrigger = document.querySelector('#get-started-trigger');
       const headline = document.querySelector('#hero-title');
       if (headline) headline.childNodes[0].textContent = `${strings.heroFirst} `;
       if (headline) headline.querySelector('span').textContent = strings.heroSecond;
-      document.querySelector('.lp-footer-nav').setAttribute('aria-label', strings.footerMenu);
+      const footerNav = document.querySelector('.lp-footer-nav');
+      if (footerNav) footerNav.setAttribute('aria-label', strings.footerMenu);
       document.querySelectorAll('.lp-brand small').forEach(node => { node.textContent = strings.brandTag; });
       document.querySelectorAll('.lp-brand[aria-label]').forEach(node => { node.setAttribute('aria-label', strings.brandHome); });
       document.querySelectorAll('.lp-brand img').forEach(node => { node.alt = node.alt ? strings.brandLogo : ''; });
-      const heroMascot=document.querySelector('.lp-generated-hero');if(heroMascot)heroMascot.alt=strings.heroAlt;
+      const heroMascot=document.querySelector('.lp-owl-stage');if(heroMascot)heroMascot.setAttribute('aria-label',strings.heroAlt);
       document.querySelectorAll('.lp-game').forEach((card,index)=>{
         const game=gameCards[index];card.querySelector('h3').textContent=game.title;
         card.querySelector('p').textContent=game.description;
@@ -194,49 +191,7 @@ const startTrigger = document.querySelector('#get-started-trigger');
       });
       document.querySelector('.lp-start-menu').setAttribute('aria-label', language === 'km' ? 'ចាប់ផ្តើម' : 'Get started');
       document.querySelector('.lp-final-cta')?.closest('section').setAttribute('aria-label', strings.explore);
-      languageTrigger.setAttribute('aria-label', language === 'km' ? 'ជ្រើសរើសភាសាចំណុចប្រទាក់' : 'Choose interface language');
-      languageMenu.setAttribute('aria-label', language === 'km' ? 'ភាសាចំណុចប្រទាក់' : 'Interface language');
-      document.querySelector('#language-name').textContent = language === 'km' ? 'ខ្មែរ' : 'English';
-      languageOptions.forEach(option => {
-        const selected = option.dataset.languageOption === language;
-        option.setAttribute('aria-checked', String(selected));
-        option.querySelector('.lp-language-check').hidden = !selected;
-      });
-      try { localStorage.setItem('qb-interactive-learning-kits.language', language); } catch {}
+      document.documentElement.lang = language;
     }
-    const previousLanguage = (() => {
-      try { return localStorage.getItem('qb-interactive-learning-kits.language'); }
-      catch { return null; }
-    })();
-    let currentLanguage = previousLanguage === 'km' ? 'km' : 'en';
-    const closeLanguageMenu = (restoreFocus = false) => {
-      languageMenu.hidden = true;
-      languageTrigger.setAttribute('aria-expanded', 'false');
-      if (restoreFocus) languageTrigger.focus();
-    };
-    languageTrigger.addEventListener('click', () => {
-      const open = languageTrigger.getAttribute('aria-expanded') !== 'true';
-      languageTrigger.setAttribute('aria-expanded', String(open));
-      languageMenu.hidden = !open;
-      if (open) languageOptions.find(option => option.dataset.languageOption === currentLanguage)?.focus();
-    });
-    languageOptions.forEach(option => option.addEventListener('click', () => {
-      currentLanguage = option.dataset.languageOption;
-      applyInterfaceLanguage(currentLanguage);
-      closeLanguageMenu(true);
-    }));
-    languageMenu.addEventListener('keydown', event => {
-      const index = languageOptions.indexOf(document.activeElement);
-      if (event.key === 'Escape') { event.preventDefault(); closeLanguageMenu(true); }
-      else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        languageOptions[(index + (event.key === 'ArrowDown' ? 1 : languageOptions.length - 1)) % languageOptions.length].focus();
-      } else if (event.key === 'Home' || event.key === 'End') {
-        event.preventDefault(); languageOptions[event.key === 'Home' ? 0 : languageOptions.length - 1].focus();
-      }
-    });
-    document.addEventListener('pointerdown', event => {
-      if (!event.composedPath().includes(document.querySelector('#language-control'))) closeLanguageMenu();
-    });
-    applyInterfaceLanguage(currentLanguage);
+    applyInterfaceLanguage('en');
 })();

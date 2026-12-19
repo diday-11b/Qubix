@@ -8,9 +8,16 @@ export function selectionFromDocument(doc, name) {
 export async function loadSelection(search) {
  const name = new URLSearchParams(search).get('questionSet');
  if (!name) return {status:'none', questionSet:null};
- const response = await fetch('/questions/index.html');
- if (!response.ok) throw new Error('Question library unavailable');
- return selectionFromDocument(new DOMParser().parseFromString(await response.text(), 'text/html'), name);
+ try {
+  const response = await fetch('/questions/index.html', {signal: AbortSignal.timeout(2500)});
+  if (response.ok) {
+   const document = new DOMParser().parseFromString(await response.text(), 'text/html');
+   if (document.querySelector('.question-card[data-name]')) return selectionFromDocument(document, name);
+  }
+ } catch {
+  // Summary metadata is optional for local practice.
+ }
+ return {status:'unavailable', questionSet:null};
 }
 export function gameHref(slug, selection, view) {
  const params = new URLSearchParams();

@@ -3,9 +3,9 @@ const test = require('node:test'),
   vm = require('node:vm'),
   fs = require('node:fs'),
   path = require('node:path');
-const apiSource = fs.readFileSync(path.join(__dirname, '../assets/qbix-supabase.js'), 'utf8');
+const apiSource = fs.readFileSync(path.join(__dirname, '../assets/qubix-supabase.js'), 'utf8');
 const persistenceSource = fs.readFileSync(
-  path.join(__dirname, '../assets/qbix-practice-results.js'),
+  path.join(__dirname, '../assets/qubix-practice-results.js'),
   'utf8'
 );
 const owner = '00000000-0000-0000-0000-000000000001';

@@ -7,7 +7,7 @@ export default Object.freeze({
   gameplay: () => import('./play.js?v=11'),
   slug: 'balloon-pop-math-sprint',
   title: 'Balloon Pop Math Sprint',
-  description: 'Pop glowing number balloons by solving sums before they float away.',
+  description: 'Solve math challenges, then pop matching number balloons with Math Bot.',
   category: 'math',
   language: 'en',
   thumbnail: '/assets/game-art/balloon-pop-math-sprint-cover.webp',

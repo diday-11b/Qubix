@@ -4,11 +4,28 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check changed files for whitespace errors
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            git diff --check "$BASE_SHA" HEAD
+          else
+            git diff-tree --root --check -r HEAD
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -17,6 +34,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
       - run: npm run check
       - run: python frontend/tests/verify_navigation.py
       - run: npm run build
+      - name: Verify local preview navigation
+        shell: bash
+        run: |
+          node frontend/scripts/preview.mjs > "$RUNNER_TEMP/qubix-preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid"' EXIT
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8002/ > /dev/null; then break; fi
+            sleep 0.2
+          done
+          curl --fail --silent http://127.0.0.1:8002/ > /dev/null
+          python frontend/tests/verify_navigation.py --http --base-url http://127.0.0.1:8002

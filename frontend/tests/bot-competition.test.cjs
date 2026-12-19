@@ -1,6 +1,6 @@
 const test = require('node:test'),
   assert = require('node:assert/strict');
-const { MatchClock, MatchBot, winner, PROFILES } = require('../assets/qbix-bot-engine.js');
+const { MatchClock, MatchBot, winner, PROFILES } = require('../assets/qubix-bot-engine.js');
 function env() {
   let now = 0,
     id = 0;

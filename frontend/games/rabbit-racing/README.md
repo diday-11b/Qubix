@@ -1,51 +1,94 @@
-# Rabbit Racing
+# Rabbit Racing — illustrated four-screen flow
 
-Standalone game in the original QBIX project. Open `/games/rabbit-racing/` or choose Rabbit Racing in either Games to Explore listing.
+Rabbit Racing is the existing Qubix game at `/games/rabbit-racing/`. The 2 December 2026 redesign changes this game only. The owl logo, principal Luckiest Guy font, mint/coral/violet palette, original scoring state machine, shared Dash bot and private practice-result service remain in use.
 
-## Files
+## Flow and rules
 
-- `core.js`: authoritative 30-question state machine, validation, score, independent positions and winner calculation.
-- `clock.js`: one cancellable timer with exact remaining time across exit confirmation dialogs.
-- `app.js`: character selection, dedicated question/track/results views, one-vehicle animation, fullscreen and expanded view, exit confirmation and navigation.
-- `styles.css`: scoped game styles, vector race scene, responsive controls and reduced-motion behavior.
-- `thumbnail.svg`: canonical listing artwork. Vehicle art is vector markup owned by app.js.
+Introduction → forest garage → stationary starting line (3, 2, 1, GO) → separate challenge station → two seconds of correct-answer feedback → automatic racing boost → next checkpoint.
 
-## Exact flow
+- Clover, Poppy and Luna retain their original IDs. Dash is the independent competitor.
+- Easy uses addition, Medium addition/subtraction, Hard multiplication. With a saved question set, authored questions stay unchanged and difficulty controls Dash's original reaction/accuracy profile.
+- The race still accepts exactly 30 questions with four distinct answers each. First to 2,000 metres wins; a match may finish before all 30 checkpoints.
+- A first-try correct answer awards 100 points and 100 metres. Each question accepts one answer. An incorrect choice awards nothing, leaves the player's rabbit in place, lets Dash resolve independently, and automatically advances to the next checkpoint.
+- Dash makes one independent decision per checkpoint using the unchanged shared bot. It may finish while the player is answering. Late callbacks cannot replace final results.
+- Pause holds the shared clock, bot decisions, feedback delay, vehicle travel and CSS animation. Resume continues remaining durations. Restart and exit invalidate the previous match's callbacks. A persisted browser Back/Forward restore returns to a fresh introduction.
+- Native fullscreen is preferred. Denied/unsupported fullscreen uses the existing expanded-view approach, with a working Normal screen button and Escape. Native fullscreen state changes update the button.
+- Sound effects only: selection, countdown, GO, correct, retry, boost and finish. No speech synthesis or voice controls. Effects initialize after user interaction, mute persists on this device, and unavailable audio is reported honestly.
+- Reduced motion disables scenery/character/wheel animation and skips car travel while preserving the two-second feedback reading time.
+- Guests retain local summaries. Signed-in summaries use the unchanged private practice service, with its existing failure/retry UI. These are not verified classroom rewards.
 
-Character selection -> Start Game -> stationary track for 2 seconds -> question -> one answer -> locked choices and 2 seconds of feedback -> automatic track -> 900 ms single-vehicle animation -> enabled Next Question. After question 30's animation, See Results replaces Next Question. There is no answering timer and no Watch the Race button.
+## Question sources and account boundary
 
-Correct answers award 100 points and move only the player 100 metres. Incorrect answers award nothing and move only Dash 100 metres. Positions are cumulative; both vehicles use the same distance-to-track mapping. Results favor the player on a distance tie. Play Again resets all race statistics and returns to character selection.
+Without a selection, the existing local difficulty bank is used.
 
-Full screen / Normal screen is a persistent control. Native fullscreen is attempted on the game container; a fixed expanded view is used when the request is unavailable or denied. View changes do not rebuild the race. Reduced-motion preferences skip vehicle animation while retaining the two-second start and feedback moments.
+An explicit `?questionSetId=<UUID>` loads an accessible saved set through the existing `QBSupabase.getQuestionSet` API. A legacy `?questionSet=<title>` resolves only an exact unique title from the existing authorized `listQuestionSets` API. Both selection parameters are retained on the game-library exit link.
 
-Exit Game and outgoing navigation during an active race open a confirmation dialog. The pending transition and vehicle animation pause. Keep Racing resumes the remaining duration. Leave Race cancels the timer/animation, resets the model and introduction, and navigates to the listing. Browser Back after leaving returns to fresh character selection, including when a page is restored from the back/forward cache.
+The adapter validates 30 text-only questions, four nonempty distinct choices and one correct choice. Prompts, instructions, explanations, order and correct answers come from the authored set. Khmer language metadata is retained. Media-bearing or incompatible sets are rejected explicitly; they are not repeated, padded, silently truncated or replaced. Students may explicitly choose local math practice from the source selector. Catalog summary cards without stored questions cannot be presented as playable authored content.
 
-## Question source
+SDK loading is lazy, only for an explicit saved-set selection, and uses the existing pinned browser SDK version and existing account client. No new backend endpoint, permission, credential, RLS policy or database migration was introduced. Real signed-in account reads and saves were not exercised in this redesign; browser fixtures verified the UI/API contract and denied-access handling.
 
-Thirty distinct local arithmetic questions: 10 addition, 10 subtraction, 10 multiplication. Four options per question. This source is clearly disclosed. A selected library summary is preserved in navigation but does not supply these questions. No student-account saving is claimed.
+## Source ownership
 
-## Verification — 4 November 2026
+| File | Responsibility |
+| --- | --- |
+| `core.js` | Unchanged authoritative race state, validation, scoring and finish rules |
+| `app.js` | Four-screen orchestration, real bot integration, settings, pause, fullscreen and result UI |
+| `art.js` | Reusable layered rabbit/car and scenery DOM factories |
+| `sound.js` | Small Web Audio effects, persisted mute and lifecycle |
+| `questions.js` | Strict adapter for existing authorized saved-set APIs |
+| `styles.css` | Scoped design tokens, layouts, sprites, responsive states and reduced motion |
+| `index.html` | Existing route and Qubix shell; only the required game scripts |
+| `clock.js` | Retained legacy timer module covered by existing tests; runtime uses the shared MatchClock |
+| `assets/` | Optimized original game art, the approved font and its Apache 2.0 license |
+| `../../tests/rabbit-presentation.test.cjs` | Saved-content validation, denial and sound-effect regression tests |
 
-Run from the original project root:
+The unused `voice.js` was removed. Unused voice, legacy timer, adventure-setup, Lottie and answer-confetti runtime imports were removed from this game page. No second game route or duplicate scoring/bot implementation was added. Existing unrelated owner changes remain intact.
 
-```powershell
-node --test tests/rabbit-racing.test.cjs
-```
+## Art assets and animation
 
-11 automated tests pass: 30 distinct accurate questions; full perfect, all-incorrect, alternating/tie, last-correct and last-incorrect races; duplicate submissions/actions; equal distance steps and final-turn exclusivity; score/accuracy/completion; full reset; pause duration and queued callback cancellation; native timer binding.
+Original bitmap artwork was generated using the built-in image-generation tool, then converted to WebP without changing its composition. No animation library or runtime package was installed. Total shipped game art/font assets are approximately 2.1 MB, including transparent sprite atlases.
 
-A full 30-question browser playthrough alternated correct/incorrect answers, double-clicking each submission. Every turn moved only the permitted vehicle. Final question 30 moved only Dash: player 1500 m, opponent 1500 m. See Results became available after the last animation. Actual results: player wins the tie, 1500 points, 15 correct, 15 incorrect, 50% accuracy, 30 answered and 30 completed.
+| Asset | Independently rendered layers |
+| --- | --- |
+| `forest.webp` | Full-width forest valley backdrop |
+| `mountains.webp` | Separate mountain/waterfall depth layer |
+| `garage.webp` | Open-air forest garage backdrop |
+| `drivers.webp` | Uniform 4 × 4 atlas: Clover, Poppy, Luna, Dash rows; neutral, celebration, supportive, blink columns |
+| `vehicles.webp` | Four matching chassis and four separate wheel hubs |
+| `scenery.webp` | 3 × 2 atlas: tree, cloud, flag; start gate, dust, fence |
+| `/assets/fonts/luckiest-guy.ttf` | Shared existing Qubix principal face; game-local URL redirects to this canonical asset |
+| `/assets/fonts/luckiest-guy.LICENSE.css` | Shared complete Apache 2.0 license and upstream attribution, included in the public build |
 
-Browser controls verified:
-- Both vehicles stationary at start; the exit dialog held the start countdown beyond its two-second deadline.
-- Keep Racing resumed the remaining start/feedback/action duration.
-- Feedback and racing animations stayed paused while the exit dialog was open. During paused travel, vehicle positions remained player x=727.600, opponent x=730.350 across observations.
-- Native fullscreen worked; switching views mid-question preserved progress.
-- A temporary local server with Permissions-Policy fullscreen=() exercised the actual expanded-view fallback without changing game code.
-- Leaving during feedback returned to the game listing with questionSet=Space+Explorers. Browser Back returned to character selection.
-- Play Again returned to selection. A new race began with zero points/positions and question 1.
-- The Rabbit Racing card was verified in the Games to Explore listing and opened the game with its selected-set context.
-- Phone 480px and tablet 768px layouts had equal document client/scroll widths (449 and 737 respectively), including intro, question and track. Desktop/fullscreen layout was also exercised. Physical devices and narrower phone sizes were not independently checked.
-- No game errors in the complete 30-question browser run. The game page and five local assets returned HTTP 200; the SVG thumbnail parsed.
+Driver atlas cells use percentage coordinates; vehicle chassis sample the source band beginning at y=339 in the 1254 px atlas, and wheels at y=711. Scenery has a separate DOM layer for each object. Track lanes, finish/start markings, speed streaks and tactile UI panels are native CSS/DOM, not a flattened reference screenshot.
 
-The only intentional data limitations are the local math bank and unsaved results. No other games or shared game-state modules were changed. The listing registry and its two HTML entry pages were updated to add this game and refresh their script versions.
+Wheels rotate during real vehicle movement. Countdown engine anticipation never changes distance. Drivers blink and breathe; answer events select happy/supportive frames; suspension, clouds, trees, flags, dust and particles have scoped animations. Pause and reduced-motion rules apply to these layers.
+
+Asset prompt brief: original premium 2.5D hand-painted rabbit racing art; mint/coral/lilac/gold open-cockpit cars, goggles and scarves; forest mountains/waterfall and open-air garage; transparent, separately usable drivers, chassis, wheels and scenery; no UI text or logos in generated images. The first scenery atlas was rejected for edge artifacts and replaced by a cleaned transparent version. Only the selected final assets are shipped.
+
+Font source: Google Fonts, `apache/luckiestguy`, by Astigmatic. The complete upstream Apache license accompanies the font. No supplied reference screenshot is used as game art.
+
+## Verification — 2 December 2026
+
+Commands executed from the repository root:
+
+- `node frontend/scripts/check.mjs`: 98 JavaScript files syntax checked; 95/95 tests passed.
+- `python frontend/tests/verify_navigation.py --http --base-url http://127.0.0.1:8002`: 48 pages, 26 destinations, zero failures.
+- `node frontend/scripts/build.mjs`: 268 public files and 194 routing rules verified.
+- `git -c core.safecrlf=false diff --check`: passed.
+- Temporary Playwright/Chrome browser verification: 17 grouped checks passed, including full player and bot wins, zero speech calls, retry/lock/feedback timing, keyboard selection, pause/resume, restart, native/fallback fullscreen, exit, local persistence, authored-content API fixture and denied-access fallback.
+- All four views checked at 1440, 768, 390 and 320 px, with no horizontal document overflow; answer buttons meet the 44 px touch target and use at least 20 px text.
+- Real 120-frame RAF samples averaged approximately 59.98 FPS at 1440 and 390 px in headless desktop Chrome; p95 frame intervals were 17.2/17.8 ms. These are desktop measurements at two viewport sizes, not physical-phone benchmarks.
+- Actual before/after screenshots were captured for all four screens, plus updated mobile/result views. Visual review corrected the inherited answer-font size and lane-label overlap.
+- Final targeted checks also passed for Next Level (Medium questions with retained Luna), cached-page restoration, all six image decodes, breathing/starting anticipation, paused animation and reduced motion.
+- The race core SHA-256 is unchanged: `8815b2c628b511c4a577c284c03102fa032a7eb46e4dcB8e139817e5dcdc82e9` (case-insensitive).
+- Browser verification recorded zero uncaught page errors and zero failed local HTTP responses. Remote Google Fonts CSS was fulfilled locally in the deterministic harness; the game face itself was loaded from its real local font file.
+
+Limits: real hosted account access/save and physical-device audio/performance need acceptance testing. Existing project-wide mixed-module warning and docs-only legacy wildcard warning remain outside this visual change. No database operation, commit, push or production deployment was performed.
+
+Local review URL: http://localhost:8002/games/rabbit-racing/
+
+Screenshot/report location: the external Codex output folder `rabbit-redesign-20261202`, outside this project. The repository-root README remains the single engineering task tracker.
+
+## Global typography consolidation — 3 December 2026
+
+The approved font and license now live in frontend/assets/fonts, owned by frontend/assets/qubix-font.css. No Rabbit JavaScript, gameplay, artwork or layout rule changed. The two old font URLs redirect to their shared assets. The four-screen layout matches original stylesheet replay. See docs/DESIGN_SYSTEM.md and docs/GLOBAL_TYPOGRAPHY_AUDIT.md for current typography checks, exceptions and browser evidence; the earlier verification above records the original redesign.

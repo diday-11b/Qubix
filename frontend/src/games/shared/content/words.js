@@ -7,7 +7,7 @@ export const WORDS = {
       definition: 'A cat says meow.',
       hint: 'Listen for the short a sound.',
       fragment: ['c_t', ['a', 'o', 'u', 'e'], 'a'],
-      image: '/src/games/shared/content/images/cat.svg'
+      image: '/assets/game-art/alien-word-cat.svg'
     },
     {
       word: 'dog',
@@ -15,7 +15,7 @@ export const WORDS = {
       definition: 'A dog says woof.',
       hint: 'Listen for the short o sound.',
       fragment: ['d_g', ['o', 'a', 'i', 'e'], 'o'],
-      image: '/src/games/shared/content/images/dog.svg'
+      image: '/assets/game-art/alien-word-dog.svg'
     },
     {
       word: 'sun',
@@ -23,7 +23,7 @@ export const WORDS = {
       definition: 'The sun shines in the sky.',
       hint: 'Listen for the short u sound.',
       fragment: ['s_n', ['u', 'a', 'o', 'e'], 'u'],
-      image: '/src/games/shared/content/images/sun.svg'
+      image: '/assets/game-art/alien-word-sun.svg'
     },
     {
       word: 'fish',
@@ -31,7 +31,7 @@ export const WORDS = {
       definition: 'A fish swims in water.',
       hint: 'The word ends with the sh sound.',
       fragment: ['fi__', ['sh', 'ch', 'th', 'ph'], 'sh'],
-      image: '/src/games/shared/content/images/fish.svg'
+      image: '/assets/game-art/alien-word-fish.svg'
     },
     {
       word: 'boat',
@@ -39,7 +39,7 @@ export const WORDS = {
       definition: 'A boat sails on water.',
       hint: 'Two vowels make the long o sound.',
       fragment: ['b__t', ['oa', 'oo', 'ee', 'ai'], 'oa'],
-      image: '/src/games/shared/content/images/boat.svg'
+      image: '/assets/game-art/alien-word-boat.svg'
     }
   ],
   medium: [

@@ -1,0 +1,27 @@
+services:
+  qubix:
+    image: ${QUBIX_IMAGE:-qubix-app:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:-}
+    ports:
+      - "${QUBIX_BIND_ADDRESS:-127.0.0.1}:${QUBIX_PORT:-8080}:8080"
+    cpus: ${QUBIX_CPUS:-0.50}
+    mem_limit: ${QUBIX_MEMORY_LIMIT:-128m}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz', {signal:AbortSignal.timeout(1500)}).then(r=>{if(!r.ok) process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+    stop_grace_period: 10s

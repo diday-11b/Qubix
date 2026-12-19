@@ -8,3 +8,4 @@
 *.mp3 binary
 *.mp4 binary
 *.woff2 binary
+frontend/assets/vendor/supabase-2.118.0* -text

@@ -11,13 +11,13 @@ export default Object.freeze({
   category: 'phonics',
   language: 'dual',
   thumbnail: '/assets/game-art/ship-battle-cover.webp',
-  hero: '/src/games/ship-battle/assets/hero.svg',
+  hero: '/assets/game-art/ocean-adventure-hero.svg',
   heroAlt: 'A rabbit captain sails past a tropical island, dolphin, fish, turtle and coral reef.',
   styles: '/src/games/ship-battle/styles.css',
   focuses: ['Build confidence', 'Learn at your pace', 'Celebrate discoveries'],
   steps: [
-    'Open a learning question and try again if needed.',
-    'A correct answer unlocks your cannon. Retries reduce attack strength.',
+    'Open a learning question and choose one answer.',
+    'Correct answers fire your cannon; misses let the enemy attack.',
     'Defeat the enemy ship or finish ten rounds with more health.'
   ],
   introductionTitle: 'Ship Battle',

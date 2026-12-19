@@ -1,0 +1,50 @@
+(function (root) {
+  'use strict';
+  function render(container, options = {}) {
+    if (!container) return null;
+    const title = options.title || 'This activity';
+    const card = document.createElement('section');
+    card.className = 'qb-access-screen qb-card';
+    card.setAttribute('aria-labelledby', 'qb-access-title');
+    const crumb = document.createElement('nav');
+    crumb.className = 'qb-access-breadcrumb';
+    crumb.setAttribute('aria-label', 'Activity breadcrumb');
+    const back = document.createElement('a');
+    back.href = '/teacher-tools/index.html';
+    back.textContent = 'Teacher Tools';
+    const current = document.createElement('span');
+    current.setAttribute('aria-current', 'page');
+    current.textContent = title;
+    crumb.append(back, document.createTextNode(' / '), current);
+    const heading = document.createElement('h1');
+    heading.id = 'qb-access-title';
+    heading.textContent = 'Sign In Required';
+    const copy = document.createElement('p');
+    copy.className = 'qb-type-description';
+    copy.textContent = options.subtitle || 'Sign in with a teacher account to continue.';
+    const selected = document.createElement('p');
+    selected.className = 'qb-access-selected';
+    selected.textContent = title;
+    const actions = document.createElement('div');
+    actions.className = 'qb-actions qb-access-actions';
+    const signIn = document.createElement('a');
+    signIn.className = 'qb-button qb-button--mint';
+    signIn.href = (options.login || '/16._qubix_unified_sign_in_sign_up/code.html') + '?next=' + encodeURIComponent(options.next || 'student');
+    signIn.textContent = 'Sign In';
+    const demo = document.createElement(options.demoSupported ? 'a' : 'button');
+    demo.className = 'qb-button qb-button--plain';
+    if (options.demoSupported) demo.href = options.demoHref || '#';
+    else { demo.type = 'button'; demo.disabled = true; }
+    demo.textContent = 'Try Free Demo';
+    demo.setAttribute('aria-describedby', 'qb-access-demo-note');
+    const note = document.createElement('p');
+    note.id = 'qb-access-demo-note';
+    note.className = 'qb-access-note';
+    note.textContent = options.demoSupported ? 'Demo data stays in this browser and is never saved to your class.' : 'A free demo is not available for this tool yet.';
+    actions.append(signIn, demo);
+    card.append(crumb, heading, copy, selected, actions, note);
+    container.replaceChildren(card);
+    return card;
+  }
+  root.QBAccessScreen = Object.freeze({ render });
+})(typeof window !== 'undefined' ? window : globalThis);

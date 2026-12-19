@@ -1,2 +1,2 @@
-import '/assets/qbix-bot-engine.js';
+import '/assets/qubix-bot-engine.js';
 export const { MatchBot, MatchClock, winner, storeResult } = globalThis.QBCompetition;

@@ -1,4 +1,4 @@
-import { prepareLaunch } from './launch.js?v=11';
+import { prepareLaunch, takeLaunch } from './launch.js?v=11';
 import { element, link, applyGameStyles } from './dom.js?v=11';
 import { journey, selectedSet } from './navigation.js?v=11';
 import { gameHref } from './question-selection.js?v=11';
@@ -11,7 +11,7 @@ import {
 } from './settings-state.js?v=11';
 export function renderSettings(root, game, selection) {
   const schema = game.settings;
-  document.title = schema.title + ' — QBIX';
+  document.title = schema.title + ' — Qubix';
   applyGameStyles(game);
   root.classList.add('game-introduction', 'game-configuration');
   root.dataset.game = game.slug;
@@ -154,6 +154,8 @@ export function renderSettings(root, game, selection) {
   );
   if (game.gameplay) form.append(sourceBox);
   let starting = false;
+  let startupFailed = false;
+  let saved = saveSettings(schema, selection, values);
   const actions = element('div', 'game-intro-actions settings-actions');
   const back = link(
     'Back to Introduction',
@@ -165,18 +167,31 @@ export function renderSettings(root, game, selection) {
   play.disabled = true;
   play.setAttribute('aria-disabled', 'true');
   play.setAttribute('aria-describedby', 'settings-play-status settings-feedback');
-  actions.append(link('Back to Game Library', gameHref(null, selection), 'qb-button'), back, play);
-  form.append(summary, feedback, availability, actions);
-  function update(saved) {
+  actions.append(link('← Games to explore', gameHref(null, selection), 'qb-button qb-game-back'), back, play);
+  const startupError = element('p', 'settings-feedback settings-feedback--error');
+  startupError.setAttribute('role', 'alert');
+  startupError.hidden = true;
+  const reload = link('Reload settings', location.pathname + location.search, 'qb-button');
+  reload.hidden = true;
+  availability.setAttribute('role', 'status');
+  form.append(summary, feedback, availability, startupError, actions, reload);
+  function update() {
     const errors = validateSettings(schema, values);
     sourceName.textContent = game.practiceLabel?.(values) || 'Practice bank not connected.';
     play.disabled = starting || errors.length > 0 || !consent.checked || !game.gameplay;
     play.setAttribute('aria-disabled', String(play.disabled));
-    availability.textContent = game.gameplay
-      ? 'Review the practice bank above and confirm it to enable Play.'
-      : 'Play is not available for this game yet.';
+    play.textContent = starting ? 'Starting…' : 'Start Game';
+    consent.disabled = starting;
+    startupError.hidden = reload.hidden = !startupFailed;
+    startupError.textContent = startupFailed ? 'The game could not start. Reload settings to try again.' : '';
+    availability.textContent = starting
+      ? 'Loading your game.'
+      : game.gameplay
+        ? 'Review the practice bank above and confirm it to enable Play.'
+        : 'Play is not available for this game yet.';
     for (const { field, section, inputs, helper } of controls.values()) {
       const invalid = errors.some((error) => error.fields.includes(field.key));
+      section.disabled = starting;
       section.setAttribute('aria-invalid', String(invalid));
       for (const input of inputs) {
         if (field.type === 'choices') input.checked = input.value === String(values[field.key]);
@@ -194,13 +209,13 @@ export function renderSettings(root, game, selection) {
       : saved === false
         ? 'These settings apply here, but your browser could not save them.'
         : 'Your settings are saved for this game and question set on this device.';
-    feedback.classList.toggle('settings-feedback--error', errors.length > 0);
+    feedback.classList.toggle('settings-feedback--error', errors.length > 0 || !saved);
   }
   function changed(field, value) {
     values = changeSetting(schema, values, field.key, value);
     consent.checked = false;
-    const saved = saveSettings(schema, selection, values);
-    update(saved);
+    saved = saveSettings(schema, selection, values);
+    update();
   }
   consent.addEventListener('change', () => update());
   form.addEventListener('submit', async (event) => {
@@ -210,20 +225,21 @@ export function renderSettings(root, game, selection) {
       return;
     }
     starting = true;
+    startupFailed = false;
     update();
     try {
-      saveSettings(schema, selection, values);
       const launch = prepareLaunch(game, selection, values);
       const { startGame } = await import('./play.js?v=11');
-      history.pushState({}, '', gameHref(game.slug, selection, 'play'));
-      await startGame(root, game, selection, launch);
-    } catch (error) {
+      if (await startGame(root, game, selection, launch))
+        history.pushState({}, '', gameHref(game.slug, selection, 'play'));
+    } catch {
+      takeLaunch(game, selection);
       starting = false;
+      startupFailed = true;
       update();
-      feedback.textContent =
-        error.message || 'We could not start. Review your settings and try again.';
+      reload.focus();
     }
   });
   root.replaceChildren(steps, heading, how, selectedSet(selection), form);
-  update(saveSettings(schema, selection, values));
+  update();
 }

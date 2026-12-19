@@ -1,8 +1,8 @@
 {
-  "name": "qbix",
+  "name": "qubix",
   "version": "1.0.0",
   "private": true,
-  "description": "QBIX frontend and Supabase backend",
+  "description": "Qubix frontend and Supabase backend",
   "engines": {
     "node": "24.x"
   },

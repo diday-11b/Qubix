@@ -14,13 +14,7 @@ export function journey(selection, introduction = false) {
       arrow.setAttribute('aria-hidden', 'true');
       nav.append(arrow);
     }
-    const item = href ? link('', href, '') : element('button');
-    if (!href) {
-      item.type = 'button';
-      item.disabled = true;
-      item.setAttribute('aria-disabled', 'true');
-      item.title = 'Play is not available yet';
-    }
+    const item = href ? link('', href, '') : element('span', 'journey-step');
     const icon = element('span', 'journey-icon');
     icon.setAttribute('aria-hidden', 'true');
     icon.append(element('span', 'step-number', String(i + 1)), element('span', '', symbol));
@@ -49,6 +43,10 @@ export function selectedSet(selection) {
         selection.questionSet.kind + ' · ' + selection.questionSet.count + ' questions listed'
       )
     );
+  } else if (selection.status === 'unavailable') {
+    const warning = element('p', '', 'The selected question summary could not load. Local practice is available.');
+    warning.setAttribute('role', 'status');
+    box.append(warning, link('Retry question summary', location.pathname + location.search, 'game-text-link'));
   } else
     box.append(
       element(

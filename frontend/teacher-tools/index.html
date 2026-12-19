@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/assets/brand/qubix-owl-mark.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Tools | Qubix</title>
+  <link rel="stylesheet" href="/assets/qubix-font.css">
+  <script src="/assets/qubix-page-loader.js?v=2-larger"></script>
+  <link rel="stylesheet" href="/assets/qubix-design-system.css">
+  <link rel="stylesheet" href="/assets/qubix-teacher-tools.css?v=teacher-tools-hero-6">
+  <script defer src="/assets/qubix-design-system.js"></script>
+  <script defer src="/assets/vendor/supabase-2.118.0.js"></script>
+  <script defer src="/assets/supabase-config.js"></script>
+  <script defer src="/assets/qubix-supabase.js?v=teacher-tools-1"></script>
+<script defer src="/assets/qubix-access-screen.js?v=1"></script>
+  <script defer src="/assets/qubix-teacher-tools.js?v=teacher-tools-adventure-5"></script>
+</head>
+<body class="teacher-tools">
+  <qb-site-header adventure teacher-tools></qb-site-header>
+  <main class="tt-page">
+    <div id="tool-navigation" class="tt-adventure-toolbar-controls" hidden>
+      <a class="qb-button qb-button--plain" id="change-mode" href="/teacher-tools/index.html?tool=attendance" hidden>Attendance modes</a>
+      <button class="qb-button qb-button--plain tt-toolbar-labeled" id="attendance-today" type="button" hidden><span aria-hidden="true">☀</span><span>Today</span></button>
+      <button class="qb-button qb-button--plain tt-toolbar-labeled" id="attendance-calendar" type="button" hidden><span aria-hidden="true">▣</span><span>Calendar</span></button>
+      <span class="tt-weather tt-toolbar-labeled" id="attendance-weather" hidden><span aria-hidden="true">☀</span><span>Weather</span></span>
+      <button class="qb-button qb-button--plain tt-toolbar-icon" id="attendance-sound" type="button" hidden aria-label="Toggle sound" aria-pressed="true"><span aria-hidden="true">🔊</span></button>
+      <button class="qb-button qb-button--plain tt-toolbar-icon" id="attendance-fullscreen" type="button" hidden aria-label="Fullscreen"><span aria-hidden="true">⛶</span></button>
+      <button class="qb-button qb-button--plain tt-toolbar-icon" id="attendance-settings" type="button" hidden aria-label="Settings" aria-expanded="false"><span aria-hidden="true">⚙</span></button>
+    </div>
+    <header class="tt-hero">
+      <h1 class="qb-type-page" id="page-title">Teacher Tools</h1>
+      <p class="tt-hero-label">💡 Made by Teachers, for Teachers!</p>
+    </header>
+    <section class="qb-card tt-panel" id="hub" aria-label="Teacher tools">
+      <div class="tt-grid">
+        <article class="qb-card tt-tool-card" data-tool-card="stars">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/star-chart.png" alt="Star Chart preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Star Chart</h2>
+          <p class="qb-type-description">Award stars, set a class goal, and help learners unlock stickers.</p>
+          <a class="qb-button qb-type-button" href="/teacher-tools/index.html?tool=stars" aria-label="Start Star Chart">Start</a>
+        </article>
+        <article class="qb-card tt-tool-card" data-tool-card="attendance">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/attendance.png" alt="Attendance preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Attendance</h2>
+          <p class="qb-type-description">Welcome learners with a visual check-in and track who’s here.</p>
+          <a class="qb-button qb-button--blue qb-type-button" href="/teacher-tools/index.html?tool=attendance" aria-label="Start Attendance">Start</a>
+        </article>
+        <article class="qb-card tt-tool-card" data-tool-card="noise">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/noise-meter.png" alt="Classroom Noise Meter preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Classroom Noise Meter</h2>
+          <p class="qb-type-description">Listen locally and help the room settle without recording audio.</p>
+          <a class="qb-button qb-button--mint qb-type-button" href="/teacher-tools/index.html?tool=noise" aria-label="Start Classroom Noise Meter">Start</a>
+        </article>
+        <article class="qb-card tt-tool-card" data-tool-card="timer">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/classroom-timer.png" alt="Classroom Timer preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Classroom Timer</h2>
+          <p class="qb-type-description">Keep classroom routines moving with a friendly visual countdown.</p>
+          <a class="qb-button qb-button--blue qb-type-button" href="/teacher-tools/index.html?tool=timer" aria-label="Start Classroom Timer">Start</a>
+        </article>
+        <article class="qb-card tt-tool-card tt-tool-card--planned" data-tool-card="question-of-day">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/question-of-day.png" alt="Question of the Day preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Question of the Day</h2>
+          <p class="qb-type-description">Ask a class question and collect responses.</p>
+          <span class="tt-coming">Coming Soon</span>
+        </article>
+        <article class="qb-card tt-tool-card tt-tool-card--planned" data-tool-card="cvc-worksheet">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/cvc-worksheet.png" alt="CVC Worksheet Generator preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">CVC Worksheet Generator</h2>
+          <p class="qb-type-description">Create printable practice for the CVC words you teach.</p>
+          <span class="tt-coming">Coming Soon</span>
+        </article>
+        <article class="qb-card tt-tool-card tt-tool-card--planned" data-tool-card="behavior-races">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/behavior-races.png" alt="Behavior Races preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Behavior Races</h2>
+          <p class="qb-type-description">Move classroom teams toward a shared finish line.</p>
+          <span class="tt-coming">Coming Soon</span>
+        </article>
+        <article class="qb-card tt-tool-card tt-tool-card--planned" data-tool-card="morning-checkin">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/attendance-alt.png" alt="Morning Check-In preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Morning Check-In</h2>
+          <p class="qb-type-description">Welcome learners with a friendly daily check-in.</p>
+          <span class="tt-coming">Coming Soon</span>
+        </article>
+        <article class="qb-card tt-tool-card" data-tool-card="name-wheel">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/name-wheel.png" alt="Name Wheel preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Name Wheel</h2>
+          <p class="qb-type-description">Spin the authorized class roster to choose a learner.</p>
+          <a class="qb-button qb-button--blue qb-type-button" href="/20._qubix_teacher_classroom_utility_suite/code.html" aria-label="Open Name Wheel tools">Open tools</a>
+        </article>
+        <article class="qb-card tt-tool-card" data-tool-card="student-grouper">
+          <div class="tt-art"><img src="/assets/teacher-tools-thumbnails/student-grouper.png" alt="Student Grouper preview" loading="lazy" width="720" height="450"></div>
+          <h2 class="qb-type-card">Student Grouper</h2>
+          <p class="qb-type-description">Build balanced groups from the selected class roster.</p>
+          <a class="qb-button qb-button--blue qb-type-button" href="/20._qubix_teacher_classroom_utility_suite/code.html" aria-label="Open Student Grouper tools">Open tools</a>
+        </article>
+        <article class="qb-card tt-tool-card tt-tool-card--planned" data-tool-card="score-tracker">
+          <div class="tt-art" aria-hidden="true"><svg viewBox="0 0 360 180"><use href="/assets/teacher-tools-art.svg#score"/></svg></div>
+          <h2 class="qb-type-card">Score Tracker</h2>
+          <p class="qb-type-description">Track points for classroom teams on a live podium.</p>
+          <span class="tt-coming">Coming Soon</span>
+        </article>
+        <article class="qb-card tt-tool-card" data-tool-card="dice">
+          <div class="tt-art" aria-hidden="true"><svg viewBox="0 0 360 180"><use href="/assets/teacher-tools-art.svg#dice"/></svg></div>
+          <h2 class="qb-type-card">Dice</h2>
+          <p class="qb-type-description">Roll virtual dice for maths activities and classroom fun.</p>
+          <a class="qb-button qb-button--blue qb-type-button" href="/20._qubix_teacher_classroom_utility_suite/code.html" aria-label="Open Dice tools">Open tools</a>
+        </article>
+      </div>
+    </section>
+    <section class="qb-card tt-panel" id="modes" aria-label="Choose an attendance mode" hidden>
+      <div class="tt-grid tt-modes">
+        <article class="qb-card tt-tool-card">
+          <div class="tt-art tt-art-hero"><img src="/assets/teacher-tools-thumbnails/attendance.png" alt="Superhero attendance preview" width="720" height="450"></div>
+          <h2 class="qb-type-card">Superhero Attendance</h2>
+          <p class="qb-type-description">Tap your superhero and watch them fly.</p>
+          <a class="qb-button qb-type-button" href="?tool=attendance&amp;mode=superhero" data-mode="superhero" aria-label="Start Superhero Attendance">Start</a>
+        </article>
+        <article class="qb-card tt-tool-card">
+          <div class="tt-art tt-art-penguin"><img src="/assets/attendance-adventure/fantasy-environment.png" alt="Penguin adventure preview" width="720" height="450"></div>
+          <h2 class="qb-type-card">Penguin Wake-Up</h2>
+          <p class="qb-type-description">Tap your sleeping penguin to wake it up.</p>
+          <a class="qb-button qb-button--blue qb-type-button" href="?tool=attendance&amp;mode=penguin" data-mode="penguin" aria-label="Start Penguin Wake-Up">Start</a>
+        </article>
+        <article class="qb-card tt-tool-card">
+          <div class="tt-art tt-art-mood"><img src="/assets/teacher-tools-thumbnails/attendance-alt.png" alt="Mood check-in preview" width="720" height="450"></div>
+          <h2 class="qb-type-card">Mood Check-In</h2>
+          <p class="qb-type-description">Choose a mood and make a face to check in.</p>
+          <a class="qb-button qb-button--mint qb-type-button" href="?tool=attendance&amp;mode=mood" data-mode="mood" aria-label="Start Mood Check-In">Start</a>
+        </article>
+      </div>
+    </section>
+    <section class="qb-card tt-panel tt-noise-panel" id="noise-panel" aria-labelledby="noise-title" hidden>
+      <div class="tt-noise-header">
+        <div><h2 class="qb-type-section" id="noise-title">Classroom Noise Meter</h2><p class="qb-type-body">Audio is measured in this browser only. Nothing is recorded or uploaded.</p></div>
+        <span class="qb-badge qb-badge--mint" id="noise-status" role="status" aria-live="polite">Ready</span>
+      </div>
+      <div class="tt-noise-controls">
+        <label class="qb-field qb-type-label" for="noise-theme">Theme
+          <select class="qb-select" id="noise-theme"><option value="birds">Sleepy Birds</option><option value="snake">Quiet Snake</option></select>
+        </label>
+        <label class="qb-field qb-type-label" for="noise-threshold">Noise threshold <output id="noise-threshold-value" for="noise-threshold">20%</output>
+          <input class="qb-input" id="noise-threshold" type="range" min="0.05" max="0.5" step="0.01" value="0.2">
+        </label>
+      </div>
+      <div class="tt-noise-scene" id="noise-scene" data-theme="birds" data-state="idle" aria-label="Noise meter visualization">
+        <div class="tt-noise-art" aria-hidden="true"><span class="tt-noise-creature"></span><i></i><b></b></div>
+        <strong id="noise-reading">Ready to listen</strong>
+        <progress id="noise-level" max="1" value="0" aria-label="Current noise level"></progress>
+      </div>
+      <p class="tt-status" id="noise-error" role="alert" hidden></p>
+      <div class="tt-actions">
+        <button class="qb-button qb-button--mint" id="noise-start" type="button">Start microphone</button>
+        <button class="qb-button qb-button--plain" id="noise-stop" type="button" disabled>Stop</button>
+        <button class="qb-button qb-button--plain" id="noise-reset" type="button">Reset</button>
+        <button class="qb-button qb-button--blue" id="noise-fullscreen" type="button">Full screen</button>
+      </div>
+    </section>
+    <section class="qb-card tt-panel tt-timer-panel" id="timer-panel" aria-labelledby="timer-title" hidden>
+      <div class="tt-noise-header">
+        <div><h2 class="qb-type-section" id="timer-title">Classroom Timer</h2><p class="qb-type-body">Choose a theme and count down together.</p></div>
+        <span class="qb-badge qb-badge--mint" id="timer-status" role="status" aria-live="polite">Ready</span>
+      </div>
+      <div class="tt-noise-controls">
+        <label class="qb-field qb-type-label" for="timer-theme">Theme
+          <select class="qb-select" id="timer-theme"><option value="popcorn">Popcorn</option><option value="bubblegum">Bubblegum</option><option value="catapult">Bed Catapult</option></select>
+        </label>
+        <label class="qb-field qb-type-label" for="timer-duration">Duration
+          <select class="qb-select" id="timer-duration"><option value="60">1 minute</option><option value="180" selected>3 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="custom">Custom</option></select>
+        </label>
+        <label class="qb-field qb-type-label" id="timer-custom-field" for="timer-custom" hidden>Custom minutes
+          <input class="qb-input" id="timer-custom" type="number" min="1" max="120" step="1" value="3">
+        </label>
+      </div>
+      <div class="tt-timer-scene" id="timer-scene" data-theme="popcorn" data-state="ready">
+        <div class="tt-timer-art" aria-hidden="true"><span class="tt-timer-creature"></span><i></i><b></b></div>
+        <strong id="timer-reading" role="timer" aria-label="3 minutes remaining">03:00</strong>
+        <progress id="timer-progress" max="180" value="180" aria-label="Timer progress"></progress>
+      </div>
+      <p class="tt-status" id="timer-error" role="alert" hidden></p>
+      <div class="tt-actions">
+        <button class="qb-button qb-button--mint" id="timer-start" type="button">Start</button>
+        <button class="qb-button qb-button--plain" id="timer-pause" type="button" disabled>Pause</button>
+        <button class="qb-button qb-button--plain" id="timer-reset" type="button">Reset</button>
+        <button class="qb-button qb-button--blue" id="timer-fullscreen" type="button">Full screen</button>
+      </div>
+    </section>
+    <section class="qb-card tt-panel" id="workspace" aria-label="Classroom workspace" hidden>
+      <div class="tt-filters" id="filters" hidden>
+        <label class="qb-field qb-type-label">Class
+          <select class="qb-select" id="class-select"><option value="">Select a class</option></select>
+        </label>
+        <label class="qb-field qb-type-label" id="date-field" hidden>Attendance date
+          <input class="qb-input" id="attendance-date" type="date" required>
+        </label>
+      </div>
+      <p class="tt-status qb-type-description" id="status" role="status" aria-live="polite">Loading your classes…</p>
+      <div class="tt-actions" id="recovery" hidden>
+        <button class="qb-button qb-button--plain" type="button" id="retry">Retry</button>
+        <button class="qb-button qb-button--plain" type="button" id="refresh" hidden>Reload saved state</button>
+      </div>
+      <div id="board" class="tt-board" hidden></div>
+    </section>
+  </main>
+  <dialog class="qb-card tt-dialog" id="tool-dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form">
+      <h2 class="qb-type-card" id="dialog-title"></h2>
+      <div class="tt-dialog-content" id="dialog-content"></div>
+      <div class="tt-actions">
+        <button class="qb-button qb-button--plain" type="button" id="dialog-cancel">Cancel</button>
+        <button class="qb-button qb-button--mint" type="submit" id="dialog-confirm">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -22,6 +22,7 @@ export class Session{
   return {accepted:true,correct};
  }
  retry(){if(this.paused||this.phase!=='feedback')return false;this.phase='question';return true;}
+ resolveWrong(){if(this.paused||this.phase!=='feedback')return false;this.completed.add(this.question.id);this.phase='animating';return true;}
  reward(bonus=0){if(this.paused||this.phase!=='ready'||!Number.isSafeInteger(bonus)||bonus<0||bonus>1000)return false;this.completed.add(this.question.id);this.bonus+=bonus;this.phase='animating';return true;}
  advance(){if(this.paused||this.phase!=='animating')return false;if(this.solved===this.total){this.phase='complete';this.index=-1;}else{this.index=this.questions.findIndex(q=>!this.completed.has(q.id));this.phase='question';}return true;}
  result(){if(this.phase!=='complete')throw Error('The round is not complete.');return {completed:this.solved,total:this.total,firstTry:this.firstTry,wrongAttempts:this.wrongAttempts,accuracy:Math.round(this.firstTry/this.total*100),bonus:this.bonus};}

@@ -25,7 +25,7 @@ class Navigation(HTMLParser):
     def handle_endtag(self, tag):
         if tag in self.stack: self.stack=self.stack[:len(self.stack)-1-self.stack[::-1].index(tag)]
 
-def run(http=False):
+def run(http=False, base_url="http://127.0.0.1:8002"):
     failures=[]; targets={}; inventory=[]; parsed={}
     files=sorted(p for p in ROOT.rglob('*.html') if not any(v in p.parts for v in ['.git','supabase','dist','node_modules','.vercel']))
     for path in files:
@@ -50,14 +50,14 @@ def run(http=False):
         targets.setdefault(web,[]).append(source)
     for file,parser in parsed.items():
         for href in parser.links: check(href,file.relative_to(ROOT).as_posix())
-    for source in ['assets/qbix-design-system.js','assets/qbix-game-detail-screen.js']:
+    for source in ['assets/qubix-design-system.js','assets/qubix-game-detail-screen.js']:
         text=(ROOT/source).read_text(encoding='utf-8-sig').replace(chr(92)+'"','"')
         for href in re.findall(r'href="([^"<>]+)"',text):
             if href.startswith('/') and '${' not in href: check(href,source)
     if http:
         def request(path):
             try:
-                with urllib.request.urlopen('http://127.0.0.1:8000'+path,timeout=8) as response:
+                with urllib.request.urlopen(base_url.rstrip('/')+path,timeout=8) as response:
                     if response.status!=200: return {'href':path,'reason':'HTTP '+str(response.status)}
             except Exception as error: return {'href':path,'reason':str(error)}
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -65,8 +65,8 @@ def run(http=False):
     return {'pages_checked':len(files),'unique_destinations':len(targets),'http_checked':http,'failures':failures,'inventory':inventory,'paths':targets}
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--http',action='store_true');parser.add_argument('--report');args=parser.parse_args()
-    result=run(args.http)
+    parser=argparse.ArgumentParser();parser.add_argument('--http',action='store_true');parser.add_argument('--report');parser.add_argument('--base-url', default='http://127.0.0.1:8002');args=parser.parse_args()
+    result=run(args.http, args.base_url)
     if args.report: Path(args.report).write_text(json.dumps(result,indent=2),encoding='utf-8')
     print(f"Checked {result['pages_checked']} pages and {result['unique_destinations']} unique local destinations; {len(result['failures'])} failures.")
     for failure in result['failures']: print(failure)

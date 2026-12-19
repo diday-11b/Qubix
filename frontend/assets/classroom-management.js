@@ -200,7 +200,13 @@
     if (!QBSupabase.configured) { setStatus("Connect Supabase and apply the class management migrations to load real class data. No sample learners are shown.", true); return; }
     try {
       const session = await QBSupabase.getSession();
-      if (!session) { setStatus("Sign in with a teacher account to manage your classes."); return; }
+      if (!session) {
+        const signIn = el("a", "", "Sign in");
+        signIn.href = "/16._qubix_unified_sign_in_sign_up/code.html?next=classes";
+        setStatus("");
+        $("status").replaceChildren(signIn, " with a teacher account to manage your classes.");
+        return;
+      }
       const profile = await QBSupabase.getProfile(session.user.id);
       if (!profile || profile.role !== "teacher") { setStatus("This area is available to teacher accounts only.", true); return; }
       $("sign-out").hidden = false; $("new-class").hidden = false;

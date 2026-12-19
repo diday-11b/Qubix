@@ -4,7 +4,6 @@
       const empty = document.querySelector('#empty');
       const emptyTitle = document.querySelector('#empty-title');
       const emptyDetail = document.querySelector('#empty-detail');
-      const createLink = document.querySelector('#create-link');
       const dialog = document.querySelector('#preview-dialog');
       let activeCategory = 'all';
       let activeCollection = 'all';
@@ -24,10 +23,9 @@
         }
         empty.hidden = visible > 0 || activeCollection === 'mine';
         document.querySelector('#personal-library').hidden = activeCollection !== 'mine';
-        const personalEmpty = activeCollection === 'mine' || activeCollection === 'favorites';
-        emptyTitle.textContent = activeCollection === 'mine' ? 'Your question sets will show up here.' : activeCollection === 'favorites' ? 'No favorites yet.' : 'No question sets match your search.';
-        emptyDetail.textContent = activeCollection === 'mine' ? 'Create a set to start building your own library.' : activeCollection === 'favorites' ? 'Tap the heart on a set to save it here.' : 'Try another search or subject.';
-        createLink.hidden = !personalEmpty || activeCollection === 'favorites';
+        const showFavorites = activeCollection === 'favorites';
+        emptyTitle.textContent = showFavorites ? 'No favorites yet.' : 'No question sets match your search.';
+        emptyDetail.textContent = showFavorites ? 'Tap the heart on a set to save it here.' : 'Try another search or subject.';
       }
 
       let favorites = [];
@@ -45,7 +43,8 @@
         document.querySelectorAll('.filter-chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip === button)));
         update();
       }));
-      document.querySelectorAll('.collection-tab').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.collection-tab').forEach(button => button.addEventListener('click', (event) => {
+        event.preventDefault();
         activeCollection = button.dataset.collection;
         search.value = ''; activeCategory = 'all';
         document.querySelectorAll('.filter-chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.filter === 'all')));

@@ -54,7 +54,7 @@
    }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { color: var(--qb-text); font-family:var(--qb-font,"Luckiest Guy","Noto Sans Khmer",sans-serif); }
+body { color: var(--qb-text); font-family:var(--font-primary); }
 :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--qb-focus);
 
   outline-offset: 3px; }

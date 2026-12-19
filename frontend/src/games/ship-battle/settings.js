@@ -20,7 +20,7 @@ const fields = [
       {
         value: 'practice',
         label: 'Practice',
-        description: 'Helpful hints from the start. Unlimited retries.'
+        description: 'Helpful hints from the start.'
       },
       {
         value: 'adventure',
@@ -71,17 +71,17 @@ const fields = [
       {
         value: 'original',
         label: 'Coral Captain',
-        image: '/src/games/ship-battle/assets/captain-ship.svg'
+        image: '/assets/game-art/ocean-captain-ship.svg'
       },
       {
         value: 'mint',
         label: 'Mint Explorer',
-        image: '/src/games/ship-battle/assets/captain-ship.svg'
+        image: '/assets/game-art/ocean-captain-ship.svg'
       },
       {
         value: 'violet',
         label: 'Violet Voyager',
-        image: '/src/games/ship-battle/assets/captain-ship.svg'
+        image: '/assets/game-art/ocean-captain-ship.svg'
       }
     ]
   }

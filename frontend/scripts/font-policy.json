@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "principalFamily": "Luckiest Guy",
+  "languageFallback": {
+    "family": "Noto Sans Khmer",
+    "reason": "Khmer glyph coverage absent from the principal face; previously approved fallback, not a second decorative font."
+  },
+  "canonicalStylesheet": "assets/qubix-font.css",
+  "compatibilityStylesheets": [
+    "src/styles/fonts.css"
+  ],
+  "allowedTokens": [
+    "--font-primary",
+    "--font-khmer",
+    "--font-icons",
+    "--font-symbols",
+    "--font-emoji"
+  ],
+  "requiredTokens": [
+    "--font-primary",
+    "--font-khmer",
+    "--qb-font",
+    "--font-weight-regular",
+    "--font-size-display",
+    "--font-size-page",
+    "--font-size-section",
+    "--font-size-card",
+    "--font-size-body",
+    "--font-size-description",
+    "--font-size-button",
+    "--font-size-label",
+    "--font-size-caption",
+    "--font-size-question",
+    "--font-size-answer",
+    "--font-size-score",
+    "--font-line-body",
+    "--font-line-heading"
+  ],
+  "resources": [
+    {
+      "file": "assets/fonts/luckiest-guy.ttf",
+      "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980"
+    },
+    {
+      "file": "assets/fonts/noto-sans-khmer.ttf",
+      "sha256": "f37a8431a0c5d5ed2f81a767417546aca576a81fb7eff9c924d46aecf828f2ca"
+    },
+    {
+      "file": "assets/fonts/luckiest-guy.LICENSE.css",
+      "sha256": "cc2495df968fe41fcf7b5fc42b823cb2803e782e4687974fb372047fcb7bae90"
+    },
+    {
+      "file": "assets/fonts/noto-sans-khmer.LICENSE.css",
+      "sha256": "f5d6df51435a685ad2e48dfa6863eb48e26b9d1f121f724f7da2a5fa58e2b034"
+    }
+  ],
+  "exceptions": [
+    {
+      "file": "literacy.html",
+      "kind": "protected-literacy",
+      "sha256": "631ef5499df0fd314dcfb03c1e0e54293c9ed99291d5ff73dae5454ef061c903",
+      "reason": "Owner forbids Smart Literacy modifications; retain its existing approved language/font declarations without changing source."
+    },
+    {
+      "file": "assets/qubix-literacy.css",
+      "kind": "protected-literacy",
+      "sha256": "e062144aae65380c30bedea3a9adbb261bcab0c1ae51ad78e85a1667b8d2d9e5",
+      "reason": "Owner forbids Smart Literacy modifications; retain its existing approved language/font declarations without changing source."
+    },
+    {
+      "file": "assets/qubix-literacy.js",
+      "kind": "protected-literacy",
+      "sha256": "273ec5ed7364c4adafa77d02cbfa73c179c5d40c7991b2f3479baad60affde44",
+      "reason": "Owner forbids Smart Literacy modifications; retain its existing approved language/font declarations without changing source."
+    },
+    {
+      "file": "assets/game-art/alien-spelling.svg",
+      "kind": "approved-artwork",
+      "sha256": "631efe6a8dcb510de5d56673cdd528c630b3de094a06a2d32088dfc7fb8c10c7",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "assets/game-art/balloon-pop-math-sprint.svg",
+      "kind": "approved-artwork",
+      "sha256": "5f67c0824145d45ef442d025714bd4cd9f1d91d16c153000baed65248694f84d",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "assets/game-art/claw-machine-toy-drop.svg",
+      "kind": "approved-artwork",
+      "sha256": "7d399db303fe2a62f8b6489222f2061c2c8214d52ab6cba2c27553c67ae9a375",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "assets/game-art/potion-lab-alchemy.svg",
+      "kind": "approved-artwork",
+      "sha256": "bfdb3edd2cbd3c2b1b8248a17aff4a98b725d3835710fea2befd0e2f171e50e6",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "assets/game-art/subject-khmer.svg",
+      "kind": "approved-artwork",
+      "sha256": "027559a8f7fa4226d3510429f5bd8c2098bf38ac0651186d5e0ca9e65d0616f1",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "assets/game-art/wheel-spin-carnival.svg",
+      "kind": "approved-artwork",
+      "sha256": "ac8374f4c28e5fa80b0cb9d3e252d584a04d4949a28ace5da202e42f85d5a318",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "src/games/alien-spelling/assets/thumbnail.svg",
+      "kind": "approved-artwork",
+      "sha256": "f52fb8d0aa431d80bcb75633150aafff745c4e6e0e25d5ac4b3db84c1eb34ad5",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "src/games/balloon-pop-math-sprint/assets/thumbnail.svg",
+      "kind": "approved-artwork",
+      "sha256": "c27b63e1b12ab75855ffcef7efe1e00b5f40c8c3b3e7ce569a198b457e888ee4",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "src/games/claw-machine-toy-drop/assets/thumbnail.svg",
+      "kind": "approved-artwork",
+      "sha256": "e5ea5bab6645db049aa0270ed7d5603c5de6ca6a3ea35509cec213827bb52e4b",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "src/games/potion-lab-alchemy/assets/thumbnail.svg",
+      "kind": "approved-artwork",
+      "sha256": "23c1fd302e99b62b8566a1fd0bc6048fc6fc2d54479f59e293d6dfc8d66f93b1",
+      "reason": "Existing illustrated game/subject artwork; preserve original SVG text and layout."
+    },
+    {
+      "file": "assets/vendor/lottie-light-5.12.2.min.js",
+      "kind": "vendor",
+      "sha256": "23cd2c01be3d4da8bb664645d03afaff40879c62dc5f8dfe075ab3aa35c108f3",
+      "reason": "Existing pinned third-party SVG animation renderer; font handling is library implementation, not an application face selection."
+    }
+  ]
+}

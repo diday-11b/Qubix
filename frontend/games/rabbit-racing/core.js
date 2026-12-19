@@ -59,7 +59,7 @@
       this.answered = 0;
       this.completed = 0;
       this.wrongAttempts = 0;
-      this.attempts = 0;
+      this.attempted = false;
       this.last = null;
       this.botRounds = new Set();
       this.finishWinner = null;
@@ -73,22 +73,22 @@
     openQuestion() {
       if (!['starting', 'between'].includes(this.phase) || this.completed >= TOTAL) return false;
       this.phase = 'question';
-      this.attempts = 0;
+      this.attempted = false;
       return true;
     }
     submit(choice) {
-      if (this.phase !== 'question' || !this.questions[this.completed].options.includes(choice))
-        return null;
-      const correct = choice === this.questions[this.completed].answer;
+      if (this.phase !== 'question' || this.attempted) return null;
+      const question = this.questions[this.completed];
+      if (!question.options.includes(choice)) return null;
+      this.attempted = true;
+      const correct = choice === question.answer;
       this.answered++;
-      this.attempts++;
       if (!correct) {
         this.wrongAttempts++;
         return { correct: false };
       }
       this.correct++;
-      const boost = this.attempts === 1 ? STEP : 70;
-      this.score += boost;
+      const boost = STEP;
       this.last = Object.freeze({
         correct: true,
         mover: 'player',
@@ -97,6 +97,19 @@
         beforeOpponent: this.opponent
       });
       this.phase = 'feedback';
+      return this.last;
+    }
+    miss() {
+      if (this.phase !== 'question') return false;
+      this.last = Object.freeze({
+        correct: false,
+        mover: 'opponent',
+        boost: 0,
+        beforePlayer: this.player,
+        beforeOpponent: this.opponent
+      });
+      this.completed++;
+      this.phase = this.finishWinner || this.completed === TOTAL ? 'finished' : 'between';
       return this.last;
     }
     botMove(id, correct) {
@@ -117,6 +130,7 @@
     beginRace() {
       if (this.phase !== 'feedback' || this.finishWinner) return null;
       this.phase = 'racing';
+      this.score += this.last.boost;
       this.player = Math.min(FINISH, this.player + this.last.boost);
       if (this.player >= FINISH) this.finishWinner = 'player';
       return this.last;

@@ -1,133 +1,35 @@
-/* Visual identity for Claw Machine Toy Drop. Shared layout lives in ../shared/styles.css. */
-.game-introduction[data-game='claw-machine-toy-drop'] {
-  --game-accent: #f5a4d1;
-  --game-soft: #fff0f9;
-}
-
-/* Playable game interaction */
-.claw-cabinet {
-  padding: 20px;
-  border: 8px solid #f08bbb;
-  border-radius: 24px;
-  background: linear-gradient(#b8eaff, #e9dcff);
-  box-shadow: inset 0 0 0 3px #253247;
-  overflow: hidden;
-}
-.claw-rail {
-  position: relative;
-  height: 100px;
-  border-top: 6px solid #253247;
-}
-.moving-claw {
-  position: absolute;
-  top: 0;
-  font-size: 75px;
-  line-height: 1;
-  transform: translateX(-50%);
-  color: #253247;
-}
-.moving-claw:before {
-  content: '';
-  display: block;
-  margin: auto;
-  width: 4px;
-  height: 35px;
-  background: #253247;
-}
-.toy-shelf {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.toy-target {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 0;
-  min-height: 105px;
-  border: 2px solid #253247;
-  border-radius: 14px;
-  background: #fff;
-  font: inherit;
-  cursor: pointer;
-  overflow-wrap: anywhere;
-}
-.toy-target img {
-  width: 70px;
-  height: 65px;
-  object-fit: contain;
-}
-.toy-target[aria-pressed='true'] {
-  background: #ffe27f;
-  outline: 3px solid #175b78;
-}
-.collection-count {
-  text-align: center;
-  font-size: 18px;
-}
-.claw-dropping {
-  animation: claw-drop 1s ease-in-out both;
-}
-@keyframes claw-drop {
-  50% {
-    top: 85px;
-  }
-  to {
-    top: 0;
-  }
-}
-@media (max-width: 500px) {
-  .claw-cabinet {
-    padding: 10px;
-  }
-  .toy-shelf {
-    gap: 6px;
-  }
-  .toy-target {
-    font-size: 12px;
-  }
-  .toy-target img {
-    width: 45px;
-  }
-}
-
-.toy-grabbed {
-  animation: collected-toy 1s ease both;
-}
-@keyframes collected-toy {
-  45% {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-65px) scale(0.6);
-    opacity: 0;
-  }
-}
-
-.toy-shelf > .toy-target {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-}
-.claw-toy {
-  font-size: clamp(32px, 7vw, 64px);
-}
-.claw-cabinet input[type='range'] {
-  width: 100%;
-}
-.bot-claw-action {
-  padding: 12px;
-  font-size: 16px;
-}
-.playing-game input[type='range'] {
-  width: 100%;
-  min-height: 48px;
-}
-.claw-rail {
-  min-height: 100px;
-}
-.moving-claw {
-  transition: left 0.2s ease;
-}
+/* Premium Claw Machine Toy Drop visuals. Game lifecycle remains in shared play.js. */
+.game-introduction[data-game='claw-machine-toy-drop'] { --game-accent:#f5a4d1; --game-soft:#fff0f9; }
+.claw-battlefield { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+.claw-cabinet { position:relative; min-width:0; aspect-ratio:2/3; overflow:hidden; border-radius:22px; filter:drop-shadow(0 8px 0 #b8c0cf); }
+.claw-machine-art { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; }
+.claw-chamber { position:absolute; inset:20% 15% 29%; overflow:hidden; }
+.claw-rail { position:absolute; inset:0; }
+.claw-rig { position:absolute; top:0; left:50%; width:25%; height:44%; transform:translateX(-50%); transition:left .35s cubic-bezier(.2,.8,.25,1); z-index:3; }
+.claw-cable { position:absolute; top:-18%; left:50%; width:3px; height:28%; transform:translateX(-50%); background:#253247; border-radius:999px; box-shadow:0 0 0 1px #7d8797; z-index:-1; }
+.claw-art { display:block; width:100%; height:auto; object-fit:contain; }
+.claw-rig.is-dropping { animation:claw-lower .65s ease-in-out both; }
+.claw-rig.is-closing .claw-art { filter:saturate(1.2) drop-shadow(0 4px 5px #ffcf5b); }
+.claw-rig.is-lifting { animation:claw-lift .65s ease-in-out both; }
+.claw-rig.is-opening .claw-art { animation:claw-open .4s ease both; }
+.carried-toy { position:absolute; left:50%; bottom:-20%; width:72%; transform:translateX(-50%); z-index:-1; }
+.carried-toy.is-released { animation:toy-release .5s ease-in both; }
+.toy-shelf { position:absolute; inset:auto 4% 1% 4%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2%; align-items:end; }
+.toy-target { display:flex; flex-direction:column; align-items:center; justify-content:end; min-width:0; min-height:82px; padding:2px; border:0; background:transparent; color:#253247; text-align:center; transition:opacity .2s,transform .2s; }
+.toy-target.is-hidden { opacity:.15; transform:scale(.75); }
+.claw-toy { width:100%; max-width:84px; height:72px; object-fit:contain; display:block; }
+.toy-target strong { font-size:clamp(.55rem,1.1vw,.75rem); line-height:1.15; white-space:nowrap; }
+.bot-claw-rig { opacity:.76; transform:translateX(-50%) scale(.82); transform-origin:top center; }
+.bot-claw-rig .claw-art { filter:hue-rotate(155deg) saturate(.8); }
+.bot-claw-action { grid-column:1/-1; margin:0; padding:10px 14px; border-radius:12px; background:#edf3ff; color:#253247; text-align:center; font-size:clamp(.8rem,1.5vw,1rem); }
+.claw-cabinet[data-actor='competitor'] { opacity:.86; }
+.claw-result { margin:14px 0 0; padding:10px 14px; border-radius:12px; background:#e1f4eb; color:#253247; text-align:center; }
+.play-card > label { display:block; margin-top:16px; }
+.playing-game input[type='range'] { width:100%; min-height:48px; accent-color:#f5a4d1; }
+@keyframes claw-lower { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(92%)} }
+@keyframes claw-lift { from{transform:translateX(-50%) translateY(92%)} to{transform:translateX(-50%) translateY(0)} }
+@keyframes claw-open { 50%{transform:scale(1.08)} }
+@keyframes toy-release { from{transform:translate(-50%,0);opacity:1} to{transform:translate(-50%,90%);opacity:0} }
+@media(max-width:800px) { .claw-battlefield{grid-template-columns:1fr}.claw-cabinet{max-width:460px;width:100%;margin-inline:auto}.bot-claw-action{grid-column:auto} }
+@media(max-width:520px) { .claw-cabinet{border-radius:16px}.claw-chamber{inset-inline:14%;}.toy-target strong{font-size:.58rem}.claw-toy{height:58px} }
+@media(prefers-reduced-motion:reduce) { .claw-rig,.toy-target,.carried-toy{transition:none!important;animation:none!important} }

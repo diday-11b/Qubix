@@ -1,7 +1,6 @@
 /* Readable fallback while a cached legacy hub opens the current homepage. */
-@import url('/assets/qbix-font.css?v=20261030-one-font');
 *{box-sizing:border-box}
-body{margin:0;background:#eaf7ff;color:#253247;font:16px/1.5 var(--qb-font,system-ui,sans-serif);overflow-wrap:anywhere}
+body{margin:0;background:#eaf7ff;color:#253247;font:16px/1.5 var(--font-primary);overflow-wrap:anywhere}
 body>header,main,body>footer{width:min(76rem,calc(100% - 2rem));margin-inline:auto;padding-block:1rem;min-width:0}
 img,svg{max-width:100%;height:auto}
 a{color:#245d7b}

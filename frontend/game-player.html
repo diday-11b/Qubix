@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="/assets/qbix-page-loader.js?v=2-larger"></script>
+<link rel="stylesheet" href="/assets/qubix-font.css?v=20261202-typography">
+<script src="/assets/qubix-page-loader.js?v=2-larger"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#dff3ff">
-  <title>Play a Learning Game — QBIX</title>
+  <title>Play a Learning Game — Qubix</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-  <link href="/assets/qbix-font.css?v=20261030-one-font" rel="stylesheet">
-  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+
+  <script src="/assets/vendor/supabase-2.118.0.js"></script>
   <script src="/assets/supabase-config.js"></script>
-  <script defer src="/assets/qbix-supabase.js?v=google-2"></script>
-  <script defer src="/assets/qbix-game-engine.js?v=20261105-main-flow"></script>
+  <script defer src="/assets/qubix-supabase.js?v=google-2"></script>
+  <script defer src="/assets/qubix-game-engine.js?v=20261105-main-flow"></script>
   <style>
     :root { color-scheme:light; --sky:#75c9f5; --soft:#dff3ff; --yellow:#ffd76a; --mint:#a8e6cf; --coral:#ff9a8b; --ink:#253247; --paper:#fff; --bg:#f7fafc; --muted:#64748b; }
     * { box-sizing:border-box }
@@ -72,17 +73,18 @@
     @media(max-width:600px) { .player-shell { width:min(100% - 20px,900px); padding-top:8px } .player-header { align-items:flex-start } .player-brand { font-size:.86rem } .brand-mark { width:38px; height:38px } .player-tools .player-link { padding-inline:10px } .answer-grid { grid-template-columns:1fr } .answer-choice { min-height:60px } .feedback-row { align-items:stretch; flex-direction:column } .matching-layout { gap:9px } .matching-choice { padding:9px; font-size:.92rem } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important } }
   </style>
-  <link href="/assets/qbix-activity-consistency.css?v=20261030-game-style-match" rel="stylesheet">
-<link rel="stylesheet" href="/assets/qbix-adventure-setup.css?v=20261105-main-flow"><script src="/assets/qbix-adventure-setup.js?v=20261105-main-flow"></script></head>
+  <link href="/assets/qubix-activity-consistency.css?v=20261030-game-style-match" rel="stylesheet">
+<link rel="stylesheet" href="/assets/qubix-adventure-setup.css?v=20261105-main-flow"><script src="/assets/qubix-adventure-setup.js?v=20261105-main-flow"></script><script defer src="/assets/qubix-design-system.js?v=adventure-nav-1"></script></head>
 <body class="qb-game-player">
+  <qb-site-header adventure game-root="#game-root"></qb-site-header>
   <div class="player-shell">
     <header class="player-header">
-      <a class="player-brand" href="/index.html"><span class="brand-mark" aria-hidden="true">🦁</span><span>QBIX</span></a>
-      <div class="player-tools"><button class="player-button player-button--quiet" id="sound-toggle" type="button" aria-pressed="false">🔈 Sound off</button><a class="player-link" href="/18._qbix_user_profile_system_preferences/code.html">Settings</a><a class="player-link" href="/index.html">Exit</a></div>
+      <a class="player-brand" href="/index.html"><span class="brand-mark" aria-hidden="true">🦁</span><span>Qubix</span></a>
+      <div class="player-tools"><button class="player-button player-button--quiet" id="sound-toggle" type="button" aria-pressed="false">🔈 Sound off</button><a class="player-link" href="/18._qubix_user_profile_system_preferences/code.html">Settings</a><a class="player-link" href="/index.html">Exit</a></div>
     </header>
     <main id="game-root" aria-live="polite" aria-busy="true"><section class="player-panel"><p>Loading your game…</p></section></main>
   </div>
 
-  <script defer src="/assets/qbix-accessibility.js"></script>
+  <script defer src="/assets/qubix-accessibility.js"></script>
 </body>
 </html>

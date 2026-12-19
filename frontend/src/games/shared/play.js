@@ -15,17 +15,19 @@ const identities = {
   'alien-spelling': 'Alien Bot'
 };
 export async function startGame(root, game, selection, suppliedLaunch) {
-  disposeCurrent();
   if (!isAvailable(game)) {
+    disposeCurrent();
     root.replaceChildren(
       element('h1', '', game.title),
       element('p', '', 'Coming Soon'),
-      link('Back to Game Library', gameHref(null, selection))
+      link('← Games to explore', gameHref(null, selection), 'qb-game-back')
     );
     return;
   }
-  const launch = suppliedLaunch || takeLaunch(game, selection);
+  const storedLaunch = takeLaunch(game, selection);
+  const launch = suppliedLaunch || storedLaunch;
   if (!launch?.accepted || validateSettings(game.settings, launch.config).length) {
+    disposeCurrent();
     root.replaceChildren(
       element('h1', '', 'Choose your game options first'),
       link('Review Game Settings', gameHref(game.slug, selection, 'settings'))
@@ -46,6 +48,7 @@ export async function startGame(root, game, selection, suppliedLaunch) {
     clock = new MatchClock(),
     bot = new MatchBot({ level: config.difficulty, clock });
   let sound = config.sound !== false,
+    effectContext = null,
     disposed = false,
     finished = false,
     playerScore = 0,
@@ -84,10 +87,7 @@ export async function startGame(root, game, selection, suppliedLaunch) {
   wrap.append(area, cover);
   const feedback = element('section', 'play-feedback');
   feedback.setAttribute('aria-live', 'polite');
-  root.classList.remove('game-configuration');
-  root.classList.add('game-introduction', 'playing-game');
-  root.dataset.game = game.slug;
-  root.replaceChildren(steps, heading, hud, scoreboard, wrap, feedback);
+  progress.tabIndex = -1;
   function button(text, action, className = 'qb-button') {
     const b = element('button', className, text);
     b.type = 'button';
@@ -97,14 +97,35 @@ export async function startGame(root, game, selection, suppliedLaunch) {
     return b;
   }
   function stop() {
+    root.dataset.roundActive = 'false';
     disposed = true;
     bot.dispose();
+    clock.reset();
     abort.abort();
     engineView.dispose?.();
     window.speechSynthesis?.cancel();
   }
-  disposeCurrent = stop;
-  window.addEventListener('pagehide', stop, { signal: abort.signal });
+  function playEffect(type) {
+    if (!sound) return;
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
+    try {
+      effectContext ||= new AudioCtor();
+      const now = effectContext.currentTime;
+      const oscillator = effectContext.createOscillator();
+      const gain = effectContext.createGain();
+      const [start, end] = type === 'impact' ? [180, 70] : type === 'splash' ? [420, 180] : [120, 55];
+      oscillator.type = type === 'splash' ? 'sine' : 'sawtooth';
+      oscillator.frequency.setValueAtTime(start, now);
+      oscillator.frequency.exponentialRampToValueAtTime(Math.max(20, end), now + 0.22);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      oscillator.connect(gain).connect(effectContext.destination);
+      oscillator.start(now); oscillator.stop(now + 0.25);
+      void effectContext.resume();
+    } catch { /* Audio is an enhancement; gameplay remains available. */ }
+  }
   function sync() {
     progress.textContent = finished
       ? 'Match complete'
@@ -168,8 +189,13 @@ export async function startGame(root, game, selection, suppliedLaunch) {
       if (result.accepted) {
         last = result.correct
           ? 'Correct! Your game action is unlocked.'
-          : 'Good try! Read the clue and try again.';
+          : game.slug === 'ship-battle'
+            ? 'The enemy ship attacks. Your ship stays in place.'
+            : 'Good try! Read the clue and try again.';
         if (!result.correct) engineView.onWrong?.();
+        if (!result.correct && game.slug === 'ship-battle' && session.resolveWrong()) {
+          rt.next();
+        }
       }
       return result;
     },
@@ -180,6 +206,7 @@ export async function startGame(root, game, selection, suppliedLaunch) {
       playerScore += gain;
       clock.cancel(timerId);
       sync();
+      if (area.contains(document.activeElement)) progress.focus({ preventScroll: true });
       area.querySelectorAll('button,input').forEach((b) => (b.disabled = true));
       feedback.replaceChildren(
         element('p', 'correct-answer-message', 'Well done! +' + gain + ' points')
@@ -218,7 +245,8 @@ export async function startGame(root, game, selection, suppliedLaunch) {
       speech.lang = 'en-US';
       speechSynthesis.speak(speech);
       return true;
-    }
+    },
+    playEffect
   };
   const engineView = engine.mount(rt);
   bot.onChange = () => {
@@ -255,6 +283,7 @@ export async function startGame(root, game, selection, suppliedLaunch) {
     });
   }
   function results() {
+    root.dataset.roundActive = 'false';
     if (finished || disposed) return;
     finished = true;
     clock.reset();
@@ -340,6 +369,7 @@ export async function startGame(root, game, selection, suppliedLaunch) {
     area.replaceChildren(card);
     feedback.replaceChildren();
     tools.hidden = true;
+    actions.querySelector('button').focus();
     progress.textContent = 'Match complete';
     sync();
     window.QBCorrectConfetti?.play();
@@ -350,6 +380,9 @@ export async function startGame(root, game, selection, suppliedLaunch) {
       results();
       return;
     }
+    const active = document.activeElement;
+    const hadFocus = active === progress || area.contains(active) || feedback.contains(active);
+    const answer = active?.textContent.trim();
     beginTurn();
     area.replaceChildren();
     engineView.render(area);
@@ -370,6 +403,12 @@ export async function startGame(root, game, selection, suppliedLaunch) {
         )
       );
     sync();
+    if (hadFocus) {
+      const controls = [...area.querySelectorAll('button:not(:disabled),input:not(:disabled)')];
+      const retry = session.phase === 'feedback' ? feedback.querySelector('button') : null;
+      const same = controls.find(control => answer && control.textContent.trim() === answer);
+      (retry || same || controls[0] || progress).focus({ preventScroll: Boolean(same) });
+    }
   }
   if (game.slug === 'balloon-pop-math-sprint') {
     let count = 3;
@@ -384,6 +423,36 @@ export async function startGame(root, game, selection, suppliedLaunch) {
       } else paint();
     }
     clock.schedule(1000, step);
-  } else paint();
+  } else {
+    try {
+      paint();
+    } catch (error) {
+      clock.reset();
+      bot.dispose();
+      throw error;
+    }
+  }
+  disposeCurrent();
+  disposeCurrent = stop;
+  const lifecycle = { signal: abort.signal };
+  window.addEventListener('pagehide', (event) => {
+    if (!event.persisted) stop();
+    else {
+      clock.pause();
+      window.speechSynthesis?.cancel();
+    }
+  }, lifecycle);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && !session.paused && !finished) clock.resume();
+  }, lifecycle);
+  root.classList.remove('game-configuration', 'is-paused');
+  root.classList.add('game-introduction', 'playing-game');
+  root.dataset.game = game.slug;
+  root.dataset.roundActive = 'true';
+  root.replaceChildren(steps, heading, hud, scoreboard, wrap, feedback);
   root.scrollIntoView({ block: 'start', behavior: 'auto' });
+  const title = heading.querySelector('h1');
+  title.tabIndex = -1;
+  title.focus({ preventScroll: true });
+  return true;
 }

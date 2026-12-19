@@ -1,0 +1,750 @@
+[
+  {
+    "classification": "REMOVE",
+    "path": "frontend/04._qubix_teacher_dashboard/screen.png",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/01._qubix_public_homepage/screen.png",
+    "reference_analysis": [],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/10._qubix_student_welcome_pin_entry/screen.png",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/01._qubix_public_homepage/screen.png",
+    "reference_analysis": [],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/11._qubix_student_game_selection_arena/screen.png",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/01._qubix_public_homepage/screen.png",
+    "reference_analysis": [],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/12b._qubix_student_learning_moment_gentle_clue_retry/screen.png",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/01._qubix_public_homepage/screen.png",
+    "reference_analysis": [],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "KEEP",
+    "paths": [
+      "frontend/02._qubix_explore_games_catalog/code.html",
+      "frontend/07._qubix_game_library_arena_selection/code.html"
+    ],
+    "reason": "Keep supported catalog aliases",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/games/shared/content/images/boat.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/alien-word-boat.svg",
+    "reference_analysis": [
+      "frontend/src/games/shared/content/words.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/games/shared/content/images/cat.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/alien-word-cat.svg",
+    "reference_analysis": [
+      "frontend/src/games/shared/content/words.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/games/shared/content/images/dog.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/alien-word-dog.svg",
+    "reference_analysis": [
+      "frontend/src/games/shared/content/words.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/games/shared/content/images/fish.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/alien-word-fish.svg",
+    "reference_analysis": [
+      "frontend/src/games/shared/content/words.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/games/shared/content/images/sun.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/alien-word-sun.svg",
+    "reference_analysis": [
+      "frontend/src/games/shared/content/words.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/assets/game-art/homepage-lion-statue-v1.png",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/public/assets/illustrations/lion-mascot.png",
+    "reference_analysis": [],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/public/assets/illustrations/home-background.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/homepage-world-background.svg",
+    "reference_analysis": [
+      "frontend/src/styles/home.css"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/games/ship-battle/assets/hero.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/ocean-adventure-hero.svg",
+    "reference_analysis": [
+      "frontend/src/games/ship-battle/index.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/games/ship-battle/assets/captain-ship.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/ocean-captain-ship.svg",
+    "reference_analysis": [
+      "frontend/src/games/ship-battle/play.js",
+      "frontend/src/games/ship-battle/settings.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/games/ship-battle/assets/environment.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/game-art/ocean-game-environment.svg",
+    "reference_analysis": [],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/public/assets/loading/page-loader-still.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/qubix-page-loading-still.svg",
+    "reference_analysis": [
+      "frontend/src/components/page-loader.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/public/assets/loading/page-loader.svg",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/assets/qubix-page-loading.svg",
+    "reference_analysis": [
+      "frontend/src/components/page-loader.js"
+    ],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/qubix_learning_kits_lion_mascot_logo/screen.png",
+    "original_purpose": "Public artwork, loading image or prototype screenshot",
+    "canonical": "frontend/public/assets/branding/qubix-logo.png",
+    "reference_analysis": [],
+    "reason": "Byte-identical file; static references and route destinations will use canonical copy",
+    "potential_impact": "Existing URL remains valid through an explicit permanent redirect",
+    "risk": "low"
+  },
+  {
+    "classification": "REFACTOR",
+    "paths": [
+      "frontend/src/games/claw-machine-toy-drop/questions.js",
+      "frontend/src/games/potion-lab-alchemy/questions.js"
+    ],
+    "reason": "Consolidate duplicated vocabulary generation; retain game-specific public exports",
+    "risk": "low"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/01._qubix_public_homepage/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/02._qubix_explore_games_catalog/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/03._qubix_game_details_ship_battle/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/05._qubix_question_sets_manager/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/06._qubix_create_edit_question_set/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/07._qubix_game_library_arena_selection/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/08._qubix_play_game_setup_live_host_lobby/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/09._qubix_results_progress_analytics/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/12b._qubix_student_learning_moment_gentle_clue_retry/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/14._qubix_parent_dashboard_weekly_digest/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/15._qubix_child_progress_learning_analytics/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/16._qubix_unified_sign_in_sign_up/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/17._qubix_classroom_student_roster_manager/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/18._qubix_user_profile_system_preferences/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/19._qubix_student_gameplay_alien_spelling_shuttle/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/19._qubix_student_gameplay_alien_spelling_shuttle/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/20._qubix_teacher_classroom_utility_suite/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/21._qubix_plans_pricing_district_licensing/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/21._qubix_plans_pricing_district_licensing/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/22._qubix_learning_kits_student_avatar_locker_quest_badge_showcase/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/22._qubix_learning_kits_student_avatar_locker_quest_badge_showcase/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/alien-spelling.js",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/alien-word-boat.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/alien-word-cat.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/alien-word-dog.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/alien-word-fish.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/alien-word-sun.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/balloon-pop-math-sprint.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/claw-machine-toy-drop.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/homepage-learning-adventure-v1.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/potion-lab-alchemy.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/ship-battle.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/subject-khmer.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/subject-matching.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/subject-math.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/subject-phonics.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/subject-reading.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/subject-science.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/subject-spelling.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/subject-vocabulary.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/game-art/wheel-spin-carnival.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/ocean-adventure.js",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/qubix-game-library.css",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/qubix-question-flow.css",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/qubix-ship-launch.js",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/qubix-student-entry.js",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/assets/supabase-config.example.js",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/css/hub.css",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/games/alien-spelling/index.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/games/rabbit-racing/index.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/games/rabbit-racing/thumbnail.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/image.png/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/js/hub.js",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/package.json",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/public/assets/branding/qubix-logo.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/public/assets/illustrations/lion-mascot.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_gameplay_action_cannon_blast_splash_impact/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_gameplay_action_cannon_blast_splash_impact/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_gameplay_action_victory_treasure_chest_reward/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_gameplay_action_victory_treasure_chest_reward/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_interactive_learning_kits_logo/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_interactive_learning_kits_logo/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_interactive_learning_platform/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_interactive_learning_platform/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_learning_kits_lion_mascot_logo/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_live_classroom_game_host_arena/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_live_classroom_game_host_arena/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_mascot_logo/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_master_interactive_demo_prototype_showcase/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_master_interactive_demo_prototype_showcase/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_project_presentation_client_showcase/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_project_presentation_client_showcase/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_responsive_multi_device_learning_platform_1/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_responsive_multi_device_learning_platform_1/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_responsive_multi_device_learning_platform_2/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_student_game_hub_rewards_arena/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_student_gameplay_ship_battle_arena/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_teacher_studio_question_editor/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_teacher_studio_question_editor/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_teacher_studio_question_engine/code.html",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/qubix_teacher_studio_question_engine/screen.png",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/src/games/ship-battle/assets/thumbnail.svg",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "INVESTIGATE",
+    "path": "frontend/src/styles/home.css",
+    "reason": "No static inbound edge is insufficient: retain direct public URLs, dynamic consumers and roadmap material",
+    "risk": "retain"
+  },
+  {
+    "classification": "KEEP",
+    "path": "backend/supabase/migrations",
+    "reason": "Preserve migration history and deployed schema"
+  },
+  {
+    "classification": "KEEP",
+    "path": "frontend/assets/supabase-config.js",
+    "reason": "Ignored public configuration regenerated by build"
+  },
+  {
+    "classification": "REFACTOR",
+    "path": "frontend/assets/qubix-auth-ui.js",
+    "reason": "Use QBAuthFlow.LOGIN for email reset/signup callbacks",
+    "risk": "low"
+  },
+  {
+    "classification": "RECONNECT",
+    "path": "frontend/tests/verify_navigation.py",
+    "reason": "Make HTTP base URL configurable, matching port 8002",
+    "risk": "low"
+  },
+  {
+    "classification": "REFACTOR",
+    "path": "frontend/scripts/verify-build.mjs",
+    "reason": "Validate JS imports, assets, redirects, rewrites, and public output boundaries",
+    "risk": "low"
+  },
+  {
+    "classification": "REMOVE",
+    "path": "frontend/src/components/page-loader.js",
+    "original_purpose": "Shared local page-loader script",
+    "reference_analysis": [
+      "frontend/games/index.html",
+      "frontend/questions/index.html"
+    ],
+    "canonical": "frontend/assets/qubix-page-loader.js",
+    "reason": "Exact JavaScript text equality after image URL normalization; existing duplicate-loader guard and behavior retained",
+    "potential_impact": "Update both page consumers and preserve old script URL through redirect",
+    "risk": "low"
+  }
+]

@@ -1,7 +1,8 @@
-// Explicit local-practice approvals documented in VERIFICATION.md.
+// Client-preview availability is intentionally centralized here. Re-enable a
+// game by adding its slug after its release gates have passed.
 const approved = new Set([
  'ship-battle', 'alien-spelling',
- 'claw-machine-toy-drop', 'potion-lab-alchemy', 'balloon-pop-math-sprint'
+ 'balloon-pop-math-sprint'
 ]);
 
 export function isAvailable(game) {

@@ -25,7 +25,7 @@ The existing implementation supplied the friendly SVG pilot and galaxy, five vis
 - `assets/alien-spelling.css`
 - `assets/alien-spelling-timing.js` (new)
 - `tests/alien-spelling-timing.test.cjs` (new)
-- `11._qbix_student_game_selection_arena/code.html` (game asset loading/cache versions)
+- `11._qubix_student_game_selection_arena/code.html` (game asset loading/cache versions)
 - This report.
 
 The reviewed banks, distractors, definitions, hints and picture SVGs were unchanged. The shared OceanState and other games were unchanged.

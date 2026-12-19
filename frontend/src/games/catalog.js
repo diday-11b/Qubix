@@ -52,7 +52,7 @@ export function filterGames(items, { search = '', view = 'all', language = '' } 
   );
 }
 export function renderCatalog(root, selection) {
-  document.title = 'Choose a Game — QBIX';
+  document.title = 'Choose a Game — Qubix';
   root.replaceChildren(journey(selection));
   const heading = element('header', 'page-title');
   heading.append(
@@ -91,6 +91,7 @@ export function renderCatalog(root, selection) {
   const clear = element('button', 'filter-chip', 'Clear filters');
   clear.type = 'button';
   filters.append(label, clear);
+  searchRow.append(filters);
   const tabs = element('nav', 'collection-tabs');
   tabs.setAttribute('aria-label', 'Game categories');
   let view = 'all';
@@ -131,7 +132,7 @@ export function renderCatalog(root, selection) {
   );
   empty.hidden = true;
   empty.setAttribute('role', 'status');
-  panel.append(searchRow, filters, listHeading, grid, empty);
+  panel.append(searchRow, listHeading, grid, empty);
   root.append(tabs, panel);
   function update() {
     const matches = filterGames(catalogGames, {
@@ -195,6 +196,19 @@ export function renderCatalog(root, selection) {
   toggle.addEventListener('click', () => {
     filters.hidden = !filters.hidden;
     toggle.setAttribute('aria-expanded', String(!filters.hidden));
+  });
+  document.addEventListener('click', (event) => {
+    if (searchRow.contains(event.target)) return;
+    if (!filters.hidden) {
+      filters.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || filters.hidden) return;
+    filters.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
   });
   search.addEventListener('input', update);
   language.addEventListener('change', update);

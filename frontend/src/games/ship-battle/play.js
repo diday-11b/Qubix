@@ -1,6 +1,7 @@
 export { buildQuestions } from './questions.js?v=11';
 export function mount(rt) {
   let open = false,
+    attacking = false,
     playerHealth = 100,
     botHealth = 100,
     playerBar,
@@ -8,8 +9,16 @@ export function mount(rt) {
     playerValue,
     botValue,
     playerShip,
-    enemyShip;
+    enemyShip,
+    battleWorld;
   const damage = { easy: 15, medium: 20, hard: 25, advanced: 25 }[rt.config.difficulty] || 15;
+  function updateHealth() {
+    if (!playerBar) return;
+    playerBar.value = playerHealth;
+    botBar.value = botHealth;
+    playerValue.textContent = 'You · ' + playerHealth + ' health';
+    botValue.textContent = 'Enemy Ship Bot · ' + botHealth + ' health';
+  }
   return {
     shouldEnd: () => playerHealth === 0 || botHealth === 0,
     matchValues: () => [playerHealth, botHealth],
@@ -17,31 +26,34 @@ export function mount(rt) {
       ['Your remaining health', playerHealth],
       ['Enemy health', botHealth]
     ],
-    botAction(d) {
-      if (!d.correct || !botHealth) return { score: 0 };
+    botAction() {
+      // The competitor only attacks after the player's explicit wrong answer.
+      return { score: 0 };
+    },
+    onWrong() {
+      if (attacking || !playerHealth) return;
       playerHealth = Math.max(0, playerHealth - damage);
+      rt.playEffect?.('impact');
+      battleWorld?.classList.add('enemy-firing');
       playerShip?.classList.add('battle-hit');
-      return { score: damage };
+      updateHealth();
+      rt.animate(800, () => battleWorld?.classList.remove('enemy-firing'));
     },
     update() {
-      if (playerBar) {
-        playerBar.value = playerHealth;
-        botBar.value = botHealth;
-        playerValue.textContent = 'You · ' + playerHealth + ' health';
-        botValue.textContent = 'Enemy Ship Bot · ' + botHealth + ' health';
-      }
+      updateHealth();
     },
     render(area) {
       const { element: e, session: s } = rt,
         q = s.question,
         world = e('section', 'battle-ships');
+      battleWorld = world;
       for (const [who, icon, hp] of [
         ['You', '🚢', playerHealth],
         ['Enemy Ship Bot', '⛵', botHealth]
       ]) {
         const ship = e('div', 'battle-ship'),
           art = e('img', 'battle-ship-art');
-        art.src = '/src/games/ship-battle/assets/captain-ship.svg';
+        art.src = '/assets/game-art/ocean-captain-ship.svg';
         art.alt = who === 'You' ? 'Your chosen ship' : 'Enemy bot ship';
         art.dataset.color = who === 'You' ? rt.config.shipColor : 'enemy';
         ship.append(art);
@@ -62,6 +74,7 @@ export function mount(rt) {
           enemyShip = ship;
         }
       }
+      world.append(e('span', 'battle-projectile'));
       area.append(world);
       const panel = e('section', 'play-card');
       if (open && ['question', 'feedback'].includes(s.phase)) {
@@ -88,7 +101,7 @@ export function mount(rt) {
           e(
             'p',
             '',
-            'Correct answers unlock your cannon. Retries reduce attack strength by 3, down to a minimum of 5. Both ships use the same base damage.'
+            'Choose one answer. Correct answers fire your cannon; a miss lets the enemy attack.'
           )
         );
         if (s.phase === 'question')
@@ -102,24 +115,24 @@ export function mount(rt) {
               'qb-button qb-button--blue'
             )
           );
-        if (s.phase === 'ready')
-          panel.append(
-            rt.button(
-              'Attack enemy ship',
-              () => {
-                const hit = Math.max(5, damage - 3 * ((s.attempts.get(q.id) || 1) - 1));
-                if (!rt.reward(hit)) return;
-                botHealth = Math.max(0, botHealth - hit);
-                rt.paint();
-                enemyShip.classList.add('battle-hit');
-                rt.animate(800, () => {
-                  open = false;
-                  rt.next();
-                });
-              },
-              'qb-button qb-button--mint'
-            )
-          );
+        if (s.phase === 'ready' && !attacking) {
+          attacking = true;
+          const hit = damage;
+          if (rt.reward(hit)) {
+            botHealth = Math.max(0, botHealth - hit);
+            rt.playEffect?.('cannon');
+            battleWorld?.classList.add('player-firing');
+            enemyShip?.classList.add('battle-hit');
+            updateHealth();
+            rt.animate(800, () => {
+              rt.playEffect?.('splash');
+              battleWorld?.classList.remove('player-firing');
+              attacking = false;
+              open = false;
+              rt.next();
+            });
+          } else attacking = false;
+        }
       }
       area.append(panel);
     }

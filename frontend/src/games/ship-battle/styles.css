@@ -30,6 +30,12 @@
 .battle-hit {
   animation: battle-impact 0.65s ease;
 }
+.battle-ships { position: relative; }
+.battle-projectile { position:absolute; top:42%; left:25%; width:16px; height:16px; border-radius:50%; background:#ffd36a; box-shadow:0 0 0 5px #ff9b5a55,0 0 16px #fff; opacity:0; pointer-events:none; }
+.player-firing .battle-projectile { opacity:1; animation:battle-shot-player .8s ease-out both; }
+.enemy-firing .battle-projectile { opacity:1; animation:battle-shot-enemy .8s ease-out both; }
+@keyframes battle-shot-player { to { transform:translateX(260px); opacity:0; } }
+@keyframes battle-shot-enemy { from { left:75%; } to { left:25%; opacity:0; } }
 @keyframes battle-impact {
   20%,
   60% {

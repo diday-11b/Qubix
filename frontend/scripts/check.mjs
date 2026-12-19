@@ -9,5 +9,6 @@ async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true}))
 await walk(root);
 for(const file of scripts){const result=spawnSync(process.execPath,['--check',file],{cwd:root,encoding:'utf8'});if(result.status!==0){console.error(result.stderr);process.exit(1);}}
 console.log(`Syntax checked ${scripts.length} JavaScript files.`);
+const typography=spawnSync(process.execPath,[path.join(root,'scripts/check-typography.mjs')],{cwd:root,stdio:'inherit'});if(typography.status!==0)process.exit(typography.status??1);
 const tests=(await readdir(path.join(root,'tests'))).filter(n=>n.endsWith('.test.cjs')).map(n=>'tests/'+n);
 const result=spawnSync(process.execPath,['--test',...tests],{cwd:root,stdio:'inherit'});process.exit(result.status??1);

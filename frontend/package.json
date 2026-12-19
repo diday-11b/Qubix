@@ -1,8 +1,8 @@
 {
-  "name": "qbix-frontend",
+  "name": "qubix-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "QBIX static learning games and classroom tools",
+  "description": "Qubix static learning games and classroom tools",
   "engines": {
     "node": "24.x"
   },
@@ -11,6 +11,10 @@
     "check": "node scripts/check.mjs",
     "test": "node scripts/check.mjs",
     "preview": "node scripts/preview.mjs",
-    "verify:build": "node scripts/verify-build.mjs"
+    "verify:build": "node scripts/verify-build.mjs",
+    "check:fonts": "node scripts/check-typography.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
   }
 }

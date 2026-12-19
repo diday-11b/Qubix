@@ -46,23 +46,25 @@ test('30 distinct valid maths questions, with accurate answers', () => {
     assert.equal(q.id, `rabbit-${i + 1}`);
   }
 });
-test('wrong answers retry without moving either rabbit; bot moves independently', () => {
+test('each question accepts one answer; a miss advances without moving the player', () => {
   const r = new Race();
   r.start('clover');
   r.openQuestion();
   const q = r.questions[0];
-  assert.equal(r.submit(q.options.find((x) => x !== q.answer)).correct, false);
+  const wrong = q.options.find((x) => x !== q.answer);
+  assert.equal(r.submit(wrong).correct, false);
+  assert.equal(r.submit(wrong), null);
+  assert.equal(r.submit(q.answer), null);
+  assert.equal(r.answered, 1);
   assert.equal(r.phase, 'question');
   assert.deepEqual([r.player, r.opponent], [0, 0]);
   assert.ok(r.botMove(0, true));
   assert.equal(r.opponent, 100);
   assert.equal(r.botMove(0, true), false);
-  assert.ok(r.submit(q.answer).correct);
-  assert.equal(r.submit(q.answer), null);
-  assert.ok(r.beginRace());
-  assert.equal(r.player, 70);
-  assert.ok(r.finishRace());
+  assert.ok(r.miss());
+  assert.equal(r.phase, 'between');
   assert.equal(r.completed, 1);
+  assert.deepEqual([r.player, r.score], [0, 0]);
 });
 test('first racer to finish wins and late bot callbacks cannot change it', () => {
   const r = new Race();
@@ -86,6 +88,27 @@ test('bot can win by reaching finish while the player is still answering', () =>
   for (let i = 0; i < 20; i++) r.botMove(i, true);
   assert.equal(r.result().winner, 'opponent');
   assert.equal(r.submit(r.questions[0].answer), null);
+});
+test('a pending correct answer earns no points or distance if Dash crosses first', () => {
+  const r = new Race();
+  r.start('clover');
+  for (let i = 0; i < 19; i++) {
+    r.openQuestion();
+    r.botMove(i, true);
+    r.submit(r.questions[i].answer);
+    r.beginRace();
+    r.finishRace();
+  }
+  r.openQuestion();
+  const question = r.questions[19];
+  assert.equal(r.submit(question.answer).boost, 100);
+  assert.ok(r.botMove(19, true));
+  assert.equal(r.beginRace(), null);
+  assert.equal(r.finishRace(), false);
+  assert.deepEqual(
+    [r.result().winner, r.result().score, r.result().player, r.result().completed],
+    ['opponent', 1900, 1900, 19]
+  );
 });
 test('distance ties at the checkpoint limit remain ties', () => {
   const r = new Race();

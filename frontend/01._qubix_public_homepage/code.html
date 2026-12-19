@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/assets/brand/qubix-owl-mark.svg">
+<link rel="stylesheet" href="/assets/qubix-font.css?v=20261202-typography">
+<script src="/assets/qubix-page-loader.js?v=2-larger"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7fafc">
+  <meta name="description" content="Playful English and Khmer learning adventures for children and teachers.">
+  <title>Qubix — Big Adventures. Little Learners.</title>
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link rel="stylesheet" href="/assets/qubix-design-system.css?v=20261104-shell-links">
+  <style>
+    :root { --lp-ink: #253247; --lp-sky: #75c9f5; --lp-blue: #dff3ff; --lp-yellow: #ffd76a; --lp-mint: #a8e6cf; --lp-coral: #ff9a8b; --lp-paper: #f7fafc; --lp-line: 2px solid var(--lp-ink); --lp-shadow: 4px 5px 0 rgb(37 50 71 / 16%); }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { margin: 0; background: var(--lp-paper); color: var(--lp-ink); font:400 16px/1.5 var(--font-primary); }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .lp-shell { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+    .lp-header { position: sticky; top: 0; z-index: 30; background: rgb(255 255 255 / 96%); border-bottom: var(--lp-line); backdrop-filter: blur(12px); }
+    .lp-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5.25rem; }
+    .lp-brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font-size: 1.05rem; line-height: 1.05; }
+    .lp-brand img { width: 4.5rem; height: 4.5rem; object-fit: contain; border: 0; border-radius: 0; background: transparent; }
+    .lp-brand small { display: block; color: #526174; font-size: .72rem; }
+    .lp-nav { display: flex; align-items: center; gap: .25rem; }
+    .lp-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.8rem; padding: .5rem .7rem; border-radius: .75rem; text-decoration: none; }
+    .lp-nav a:hover { background: var(--lp-blue); }
+    .lp-start-wrap { box-sizing: border-box; position: relative; width: 9.4rem; flex: 0 0 9.4rem; }
+    .lp-start-wrap { position: relative; }
+    .lp-start-trigger { box-sizing: border-box; width: 100%; min-height: 2.9rem; text-transform: uppercase; }
+    .lp-start-menu { position: absolute; top: calc(100% + .65rem); right: 0; z-index: 40; display: grid; gap: .5rem; width: min(13rem, calc(100vw - 1.5rem)); padding: .55rem; border: 2px solid var(--lp-ink); border-radius: 1rem; background: white; box-shadow: 4px 5px 0 var(--lp-ink); }
+    .lp-start-menu[hidden] { display: none; }
+    .lp-start-menu a { display: flex; align-items: center; justify-content: center; min-height: 3rem; padding: .6rem .8rem; border: 2px solid var(--lp-ink); border-radius: .8rem; background: var(--lp-paper); color: var(--lp-ink); text-align: center; text-decoration: none; text-transform: uppercase; }
+    .lp-start-menu a:last-child { background: var(--lp-mint); }
+    .lp-start-menu a:focus-visible { outline: 3px solid #2376a1; outline-offset: 2px; }
+    .lp-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .65rem; margin-left: auto; }
+    .lp-actions .qb-button { min-width: 7.5rem; justify-content: center; }
+    .lp-menu { display: none; min-height: 2.8rem; min-width: 2.8rem; border: var(--lp-line); border-radius: .75rem; background: var(--lp-blue); color: var(--lp-ink); cursor: pointer; }
+    .lp-hero { position: relative; overflow: hidden; padding: clamp(3rem, 7vw, 6.5rem) 0; background-color: #eaf7ff; background-image: radial-gradient(circle, #fff 5px, transparent 5.7px); background-size: 34px 34px; }
+    .lp-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(18rem, .95fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+    .lp-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem; border: var(--lp-line); border-radius: 99px; background: white; box-shadow: 2px 3px 0 rgb(37 50 71 / 12%); }
+    .lp-title { max-width: 12ch; margin: 1rem 0; font-size: clamp(3rem, 6.5vw, 5.7rem); line-height: .98; letter-spacing: -.02em; }
+    .lp-title span { color: #d56b24; }
+    .lp-lede { max-width: 39rem; margin: 0; color: #405069; font-size: clamp(1.1rem, 2vw, 1.35rem); }
+    .lp-hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.5rem; }
+    .lp-hero-art { position: relative; display: grid; place-items: center; min-height: 22rem; }
+    .lp-hero-art::before { position: absolute; width: min(88%, 22rem); aspect-ratio: 1; border: 3px solid var(--lp-ink); border-radius: 50%; background: var(--lp-yellow); box-shadow: 7px 8px 0 rgb(37 50 71 / 15%); content: ""; }
+    .lp-hero-mascot { position: relative; width: min(78%, 20rem); border: 3px solid var(--lp-ink); border-radius: 2rem; background: white; box-shadow: 6px 7px 0 var(--lp-ink); animation: lp-bob 4s ease-in-out infinite; }
+    .lp-spark { position: absolute; z-index: 1; color: #df7926; font-size: 2.4rem; animation: lp-twinkle 3s ease-in-out infinite; }
+    .lp-spark--one { top: 7%; right: 4%; }.lp-spark--two { bottom: 12%; left: 2%; color: #2687ae; animation-delay: .6s; }
+    .lp-section { padding-block: clamp(3.25rem, 7vw, 5.5rem); }
+    .lp-section--blue { background: var(--lp-blue); }
+    .lp-section--yellow { background: #fff6d9; }
+    .lp-heading { max-width: 46rem; margin: 0 auto 2rem; text-align: center; }
+    .lp-heading h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; }
+    .lp-heading p { margin: .65rem 0 0; color: #526174; }
+    .lp-category-grid, .lp-game-grid, .lp-benefit-grid, .lp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .lp-category { min-height: 9.5rem; display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem; color: var(--lp-ink); text-decoration: none; }
+    .lp-category:nth-child(1) { background: #e4f7ff; }.lp-category:nth-child(2) { background: #fff4d1; }.lp-category:nth-child(3) { background: #e8f8f0; }
+    .lp-category-icon { font-size: 2rem; }
+    .lp-category strong { font-size: 1.25rem; }
+    .lp-game { overflow: hidden; display: flex; flex-direction: column; padding: 0; }
+    .lp-game img { width: 100%; height: 12rem; object-fit: cover; object-position: top; border-bottom: var(--lp-line); background: var(--lp-blue); }
+    .lp-game-copy { display: grid; align-content: start; gap: .55rem; padding: 1rem; flex: 1; }
+    .lp-game-copy h3, .lp-benefit h3, .lp-step h3 { margin: 0; font-size: 1.25rem; }
+    .lp-game-copy p, .lp-benefit p, .lp-step p { margin: 0; color: #526174; }
+    .lp-game-copy .qb-button { justify-self: start; margin-top: .35rem; }
+    .lp-literacy { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 2rem; }
+    .lp-literacy h2 { margin: 0 0 .7rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; }
+    .lp-literacy p { color: #526174; }
+    .lp-language-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .lp-language-cards [hidden] { display: none !important; }
+    .lp-letter { min-height: 11rem; display: grid; align-content: center; justify-items: center; gap: .25rem; text-align: center; }
+    .lp-letter--khmer { background: #fff4d1; }
+    .lp-letter b { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; }
+    .lp-letter span { color: #526174; }
+    .lp-benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+    .lp-benefit { display: grid; grid-template-rows: auto auto 1fr auto; gap: .65rem; min-height: 13rem; }
+    .lp-benefit-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border: var(--lp-line); border-radius: 1rem; background: var(--lp-yellow); font-size: 1.5rem; }
+    .lp-step { display: grid; align-content: start; gap: .75rem; }
+    .lp-step-number { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: var(--lp-line); border-radius: .85rem; background: var(--lp-sky); box-shadow: var(--lp-shadow); font-size: 1.3rem; }
+    .lp-final-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(1.2rem, 4vw, 2.4rem); border: var(--lp-line); border-radius: 1.5rem; background: var(--lp-yellow); box-shadow: var(--lp-shadow); }
+    .lp-final-cta h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .lp-final-cta p { margin: .35rem 0 0; }
+    .lp-lower-section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .lp-steps { align-items: stretch; }
+    .lp-step { justify-items: center; padding: 1.25rem; text-align: center; }
+    .lp-step-number { width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+    .lp-benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+    .lp-benefit { display: grid; grid-template-rows: auto auto 1fr auto; align-content: stretch; gap: .65rem; padding: 1.25rem; min-height: 13rem; }
+    .lp-benefit h3 { margin: 0; font-size: 1.25rem; }
+    .lp-benefit p { margin: 0; color: #526174; }
+    .lp-tool-preview { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+    .lp-tool-card { overflow: hidden; display: grid; gap: .55rem; padding-bottom: .75rem; }
+    .lp-tool-card img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: var(--lp-blue); }
+    .lp-tool-card strong { padding-inline: .75rem; font-size: .95rem; }
+    .lp-section-action { display: flex; justify-content: center; margin-top: 1.25rem; }
+    .lp-device-showcase { display: grid; grid-template-columns: 1.5fr 1fr 1fr; align-items: end; gap: 1rem; }
+    .lp-device { overflow: hidden; padding: .45rem; border: var(--lp-line); border-radius: 1.2rem; background: #253247; box-shadow: var(--lp-shadow); }
+    .lp-device img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .75rem; background: var(--lp-blue); }
+    .lp-device--tablet { max-width: 22rem; margin-inline: auto; }
+    .lp-device--phone { max-width: 12rem; margin-inline: auto; }
+    .lp-device--phone img { aspect-ratio: 9 / 16; object-fit: cover; }
+    .lp-device-label { display: block; margin-top: .55rem; color: #fff; font-size: .8rem; text-align: center; }
+    .lp-faq { display: grid; gap: .6rem; max-width: 52rem; margin-inline: auto; }
+    .lp-faq details { border: var(--lp-line); border-radius: .9rem; background: #fff; box-shadow: 2px 3px 0 rgb(37 50 71 / 12%); }
+    .lp-faq summary { position: relative; padding: .85rem 2.5rem .85rem 1rem; cursor: pointer; list-style: none; }
+    .lp-faq summary::-webkit-details-marker { display: none; }
+    .lp-faq summary::after { content: ''; position: absolute; top: 50%; right: 1.1rem; width: .6rem; height: .6rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-65%) rotate(45deg); transition: transform .16s ease; }
+    .lp-faq details[open] summary::after { transform: translateY(-35%) rotate(225deg); }
+    .lp-faq details p { margin: 0; padding: 0 1rem 1rem; color: #526174; }
+    .lp-footer { padding: 2.5rem 0; border-top: var(--lp-line); background: white; }
+    .lp-footer-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+    .lp-footer p { max-width: 28rem; margin: .5rem 0 0; color: #526174; }
+    .lp-footer-nav { display: flex; flex-wrap: wrap; gap: .55rem 1rem; }
+    .lp-footer-nav a { padding: .25rem; }
+    @keyframes lp-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-.55rem) rotate(2deg); } }
+    @keyframes lp-twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.13) rotate(12deg); } }
+    @media (max-width: 900px) { .lp-header-inner { flex-wrap: wrap; padding-block: .6rem; }.lp-menu { display: inline-block; }.lp-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; order: 3; padding: .5rem; border: var(--lp-line); border-radius: 1rem; background: white; }.lp-nav[data-open="true"] { display: flex; }.lp-nav a { justify-content: flex-start; }.lp-actions { margin-left: auto; }.lp-hero-grid { grid-template-columns: 1fr .8fr; gap: 1.25rem; }.lp-hero-art { min-height: 18rem; } }
+    @media (max-width: 760px) { .lp-tool-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }.lp-device-showcase { grid-template-columns: 1.3fr 1fr; }.lp-device--phone { grid-column: 1 / -1; } }
+    @media (max-width: 680px) { .lp-shell { width: min(100% - 1.25rem, 76rem); }.lp-hero-grid, .lp-literacy { grid-template-columns: 1fr; }.lp-hero-grid { text-align: center; }.lp-title { margin-inline: auto; }.lp-lede { margin-inline: auto; }.lp-hero-actions { justify-content: center; }.lp-hero-art { min-height: 17rem; }.lp-hero-mascot { width: min(64%, 16rem); }.lp-category-grid, .lp-game-grid, .lp-benefit-grid, .lp-steps, .lp-tool-preview, .lp-device-showcase { grid-template-columns: 1fr; }.lp-category { min-height: 7.5rem; }.lp-game { display: grid; grid-template-columns: 42% 1fr; }.lp-game img { height: 100%; min-height: 13rem; border-right: var(--lp-line); border-bottom: 0; }.lp-language-cards { max-width: 34rem; margin-inline: auto; }.lp-final-cta, .lp-footer-inner { align-items: flex-start; flex-direction: column; }.lp-brand { font-size: .95rem; }.lp-brand img { width: 3.5rem; height: 3.5rem; }.lp-actions { width: 100%; margin-left: 0; justify-content: center; gap: .55rem; }.lp-actions .qb-button, .lp-start-wrap { flex: 1 1 7rem; max-width: 9rem; min-width: 0; }.lp-actions .qb-button { justify-content: center; }.lp-header-inner { gap: .5rem; }.lp-device--tablet, .lp-device--phone { max-width: 24rem; } }
+    @media (max-width: 390px) { .lp-brand small { display: none; }.lp-game { grid-template-columns: 1fr; }.lp-game img { height: 11rem; min-height: 0; border-right: 0; border-bottom: var(--lp-line); } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+
+
+<style>.lp-game img{width:100%;aspect-ratio:16/10;height:auto;object-fit:contain;background:#e4f4ff}.lp-game-copy{display:flex;flex-direction:column;flex:1}.lp-game-copy .qb-button{margin-top:auto;align-self:flex-start}</style>
+<link rel="stylesheet" href="/assets/qubix-responsive.css?v=1"><link rel="stylesheet" href="/assets/qubix-homepage-refresh.css?v=10-phone-menus"><script defer src="/assets/vendor/lottie-light-5.12.2.min.js"></script><script defer src="/assets/qubix-homepage-owl.js"></script></head>
+<body id="top">
+  <header class="lp-header">
+    <div class="lp-shell lp-header-inner">
+      <a class="lp-brand" href="#top" aria-label="Qubix home">
+        <img src="../assets/brand/qubix-owl-mark.svg" alt="Qubix owl mascot">
+        <span>Qubix<small>Playful learning for curious kids</small></span>
+      </a>
+      <div class="lp-actions">
+        <div class="lp-start-wrap">
+          <button class="qb-button qb-button--mint lp-start-trigger" id="get-started-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="get-started-menu">Get Started</button>
+          <div class="lp-start-menu" id="get-started-menu" aria-label="Get started" hidden>
+            <a href="/16._qubix_unified_sign_in_sign_up/code.html?next=student">Log In</a>
+            <a href="/16._qubix_unified_sign_in_sign_up/code.html?mode=signup">Sign Up</a>
+          </div>
+        </div>
+        <a class="qb-button qb-button--blue" href="/explore-questions.html#question-sets">My Questions</a>
+        <a class="qb-button qb-button--mint" href="/02._qubix_explore_games_catalog/code.html?ui=20261104-direct-games">Games</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="lp-hero" aria-labelledby="hero-title"><div class="lp-animated-sky" aria-hidden="true"><span class="lp-cloud lp-cloud-one"></span><span class="lp-cloud lp-cloud-two"></span><span class="lp-sky-star lp-sky-star-one">✦</span><span class="lp-sky-star lp-sky-star-two">✦</span><span class="lp-sky-star lp-sky-star-three">✧</span><span class="lp-sky-orbit"></span></div>
+      <div class="lp-shell lp-hero-grid">
+        <div>
+          <span class="lp-kicker"><span aria-hidden="true">☆</span> Made for little learners</span>
+          <h1 class="lp-title" id="hero-title">Big Adventures.<br><span>Little Learners.</span></h1>
+          <p class="lp-lede">Turn “what’s that?” into “I did it!” Explore words, numbers, nature, and playful adventures in English and Khmer.</p>
+          <div class="lp-hero-actions"><a class="qb-button qb-button--coral" href="/explore-questions.html#question-sets">Explore Activities</a></div>
+        </div>
+        <div class="lp-hero-art lp-hero-art--illustrated lp-mascot-display"><div class="lp-generated-hero lp-owl-hero"><div class="lp-owl-stage" role="img" aria-label="A friendly Qubix owl welcoming learners."><img class="lp-owl-fallback" src="/assets/brand/qubix-owl-mark.svg" alt="" width="512" height="512" fetchpriority="high" decoding="async"><div class="lp-owl-animation" aria-hidden="true"></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-section--blue lp-featured-games" id="activities" aria-labelledby="games-title"><span id="games" class="lp-section-anchor" aria-hidden="true"></span>
+      <div class="lp-shell"><div class="lp-heading"><h2 id="games-title">Pick a game. Start an adventure.</h2><p>Explore playful challenges for curious minds. Choose a game to begin your learning adventure.</p></div>
+        <div class="lp-game-grid">
+<article class="qb-card lp-game"><img src="/assets/game-art/ship-battle-cover.webp" alt="Ship Battle" loading="lazy" width="640" height="360"><div class="lp-game-copy"><span class="qb-badge">Letters &amp; sounds</span><h3>Ship Battle</h3><p>Read, listen, and guide your ship through a word challenge.</p><a class="qb-button qb-button--blue" href="/games/ship-battle/">Play Ship Battle</a></div></article>
+<article class="qb-card lp-game"><img src="/assets/game-art/alien-spelling-cover.webp" alt="Alien Spelling game illustration" loading="lazy" width="640" height="400"><div class="lp-game-copy"><span class="qb-badge">Spelling</span><h3>Alien Spelling</h3><p>Build a word one letter at a time on a space mission.</p><a class="qb-button qb-button--mint" href="/explore-questions.html#question-sets">Explore activity</a></div></article>
+<article class="qb-card lp-game"><img src="/assets/game-art/wheel-spin-carnival-cover.webp" alt="Wheel Spin Carnival game illustration" loading="lazy" width="640" height="400"><div class="lp-game-copy"><span class="qb-badge">Classroom tool</span><h3>Wheel Spin Carnival</h3><p>Spin the wheel to pick a group member at random.</p><a class="qb-button qb-button--coral" href="/explore-questions.html#question-sets">Explore activity</a></div></article>
+<article class="qb-card lp-game"><img src="/assets/game-art/claw-machine-toy-drop-cover.webp" alt="Claw Machine Toy Drop game illustration" loading="lazy" width="640" height="400"><div class="lp-game-copy"><span class="qb-badge">Vocabulary</span><h3>Claw Machine Toy Drop</h3><p>Match sight words and collect playful toy prizes.</p><a class="qb-button qb-button--blue" href="/explore-questions.html#question-sets">Explore activity</a></div></article>
+<article class="qb-card lp-game"><img src="/assets/game-art/potion-lab-alchemy-cover.webp" alt="Potion Lab Alchemy game illustration" loading="lazy" width="640" height="400"><div class="lp-game-copy"><span class="qb-badge">Matching</span><h3>Potion Lab Alchemy</h3><p>Match ideas and mix colorful learning potions.</p><a class="qb-button qb-button--mint" href="/explore-questions.html#question-sets">Explore activity</a></div></article>
+<article class="qb-card lp-game"><img src="/assets/game-art/balloon-pop-math-sprint-cover.webp" alt="Balloon Pop Math Sprint game illustration" loading="lazy" width="640" height="400"><div class="lp-game-copy"><span class="qb-badge">Math</span><h3>Balloon Pop Math Sprint</h3><p>Solve quick sums and pop the correct number balloons.</p><a class="qb-button qb-button--coral" href="/explore-questions.html#question-sets">Explore activity</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="lp-section lp-lower-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="lp-shell"><div class="lp-heading"><h2 id="how-title">How It Works</h2><p>A simple rhythm for playful learning, from a first question to a celebrated result.</p></div>
+        <div class="lp-steps">
+          <article class="qb-card lp-step"><span class="lp-step-number">1</span><h3>Pick or Create Questions</h3><p>Choose a ready-made set or prepare questions for your class.</p></article>
+          <article class="qb-card lp-step"><span class="lp-step-number">2</span><h3>Choose a Game</h3><p>Match the learning goal with a playful Qubix activity.</p></article>
+          <article class="qb-card lp-step"><span class="lp-step-number">3</span><h3>Play &amp; Track</h3><p>Play together, retry gently and notice progress over time.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-section--yellow lp-lower-section" id="families" aria-labelledby="families-title">
+      <div class="lp-shell"><div class="lp-heading"><h2 id="families-title">Built for Everyone Who Teaches</h2><p>Flexible activities for the classroom, the child and practice at home.</p></div>
+        <div class="lp-benefit-grid">
+          <article class="qb-card lp-benefit"><span class="lp-benefit-icon" aria-hidden="true">👩‍🏫</span><h3>For Teachers</h3><p>Prepare question sets, use classroom tools and guide shared play.</p><a href="/teacher-tools/index.html">Explore teacher tools →</a></article>
+          <article class="qb-card lp-benefit"><span class="lp-benefit-icon" aria-hidden="true">🌱</span><h3>For Children</h3><p>Friendly challenges, gentle retries and small wins keep practice encouraging.</p><a href="/02._qubix_explore_games_catalog/code.html?ui=20261104-direct-games">Explore games →</a></article>
+          <article class="qb-card lp-benefit"><span class="lp-benefit-icon" aria-hidden="true">🏡</span><h3>For Home Practice</h3><p>Short English and Khmer activities fit a little learning into any day.</p><a href="/literacy.html">Explore literacy →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-lower-section" id="teacher-tools-preview" aria-labelledby="teacher-tools-title">
+      <div class="lp-shell"><div class="lp-heading"><h2 id="teacher-tools-title">Teacher Tools</h2><p>Simple classroom helpers for routines, practice and participation.</p></div>
+        <div class="lp-tool-preview">
+          <article class="qb-card lp-tool-card"><img src="/assets/teacher-tools-thumbnails/star-chart.webp" width="960" height="480" loading="lazy" alt="Star Chart preview"><strong>Star Chart</strong></article>
+          <article class="qb-card lp-tool-card"><img src="/assets/teacher-tools-thumbnails/attendance.webp" width="960" height="480" loading="lazy" alt="Attendance preview"><strong>Attendance</strong></article>
+          <article class="qb-card lp-tool-card"><img src="/assets/teacher-tools-thumbnails/noise-meter.webp" width="960" height="480" loading="lazy" alt="Classroom Noise Meter preview"><strong>Noise Meter</strong></article>
+          <article class="qb-card lp-tool-card"><img src="/assets/teacher-tools-thumbnails/classroom-timer.webp" width="960" height="480" loading="lazy" alt="Classroom Timer preview"><strong>Classroom Timer</strong></article>
+          <article class="qb-card lp-tool-card"><img src="/assets/teacher-tools-thumbnails/name-wheel.webp" width="960" height="480" loading="lazy" alt="Name Wheel preview"><strong>Name Wheel</strong></article>
+        </div>
+        <div class="lp-section-action"><a class="qb-button qb-button--mint" href="/teacher-tools/index.html">Explore All Teacher Tools</a></div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-section--blue lp-lower-section" id="play-anywhere" aria-labelledby="play-anywhere-title">
+      <div class="lp-shell"><div class="lp-heading"><h2 id="play-anywhere-title">Play Anywhere</h2><p>Bring a Qubix activity to the screen that fits your learners and your room.</p></div>
+        <div class="lp-device-showcase">
+          <figure class="lp-device"><img src="/assets/game-art/ship-battle-cover.webp" alt="Ship Battle shown on a desktop screen"><figcaption class="lp-device-label">Desktop</figcaption></figure>
+          <figure class="lp-device lp-device--tablet"><img src="/assets/game-art/alien-spelling-cover.webp" alt="Alien Spelling shown on a tablet"><figcaption class="lp-device-label">Tablet</figcaption></figure>
+          <figure class="lp-device lp-device--phone"><img src="/assets/game-art/wheel-spin-carnival-cover.webp" alt="Wheel Spin Carnival shown on a mobile phone"><figcaption class="lp-device-label">Mobile</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-lower-section" id="faq" aria-labelledby="faq-title">
+      <div class="lp-shell"><div class="lp-heading"><h2 id="faq-title">Frequently Asked Questions</h2><p>Clear answers about the current Qubix experience.</p></div>
+        <div class="lp-faq">
+          <details><summary>What is Qubix?</summary><p>Qubix is a playful English and Khmer learning experience with question sets, games and classroom tools.</p></details>
+          <details><summary>Who is Qubix for?</summary><p>Qubix supports children, families and teachers using short learning activities at school or home.</p></details>
+          <details><summary>Is Qubix free?</summary><p>Availability and account access depend on the current Qubix deployment. The site does not make an unverified free-access promise.</p></details>
+          <details><summary>What subjects are covered?</summary><p>Current activities include letters and sounds, spelling, vocabulary, reading, matching and maths practice.</p></details>
+          <details><summary>Can I create my own games?</summary><p>Teachers can create and manage question sets. Custom game authoring is not currently advertised as a separate feature.</p></details>
+          <details><summary>Do I need to install anything?</summary><p>No installation is required for the browser-based activities; an up-to-date browser is recommended.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-section--yellow" aria-label="Start learning">
+      <div class="lp-shell lp-final-cta"><div><h2>Ready to Make Learning Fun?</h2><p>Choose an activity and take the next small step together.</p></div><div class="lp-hero-actions"><a class="qb-button qb-button--coral" href="/explore-questions.html#question-sets">Start Playing</a></div></div>
+    </section>
+  </main>
+
+  <qb-site-footer></qb-site-footer>
+  <script src="/assets/qubix-design-system.js?v=footer-standard-1"></script>
+  <script>
+    const startTrigger = document.querySelector('#get-started-trigger');
+    const startMenu = document.querySelector('#get-started-menu');
+    const closeStartMenu = () => {
+      startMenu.hidden = true;
+      startTrigger.setAttribute('aria-expanded', 'false');
+    };
+    startTrigger.addEventListener('click', () => {
+      const open = startTrigger.getAttribute('aria-expanded') !== 'true';
+      startTrigger.setAttribute('aria-expanded', String(open));
+      startMenu.hidden = !open;
+      if (open) startMenu.querySelector('a')?.focus();
+    });
+    startMenu.addEventListener('click', event => {
+      if (event.target.closest('a')) closeStartMenu();
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!event.composedPath().includes(startTrigger.parentElement)) closeStartMenu();
+    });
+    startMenu.parentElement.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !startMenu.hidden) {
+        closeStartMenu();
+        startTrigger.focus();
+      }
+    });
+
+    const translations = {
+      en: {
+        title: 'Qubix — Big Adventures. Little Learners.', brandTag: 'Playful learning for curious kids', brandHome: 'Qubix home', brandLogo: 'Qubix owl mascot', heroAlt: 'A friendly Qubix owl welcoming learners.',
+        description: 'Playful English and Khmer learning adventures for children and teachers.',
+        menu: 'Main navigation', footerMenu: 'Footer navigation', openMenu: 'Open navigation',
+        activities: 'Activities', games: 'Games', myQuestions: 'My Questions', login: 'Log In', signup: 'Sign Up', join: 'Games',
+        kicker: '⭐ Made for little learners', heroFirst: 'Big Adventures.', heroSecond: 'Little Learners.',
+        heroLead: 'Explore letters, discover new words, and learn through playful activities in Khmer and English.',
+        start: 'Start Learning', explore: 'Explore Activities', heroHint: 'Explore short English and Khmer examples in the literacy section below.',
+        pathTitle: 'A little curiosity. A whole world to discover.', pathCopy: 'From first letters to big discoveries—find a subject that makes their eyes light up.',
+        categoryLetters: 'Letters & sounds', categoryNumbers: 'Numbers & puzzles', categoryStories: 'Words & stories',
+        gamesTitle: 'Learning feels like play', gamesCopy: 'Choose an activity to explore questions and start learning.',
+        gameTagLetters: 'Letters & sounds', gameTagSpelling: 'Spelling', gameTagCollection: 'Game collection',
+        shipTitle: 'Ship Battle', shipCopy: 'Read, listen, and guide your ship through a word challenge.', shipAction: 'Explore Ship Battle',
+        alienTitle: 'Alien Spelling', alienCopy: 'Build a word one letter at a time on a space mission.', alienAction: 'Explore spelling',
+        arenaTitle: 'Choose an arena', arenaCopy: 'Browse activities and pick the next learning adventure.', arenaAction: 'See the game hub',
+        literacyTag: 'English + Khmer', literacyTitle: 'Two languages. One joyful start.',
+        literacyCopy: 'Children can explore early sounds and words in English and Khmer, with familiar pictures and room to practice at their own pace.',
+        literacyHint: 'English and Khmer examples are shown together.',
+        teamTitle: 'Built for Everyone Who Teaches', teamCopy: 'Flexible activities for the classroom, the child and practice at home.',
+        children: 'For Children', childrenCopy: 'Friendly challenges, gentle retries and small wins keep practice encouraging.',
+        joinPin: 'Explore games →',
+        teachers: 'For Teachers', teachersCopy: 'Prepare question sets, use classroom tools and guide shared play.', homePractice: 'For Home Practice', homePracticeCopy: 'Short English and Khmer activities fit a little learning into any day.',
+        howTitle: 'How It Works', howCopy: 'A simple rhythm for playful learning, from a first question to a celebrated result.',
+        step1Title: 'Pick or Create Questions', step1Copy: 'Choose a ready-made set or prepare questions for your class.',
+        step2Title: 'Choose a Game', step2Copy: 'Match the learning goal with a playful Qubix activity.',
+        step3Title: 'Play & Track', step3Copy: 'Play together, retry gently and notice progress over time.',
+        finalTitle: 'Ready to Make Learning Fun?', finalCopy: 'Choose an activity and take the next small step together.', finalAction: 'Start Playing', teacherToolsTitle: 'Teacher Tools', playAnywhereTitle: 'Play Anywhere', faqTitle: 'Frequently Asked Questions',
+        footerCopy: 'Playful English and Khmer learning for children and teachers.', footerLiteracy: 'Literacy', footerSignIn: 'Sign in'
+      },
+      km: {
+        title: 'Qubix — ដំណើរផ្សងព្រេងដ៏អស្ចារ្យ សម្រាប់អ្នករៀនតូចៗ', brandTag: 'ការរៀនដ៏រីករាយសម្រាប់កុមារដែលចង់ស្វែងយល់', brandHome: 'ទំព័រដើម Qubix', brandLogo: 'រូបសត្វទីទុយរបស់ Qubix', heroAlt: 'សត្វទីទុយ Qubix ដ៏រួសរាយកំពុងស្វាគមន៍អ្នកសិក្សា។',
+        description: 'ដំណើរផ្សងព្រេងសិក្សាភាសាអង់គ្លេស និងខ្មែរដ៏រីករាយ សម្រាប់កុមារ និងគ្រូបង្រៀន។',
+        menu: 'ម៉ឺនុយមេ', footerMenu: 'ម៉ឺនុយបាតទំព័រ', openMenu: 'បើកម៉ឺនុយ',
+        activities: 'សកម្មភាព', games: 'ហ្គេម', myQuestions: 'សំណួររបស់ខ្ញុំ', login: 'ចូលគណនី', signup: 'បង្កើតគណនី', join: 'ហ្គេម',
+        kicker: '⭐ បង្កើតសម្រាប់អ្នករៀនតូចៗ', heroFirst: 'ដំណើរផ្សងព្រេងដ៏អស្ចារ្យ។', heroSecond: 'សម្រាប់អ្នករៀនតូចៗ។',
+        heroLead: 'ស្វែងយល់ពីអក្សរ រកឃើញពាក្យថ្មីៗ ហើយរៀនតាមរយៈសកម្មភាពលេងសប្បាយៗជាភាសាខ្មែរ និងអង់គ្លេស។',
+        start: 'ចាប់ផ្តើមរៀន', explore: 'ស្វែងយល់ពីសកម្មភាព', heroHint: 'ស្វែងយល់ពីឧទាហរណ៍ភាសាអង់គ្លេស និងខ្មែរខ្លីៗនៅផ្នែកអក្ខរកម្មខាងក្រោម។',
+        pathTitle: 'ជ្រើសរើសផ្លូវរៀន ហើយលេង', pathCopy: 'សកម្មភាពខ្លីៗ និងរីករាយ ជួយកុមារហាត់ជំនាញតូចៗម្តងមួយៗ។',
+        categoryLetters: 'អក្សរ និងសំឡេង', categoryNumbers: 'លេខ និងល្បែងផ្គុំរូប', categoryStories: 'ពាក្យ និងរឿងនិទាន',
+        gamesTitle: 'ការរៀនមានភាពសប្បាយដូចការលេង', gamesCopy: 'ជ្រើសរើសហ្គេមមួយ ដើម្បីមើលសកម្មភាពដែលមាន។',
+        gameTagLetters: 'អក្សរ និងសំឡេង', gameTagSpelling: 'ការប្រកបពាក្យ', gameTagCollection: 'បណ្ណាល័យហ្គេម',
+        shipTitle: 'ប្រយុទ្ធលើនាវា', shipCopy: 'អាន ស្តាប់ និងបញ្ជានាវារបស់អ្នកឆ្លងកាត់ល្បែងពាក្យ។', shipAction: 'ស្វែងយល់ពីហ្គេមនាវា',
+        alienTitle: 'ប្រកបពាក្យជាមួយមនុស្សភពក្រៅ', alienCopy: 'បង្កើតពាក្យម្តងមួយអក្សរ ក្នុងបេសកកម្មអវកាស។', alienAction: 'ស្វែងយល់ពីការប្រកបពាក្យ',
+        arenaTitle: 'ជ្រើសរើសសង្វៀន', arenaCopy: 'រកមើលសកម្មភាព ហើយជ្រើសរើសដំណើរផ្សងព្រេងសិក្សាបន្ទាប់។', arenaAction: 'មើលមជ្ឈមណ្ឌលហ្គេម',
+        literacyTag: 'អង់គ្លេស + ខ្មែរ', literacyTitle: 'ពីរភាសា ចាប់ផ្តើមដោយភាពរីករាយ។',
+        literacyCopy: 'កុមារអាចស្វែងយល់ពីសំឡេង និងពាក្យដំបូងៗជាភាសាអង់គ្លេស និងខ្មែរ តាមរយៈរូបភាពដែលស្គាល់ និងហាត់រៀនតាមល្បឿនរបស់ពួកគេ។',
+        literacyHint: 'ឧទាហរណ៍ជាភាសាអង់គ្លេស និងខ្មែរ ត្រូវបានបង្ហាញជាមួយគ្នា។', khmerExampleHelp: 'មើលអក្សរខ្មែរ ហើយភ្ជាប់វាទៅនឹងពាក្យមួយ។',
+        teamTitle: 'បង្កើតសម្រាប់អ្នកដែលបង្រៀនគ្រប់រូប', teamCopy: 'សកម្មភាពដែលអាចបត់បែនបានសម្រាប់ថ្នាក់រៀន កុមារ និងការហាត់រៀននៅផ្ទះ។',
+        children: 'សម្រាប់កុមារ', childrenCopy: 'ការប្រកួតប្រជែងដ៏រួសរាយ និងជោគជ័យតូចៗ ជួយឱ្យការហាត់រៀនកាន់តែរីករាយ។',
+        joinPin: 'ស្វែងយល់ពីហ្គេម →',
+        teachers: 'សម្រាប់គ្រូបង្រៀន', teachersCopy: 'រៀបចំសំណុំសំណួរ ប្រើឧបករណ៍ថ្នាក់រៀន និងណែនាំការលេងជាមួយគ្នា។', homePractice: 'សម្រាប់ការហាត់រៀននៅផ្ទះ', homePracticeCopy: 'សកម្មភាពខ្លីៗជាភាសាអង់គ្លេស និងខ្មែរ សមស្របសម្រាប់រៀនរាល់ថ្ងៃ។',
+        howTitle: 'របៀបដំណើរការ', howCopy: 'វិធីងាយៗសម្រាប់ការរៀនតាមរយៈការលេង ចាប់ពីសំណួរដំបូងរហូតដល់លទ្ធផល។',
+        step1Title: 'ជ្រើស ឬបង្កើតសំណួរ', step1Copy: 'ជ្រើសរើសសំណុំដែលមានរួច ឬរៀបចំសំណួរសម្រាប់ថ្នាក់របស់អ្នក។',
+        step2Title: 'ជ្រើសរើសហ្គេម', step2Copy: 'ផ្គូផ្គងគោលដៅសិក្សាជាមួយសកម្មភាព Qubix ដ៏រីករាយ។',
+        step3Title: 'លេង និងតាមដាន', step3Copy: 'លេងជាមួយគ្នា សាកល្បងម្តងទៀត និងសង្កេតការរីកចម្រើន។',
+        finalTitle: 'ត្រៀមធ្វើឱ្យការរៀនសប្បាយហើយឬនៅ?', finalCopy: 'ជ្រើសរើសសកម្មភាព ហើយចាប់ផ្តើមជំហានតូចបន្ទាប់ជាមួយគ្នា។', finalAction: 'ចាប់ផ្តើមលេង', teacherToolsTitle: 'ឧបករណ៍គ្រូបង្រៀន', playAnywhereTitle: 'លេងគ្រប់ទីកន្លែង', faqTitle: 'សំណួរដែលសួរញឹកញាប់',
+        footerCopy: 'ការរៀនភាសាអង់គ្លេស និងខ្មែរដ៏រីករាយសម្រាប់កុមារ និងគ្រូបង្រៀន។', footerLiteracy: 'អក្ខរកម្ម', footerSignIn: 'ចូលគណនី'
+      }
+    };
+    const translationsBySelector = {
+      '#main-nav a:nth-child(1)': 'activities', '#main-nav a:nth-child(2)': 'games',
+      '#get-started-trigger': 'getStarted', '#get-started-menu a:nth-child(1)': 'login', '#get-started-menu a:nth-child(2)': 'signup',
+      '.lp-actions > a[href*="direct-games"]': 'join', '.lp-actions > a[href*="explore-questions"]': 'myQuestions', '.lp-kicker': 'kicker', '.lp-lede': 'heroLead', '.lp-hero-actions a:nth-child(1)': 'explore',
+      '.lp-hero .qb-help': 'heroHint', '#activities-title': 'pathTitle',
+      '#activities .lp-heading p': 'pathCopy', '#games-title': 'gamesTitle', '#games .lp-heading p': 'gamesCopy',
+      '#literacy .qb-badge': 'literacyTag', '#literacy-title': 'literacyTitle', '#literacy .lp-literacy > div:first-child > p': 'literacyCopy',
+      '#literacy .qb-help': 'literacyHint', '#families-title': 'teamTitle', '#families .lp-heading p': 'teamCopy',
+      '#how-title': 'howTitle', '#how-it-works .lp-heading p': 'howCopy',
+      '#families .lp-benefit:nth-child(1) h3': 'teachers', '#families .lp-benefit:nth-child(1) p': 'teachersCopy',
+      '#families .lp-benefit:nth-child(2) h3': 'children', '#families .lp-benefit:nth-child(2) p': 'childrenCopy', '#families .lp-benefit:nth-child(2) a': 'joinPin',
+      '#families .lp-benefit:nth-child(3) h3': 'homePractice', '#families .lp-benefit:nth-child(3) p': 'homePracticeCopy',
+      '#teacher-tools-title': 'teacherToolsTitle', '#play-anywhere-title': 'playAnywhereTitle', '#faq-title': 'faqTitle',
+      '.lp-final-cta h2': 'finalTitle', '.lp-final-cta p': 'finalCopy', '.lp-final-cta .lp-hero-actions a:nth-child(1)': 'finalAction',
+      '.lp-final-cta .lp-hero-actions a:nth-child(2)': 'explore', '.lp-footer-inner > div > p': 'footerCopy',
+      '.lp-footer-nav a:nth-child(1)': 'activities', '.lp-footer-nav a:nth-child(2)': 'games', '.lp-footer-nav a:nth-child(3)': 'footerLiteracy',
+      '.lp-footer-nav a:nth-child(4)': 'footerSignIn'
+    };
+    const repeatedTranslations = [
+      ['.lp-category strong', ['categoryLetters', 'categoryNumbers', 'categoryStories']],
+
+      ['.lp-step h3', ['step1Title', 'step2Title', 'step3Title']],
+      ['.lp-step p', ['step1Copy', 'step2Copy', 'step3Copy']]
+    ];
+    function replaceVisibleText(node, value) {
+      if (node.id === 'get-started-trigger') {
+        const textNode = [...node.childNodes].find(child => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
+        if (textNode) textNode.textContent = ` ${value} `;
+      } else if (node.id === 'hero-title') {
+        node.childNodes[0].textContent = `${value[0]} `;
+        node.querySelector('span').textContent = value[1];
+      } else if (node.children.length) {
+        const textNode = [...node.childNodes].find(child => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
+        if (textNode) textNode.textContent = `${value} `;
+      } else node.textContent = value;
+    }
+    function applyInterfaceLanguage(language) {
+      const strings = translations[language];
+      document.documentElement.lang = language;
+      document.title = strings.title;
+      document.querySelector('meta[name="description"]').content = strings.description;
+      for (const [selector, key] of Object.entries(translationsBySelector)) {
+        const node = document.querySelector(selector);
+        if (node) replaceVisibleText(node, key === 'getStarted' ? (language === 'km' ? 'ចាប់ផ្តើម' : 'Get Started') : strings[key]);
+      }
+      for (const [selector, keys] of repeatedTranslations) {
+        document.querySelectorAll(selector).forEach((node, index) => strings[keys[index]] !== undefined && replaceVisibleText(node, strings[keys[index]]));
+      }
+      const headline = document.querySelector('#hero-title');
+      headline.childNodes[0].textContent = `${strings.heroFirst} `;
+      headline.querySelector('span').textContent = strings.heroSecond;
+      document.querySelector('.lp-footer-nav')?.setAttribute('aria-label', strings.footerMenu);
+      document.querySelectorAll('.lp-brand small').forEach(node => { node.textContent = strings.brandTag; });
+      document.querySelectorAll('.lp-brand[aria-label]').forEach(node => { node.setAttribute('aria-label', strings.brandHome); });
+      document.querySelectorAll('.lp-brand img').forEach(node => { node.alt = node.alt ? strings.brandLogo : ''; });
+      const heroMascot=document.querySelector('.lp-owl-stage');if(heroMascot)heroMascot.setAttribute('aria-label',strings.heroAlt);
+      document.querySelectorAll('.lp-game img').forEach(node => {
+        const title=node.closest('.lp-game').querySelector('h3')?.textContent || 'Learning game';
+        node.alt=title+' game illustration';
+      });
+      const khmerExample=document.querySelector('#khmer-example-help');if(khmerExample)khmerExample.textContent=strings.khmerExampleHelp;
+      document.querySelector('.lp-start-menu').setAttribute('aria-label', language === 'km' ? 'ចាប់ផ្តើម' : 'Get started');
+      document.querySelector('.lp-final-cta').closest('section').setAttribute('aria-label', strings.explore);
+      document.querySelectorAll('#language-samples [data-language]').forEach(sample => { sample.hidden = sample.dataset.language !== language; });
+    }
+    applyInterfaceLanguage('en');
+  </script>
+</body>
+</html>

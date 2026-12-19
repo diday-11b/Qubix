@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/16._qbix_unified_sign_in_sign_up/code.html",
+      "source": "/16._qubix_unified_sign_in_sign_up/code.html",
       "headers": [
         {
           "key": "Cache-Control",
@@ -40,404 +40,942 @@
   ],
   "redirects": [
     {
+      "source": "/games/rabbit-racing/assets/luckiest-guy.LICENSE.css",
+      "destination": "/assets/fonts/luckiest-guy.LICENSE.css",
+      "permanent": true
+    },
+    {
+      "source": "/games/rabbit-racing/assets/luckiest-guy.ttf",
+      "destination": "/assets/fonts/luckiest-guy.ttf",
+      "permanent": true
+    },
+    {
       "source": "/assets/qb-accessibility.js",
-      "destination": "/assets/qbix-accessibility.js",
+      "destination": "/assets/qubix-accessibility.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-account-settings.css",
-      "destination": "/assets/qbix-account-settings.css",
+      "destination": "/assets/qubix-account-settings.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-account-settings.js",
-      "destination": "/assets/qbix-account-settings.js",
+      "destination": "/assets/qubix-account-settings.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-activity-consistency.css",
-      "destination": "/assets/qbix-activity-consistency.css",
+      "destination": "/assets/qubix-activity-consistency.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-adventure-setup.css",
-      "destination": "/assets/qbix-adventure-setup.css",
+      "destination": "/assets/qubix-adventure-setup.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-adventure-setup.js",
-      "destination": "/assets/qbix-adventure-setup.js",
+      "destination": "/assets/qubix-adventure-setup.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-answer-confetti.js",
-      "destination": "/assets/qbix-answer-confetti.js",
+      "destination": "/assets/qubix-answer-confetti.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-auth-callback.css",
-      "destination": "/assets/qbix-auth-callback.css",
+      "destination": "/assets/qubix-auth-callback.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-auth-callback.js",
-      "destination": "/assets/qbix-auth-callback.js",
+      "destination": "/assets/qubix-auth-callback.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-auth-flow.js",
-      "destination": "/assets/qbix-auth-flow.js",
+      "destination": "/assets/qubix-auth-flow.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-auth-onboarding.js",
-      "destination": "/assets/qbix-auth-onboarding.js",
+      "destination": "/assets/qubix-auth-onboarding.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-auth-ui.js",
-      "destination": "/assets/qbix-auth-ui.js",
+      "destination": "/assets/qubix-auth-ui.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-child-dashboard.js",
-      "destination": "/assets/qbix-child-dashboard.js",
+      "destination": "/assets/qubix-child-dashboard.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-classroom-tools.css",
-      "destination": "/assets/qbix-classroom-tools.css",
+      "destination": "/assets/qubix-classroom-tools.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-classroom-tools.js",
-      "destination": "/assets/qbix-classroom-tools.js",
+      "destination": "/assets/qubix-classroom-tools.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-design-system.css",
-      "destination": "/assets/qbix-design-system.css",
+      "destination": "/assets/qubix-design-system.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-design-system.js",
-      "destination": "/assets/qbix-design-system.js",
+      "destination": "/assets/qubix-design-system.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-flow-layout.css",
-      "destination": "/assets/qbix-flow-layout.css",
+      "destination": "/assets/qubix-flow-layout.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-font.css",
-      "destination": "/assets/qbix-font.css",
+      "destination": "/assets/qubix-font.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-game-detail-screen.js",
-      "destination": "/assets/qbix-game-detail-screen.js",
+      "destination": "/assets/qubix-game-detail-screen.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-game-engine.js",
-      "destination": "/assets/qbix-game-engine.js",
+      "destination": "/assets/qubix-game-engine.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-game-flow.css",
-      "destination": "/assets/qbix-game-flow.css",
+      "destination": "/assets/qubix-game-flow.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-game-library.css",
-      "destination": "/assets/qbix-game-library.css",
+      "destination": "/assets/qubix-game-library.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-game-library.js",
-      "destination": "/assets/qbix-game-library.js",
+      "destination": "/assets/qubix-game-library.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-game-picker.css",
-      "destination": "/assets/qbix-game-picker.css",
+      "destination": "/assets/qubix-game-picker.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-game-thumbnails.js",
-      "destination": "/assets/qbix-game-thumbnails.js",
+      "destination": "/assets/qubix-game-thumbnails.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-homepage-refresh.css",
-      "destination": "/assets/qbix-homepage-refresh.css",
+      "destination": "/assets/qubix-homepage-refresh.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-literacy.css",
-      "destination": "/assets/qbix-literacy.css",
+      "destination": "/assets/qubix-literacy.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-literacy.js",
-      "destination": "/assets/qbix-literacy.js",
+      "destination": "/assets/qubix-literacy.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-live-host-setup.js",
-      "destination": "/assets/qbix-live-host-setup.js",
+      "destination": "/assets/qubix-live-host-setup.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-media-library.js",
-      "destination": "/assets/qbix-media-library.js",
+      "destination": "/assets/qubix-media-library.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-page-loader.js",
-      "destination": "/assets/qbix-page-loader.js",
+      "destination": "/assets/qubix-page-loader.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-page-loading-still.svg",
-      "destination": "/assets/qbix-page-loading-still.svg",
+      "destination": "/assets/qubix-page-loading-still.svg",
       "permanent": true
     },
     {
       "source": "/assets/qb-page-loading.svg",
-      "destination": "/assets/qbix-page-loading.svg",
+      "destination": "/assets/qubix-page-loading.svg",
       "permanent": true
     },
     {
       "source": "/assets/qb-progress-report.css",
-      "destination": "/assets/qbix-progress-report.css",
+      "destination": "/assets/qubix-progress-report.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-progress-report.js",
-      "destination": "/assets/qbix-progress-report.js",
+      "destination": "/assets/qubix-progress-report.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-question-flow.css",
-      "destination": "/assets/qbix-question-flow.css",
+      "destination": "/assets/qubix-question-flow.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-question-reference.css",
-      "destination": "/assets/qbix-question-reference.css",
+      "destination": "/assets/qubix-question-reference.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-question-reference.js",
-      "destination": "/assets/qbix-question-reference.js",
+      "destination": "/assets/qubix-question-reference.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-question-set-editor.js",
-      "destination": "/assets/qbix-question-set-editor.js",
+      "destination": "/assets/qubix-question-set-editor.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-question-set-manager.js",
-      "destination": "/assets/qbix-question-set-manager.js",
+      "destination": "/assets/qubix-question-set-manager.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-reading-library.css",
-      "destination": "/assets/qbix-reading-library.css",
+      "destination": "/assets/qubix-reading-library.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-reading-library.js",
-      "destination": "/assets/qbix-reading-library.js",
+      "destination": "/assets/qubix-reading-library.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-responsive.css",
-      "destination": "/assets/qbix-responsive.css",
+      "destination": "/assets/qubix-responsive.css",
       "permanent": true
     },
     {
       "source": "/assets/qb-ship-launch.js",
-      "destination": "/assets/qbix-ship-launch.js",
+      "destination": "/assets/qubix-ship-launch.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-student-entry.js",
-      "destination": "/assets/qbix-student-entry.js",
+      "destination": "/assets/qubix-student-entry.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-supabase.js",
-      "destination": "/assets/qbix-supabase.js",
+      "destination": "/assets/qubix-supabase.js",
       "permanent": true
     },
     {
       "source": "/assets/qb-visibility-fixes.css",
-      "destination": "/assets/qbix-visibility-fixes.css",
+      "destination": "/assets/qubix-visibility-fixes.css",
       "permanent": true
     },
     {
       "source": "/assets/brand/qb-lion-mark.svg",
-      "destination": "/assets/brand/qbix-lion-mark.svg",
+      "destination": "/assets/brand/qubix-owl-mark.svg",
       "permanent": true
     },
     {
       "source": "/public/assets/branding/lion-logo.png",
-      "destination": "/public/assets/branding/qbix-logo.png",
+      "destination": "/public/assets/branding/qubix-logo.png",
+      "permanent": true
+    },
+    {
+      "source": "/01._qbix_public_homepage/:path*",
+      "destination": "/01._qubix_public_homepage/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/02._qbix_explore_games_catalog/:path*",
+      "destination": "/02._qubix_explore_games_catalog/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/03._qbix_game_details_ship_battle/:path*",
+      "destination": "/03._qubix_game_details_ship_battle/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/04._qbix_teacher_dashboard/:path*",
+      "destination": "/04._qubix_teacher_dashboard/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/05._qbix_question_sets_manager/:path*",
+      "destination": "/05._qubix_question_sets_manager/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/06._qbix_create_edit_question_set/:path*",
+      "destination": "/06._qubix_create_edit_question_set/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/08._qbix_play_game_setup_live_host_lobby/:path*",
+      "destination": "/08._qubix_play_game_setup_live_host_lobby/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/09._qbix_results_progress_analytics/:path*",
+      "destination": "/09._qubix_results_progress_analytics/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/10._qbix_student_welcome_pin_entry/:path*",
+      "destination": "/10._qubix_student_welcome_pin_entry/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/11._qbix_student_game_selection_arena/:path*",
+      "destination": "/11._qubix_student_game_selection_arena/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/12b._qbix_student_learning_moment_gentle_clue_retry/:path*",
+      "destination": "/12b._qubix_student_learning_moment_gentle_clue_retry/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/14._qbix_parent_dashboard_weekly_digest/:path*",
+      "destination": "/14._qubix_parent_dashboard_weekly_digest/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/15._qbix_child_progress_learning_analytics/:path*",
+      "destination": "/15._qubix_child_progress_learning_analytics/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/16._qbix_unified_sign_in_sign_up/:path*",
+      "destination": "/16._qubix_unified_sign_in_sign_up/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/17._qbix_classroom_student_roster_manager/:path*",
+      "destination": "/17._qubix_classroom_student_roster_manager/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/18._qbix_user_profile_system_preferences/:path*",
+      "destination": "/18._qubix_user_profile_system_preferences/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/19._qbix_student_gameplay_alien_spelling_shuttle/:path*",
+      "destination": "/19._qubix_student_gameplay_alien_spelling_shuttle/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/20._qbix_teacher_classroom_utility_suite/:path*",
+      "destination": "/20._qubix_teacher_classroom_utility_suite/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/21._qbix_plans_pricing_district_licensing/:path*",
+      "destination": "/21._qubix_plans_pricing_district_licensing/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/22._qbix_learning_kits_student_avatar_locker_quest_badge_showcase/:path*",
+      "destination": "/22._qubix_learning_kits_student_avatar_locker_quest_badge_showcase/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/assets/brand/qbix-lion-mark.svg",
+      "destination": "/assets/brand/qubix-owl-mark.svg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-accessibility.js",
+      "destination": "/assets/qubix-accessibility.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-account-settings.css",
+      "destination": "/assets/qubix-account-settings.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-account-settings.js",
+      "destination": "/assets/qubix-account-settings.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-activity-consistency.css",
+      "destination": "/assets/qubix-activity-consistency.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-adventure-setup.css",
+      "destination": "/assets/qubix-adventure-setup.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-adventure-setup.js",
+      "destination": "/assets/qubix-adventure-setup.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-answer-confetti.js",
+      "destination": "/assets/qubix-answer-confetti.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-auth-callback.css",
+      "destination": "/assets/qubix-auth-callback.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-auth-callback.js",
+      "destination": "/assets/qubix-auth-callback.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-auth-flow.js",
+      "destination": "/assets/qubix-auth-flow.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-auth-onboarding.js",
+      "destination": "/assets/qubix-auth-onboarding.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-auth-ui.js",
+      "destination": "/assets/qubix-auth-ui.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-bot-engine.js",
+      "destination": "/assets/qubix-bot-engine.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-child-dashboard.js",
+      "destination": "/assets/qubix-child-dashboard.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-classroom-tools.css",
+      "destination": "/assets/qubix-classroom-tools.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-classroom-tools.js",
+      "destination": "/assets/qubix-classroom-tools.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-design-system.css",
+      "destination": "/assets/qubix-design-system.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-design-system.js",
+      "destination": "/assets/qubix-design-system.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-flow-layout.css",
+      "destination": "/assets/qubix-flow-layout.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-font.css",
+      "destination": "/assets/qubix-font.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-game-detail-screen.js",
+      "destination": "/assets/qubix-game-detail-screen.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-game-engine.js",
+      "destination": "/assets/qubix-game-engine.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-game-flow.css",
+      "destination": "/assets/qubix-game-flow.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-game-library.css",
+      "destination": "/assets/qubix-game-library.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-game-library.js",
+      "destination": "/assets/qubix-game-library.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-game-picker.css",
+      "destination": "/assets/qubix-game-picker.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-game-thumbnails.js",
+      "destination": "/assets/qubix-game-thumbnails.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-homepage-refresh.css",
+      "destination": "/assets/qubix-homepage-refresh.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-literacy.css",
+      "destination": "/assets/qubix-literacy.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-literacy.js",
+      "destination": "/assets/qubix-literacy.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-live-host-setup.js",
+      "destination": "/assets/qubix-live-host-setup.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-media-library.js",
+      "destination": "/assets/qubix-media-library.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-page-loader.js",
+      "destination": "/assets/qubix-page-loader.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-page-loading-still.svg",
+      "destination": "/assets/qubix-page-loading-still.svg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-page-loading.svg",
+      "destination": "/assets/qubix-page-loading.svg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-practice-results.js",
+      "destination": "/assets/qubix-practice-results.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-progress-report.css",
+      "destination": "/assets/qubix-progress-report.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-progress-report.js",
+      "destination": "/assets/qubix-progress-report.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-question-flow.css",
+      "destination": "/assets/qubix-question-flow.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-question-reference.css",
+      "destination": "/assets/qubix-question-reference.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-question-reference.js",
+      "destination": "/assets/qubix-question-reference.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-question-set-editor.js",
+      "destination": "/assets/qubix-question-set-editor.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-question-set-manager.js",
+      "destination": "/assets/qubix-question-set-manager.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-reading-library.css",
+      "destination": "/assets/qubix-reading-library.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-reading-library.js",
+      "destination": "/assets/qubix-reading-library.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-responsive.css",
+      "destination": "/assets/qubix-responsive.css",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-ship-launch.js",
+      "destination": "/assets/qubix-ship-launch.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-student-entry.js",
+      "destination": "/assets/qubix-student-entry.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-supabase.js",
+      "destination": "/assets/qubix-supabase.js",
+      "permanent": true
+    },
+    {
+      "source": "/assets/qbix-visibility-fixes.css",
+      "destination": "/assets/qubix-visibility-fixes.css",
+      "permanent": true
+    },
+    {
+      "source": "/public/assets/branding/qbix-logo.png",
+      "destination": "/public/assets/branding/qubix-logo.png",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_gameplay_action_cannon_blast_splash_impact/:path*",
+      "destination": "/qubix_gameplay_action_cannon_blast_splash_impact/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_gameplay_action_victory_treasure_chest_reward/:path*",
+      "destination": "/qubix_gameplay_action_victory_treasure_chest_reward/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_interactive_learning_kits_logo/:path*",
+      "destination": "/qubix_interactive_learning_kits_logo/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_interactive_learning_platform/:path*",
+      "destination": "/qubix_interactive_learning_platform/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_learning_kits_lion_mascot_logo/:path*",
+      "destination": "/qubix_learning_kits_lion_mascot_logo/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_live_classroom_game_host_arena/code.html",
+      "destination": "/08._qubix_play_game_setup_live_host_lobby/code.html",
+      "permanent": true
+    },
+    {
+      "source": "/qubix_live_classroom_game_host_arena/code.html",
+      "destination": "/08._qubix_play_game_setup_live_host_lobby/code.html",
+      "permanent": true
+    },
+    {
+      "source": "/qb_live_classroom_game_host_arena/code.html",
+      "destination": "/08._qubix_play_game_setup_live_host_lobby/code.html",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_mascot_logo/:path*",
+      "destination": "/qubix_mascot_logo/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_master_interactive_demo_prototype_showcase/:path*",
+      "destination": "/qubix_master_interactive_demo_prototype_showcase/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_project_presentation_client_showcase/:path*",
+      "destination": "/qubix_project_presentation_client_showcase/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_responsive_multi_device_learning_platform_1/:path*",
+      "destination": "/qubix_responsive_multi_device_learning_platform_1/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_responsive_multi_device_learning_platform_2/:path*",
+      "destination": "/qubix_responsive_multi_device_learning_platform_2/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_student_game_hub_rewards_arena/:path*",
+      "destination": "/qubix_student_game_hub_rewards_arena/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_student_gameplay_ship_battle_arena/:path*",
+      "destination": "/qubix_student_gameplay_ship_battle_arena/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_teacher_studio_question_editor/:path*",
+      "destination": "/qubix_teacher_studio_question_editor/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/qbix_teacher_studio_question_engine/:path*",
+      "destination": "/qubix_teacher_studio_question_engine/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/assets/brand/qubix-lion-mark.svg",
+      "destination": "/assets/brand/qubix-owl-mark.svg",
+      "permanent": true
+    },
+    {
+      "source": "/04._qubix_teacher_dashboard/screen.png",
+      "destination": "/01._qubix_public_homepage/screen.png",
+      "permanent": true
+    },
+    {
+      "source": "/10._qubix_student_welcome_pin_entry/screen.png",
+      "destination": "/01._qubix_public_homepage/screen.png",
+      "permanent": true
+    },
+    {
+      "source": "/11._qubix_student_game_selection_arena/screen.png",
+      "destination": "/01._qubix_public_homepage/screen.png",
+      "permanent": true
+    },
+    {
+      "source": "/12b._qubix_student_learning_moment_gentle_clue_retry/screen.png",
+      "destination": "/01._qubix_public_homepage/screen.png",
+      "permanent": true
+    },
+    {
+      "source": "/src/games/shared/content/images/boat.svg",
+      "destination": "/assets/game-art/alien-word-boat.svg",
+      "permanent": true
+    },
+    {
+      "source": "/src/games/shared/content/images/cat.svg",
+      "destination": "/assets/game-art/alien-word-cat.svg",
+      "permanent": true
+    },
+    {
+      "source": "/src/games/shared/content/images/dog.svg",
+      "destination": "/assets/game-art/alien-word-dog.svg",
+      "permanent": true
+    },
+    {
+      "source": "/src/games/shared/content/images/fish.svg",
+      "destination": "/assets/game-art/alien-word-fish.svg",
+      "permanent": true
+    },
+    {
+      "source": "/src/games/shared/content/images/sun.svg",
+      "destination": "/assets/game-art/alien-word-sun.svg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/game-art/homepage-lion-statue-v1.png",
+      "destination": "/public/assets/illustrations/lion-mascot.png",
+      "permanent": true
+    },
+    {
+      "source": "/public/assets/illustrations/home-background.svg",
+      "destination": "/assets/game-art/homepage-world-background.svg",
+      "permanent": true
+    },
+    {
+      "source": "/src/games/ship-battle/assets/hero.svg",
+      "destination": "/assets/game-art/ocean-adventure-hero.svg",
+      "permanent": true
+    },
+    {
+      "source": "/src/games/ship-battle/assets/captain-ship.svg",
+      "destination": "/assets/game-art/ocean-captain-ship.svg",
+      "permanent": true
+    },
+    {
+      "source": "/src/games/ship-battle/assets/environment.svg",
+      "destination": "/assets/game-art/ocean-game-environment.svg",
+      "permanent": true
+    },
+    {
+      "source": "/public/assets/loading/page-loader-still.svg",
+      "destination": "/assets/qubix-page-loading-still.svg",
+      "permanent": true
+    },
+    {
+      "source": "/public/assets/loading/page-loader.svg",
+      "destination": "/assets/qubix-page-loading.svg",
+      "permanent": true
+    },
+    {
+      "source": "/qubix_learning_kits_lion_mascot_logo/screen.png",
+      "destination": "/public/assets/branding/qubix-logo.png",
+      "permanent": true
+    },
+    {
+      "source": "/src/components/page-loader.js",
+      "destination": "/assets/qubix-page-loader.js",
       "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/01._qb_public_homepage/:path*",
-      "destination": "/01._qbix_public_homepage/:path*"
+      "destination": "/01._qubix_public_homepage/:path*"
     },
     {
       "source": "/02._qb_explore_games_catalog/:path*",
-      "destination": "/02._qbix_explore_games_catalog/:path*"
+      "destination": "/02._qubix_explore_games_catalog/:path*"
     },
     {
       "source": "/03._qb_game_details_ship_battle/:path*",
-      "destination": "/03._qbix_game_details_ship_battle/:path*"
+      "destination": "/03._qubix_game_details_ship_battle/:path*"
     },
     {
       "source": "/04._qb_teacher_dashboard/:path*",
-      "destination": "/04._qbix_teacher_dashboard/:path*"
+      "destination": "/04._qubix_teacher_dashboard/:path*"
     },
     {
       "source": "/05._qb_question_sets_manager/:path*",
-      "destination": "/05._qbix_question_sets_manager/:path*"
+      "destination": "/05._qubix_question_sets_manager/:path*"
     },
     {
       "source": "/06._qb_create_edit_question_set/:path*",
-      "destination": "/06._qbix_create_edit_question_set/:path*"
-    },
-    {
-      "source": "/07._qb_game_library_arena_selection/:path*",
-      "destination": "/07._qbix_game_library_arena_selection/:path*"
+      "destination": "/06._qubix_create_edit_question_set/:path*"
     },
     {
       "source": "/08._qb_play_game_setup_live_host_lobby/:path*",
-      "destination": "/08._qbix_play_game_setup_live_host_lobby/:path*"
+      "destination": "/08._qubix_play_game_setup_live_host_lobby/:path*"
     },
     {
       "source": "/09._qb_results_progress_analytics/:path*",
-      "destination": "/09._qbix_results_progress_analytics/:path*"
+      "destination": "/09._qubix_results_progress_analytics/:path*"
     },
     {
       "source": "/10._qb_student_welcome_pin_entry/:path*",
-      "destination": "/10._qbix_student_welcome_pin_entry/:path*"
+      "destination": "/10._qubix_student_welcome_pin_entry/:path*"
     },
     {
       "source": "/11._qb_student_game_selection_arena/:path*",
-      "destination": "/11._qbix_student_game_selection_arena/:path*"
+      "destination": "/11._qubix_student_game_selection_arena/:path*"
     },
     {
       "source": "/12b._qb_student_learning_moment_gentle_clue_retry/:path*",
-      "destination": "/12b._qbix_student_learning_moment_gentle_clue_retry/:path*"
+      "destination": "/12b._qubix_student_learning_moment_gentle_clue_retry/:path*"
     },
     {
       "source": "/14._qb_parent_dashboard_weekly_digest/:path*",
-      "destination": "/14._qbix_parent_dashboard_weekly_digest/:path*"
+      "destination": "/14._qubix_parent_dashboard_weekly_digest/:path*"
     },
     {
       "source": "/15._qb_child_progress_learning_analytics/:path*",
-      "destination": "/15._qbix_child_progress_learning_analytics/:path*"
+      "destination": "/15._qubix_child_progress_learning_analytics/:path*"
     },
     {
       "source": "/16._qb_unified_sign_in_sign_up/:path*",
-      "destination": "/16._qbix_unified_sign_in_sign_up/:path*"
+      "destination": "/16._qubix_unified_sign_in_sign_up/:path*"
     },
     {
       "source": "/17._qb_classroom_student_roster_manager/:path*",
-      "destination": "/17._qbix_classroom_student_roster_manager/:path*"
+      "destination": "/17._qubix_classroom_student_roster_manager/:path*"
     },
     {
       "source": "/18._qb_user_profile_system_preferences/:path*",
-      "destination": "/18._qbix_user_profile_system_preferences/:path*"
+      "destination": "/18._qubix_user_profile_system_preferences/:path*"
     },
     {
       "source": "/19._qb_student_gameplay_alien_spelling_shuttle/:path*",
-      "destination": "/19._qbix_student_gameplay_alien_spelling_shuttle/:path*"
+      "destination": "/19._qubix_student_gameplay_alien_spelling_shuttle/:path*"
     },
     {
       "source": "/20._qb_teacher_classroom_utility_suite/:path*",
-      "destination": "/20._qbix_teacher_classroom_utility_suite/:path*"
+      "destination": "/20._qubix_teacher_classroom_utility_suite/:path*"
     },
     {
       "source": "/21._qb_plans_pricing_district_licensing/:path*",
-      "destination": "/21._qbix_plans_pricing_district_licensing/:path*"
+      "destination": "/21._qubix_plans_pricing_district_licensing/:path*"
     },
     {
       "source": "/22._qb_learning_kits_student_avatar_locker_quest_badge_showcase/:path*",
-      "destination": "/22._qbix_learning_kits_student_avatar_locker_quest_badge_showcase/:path*"
+      "destination": "/22._qubix_learning_kits_student_avatar_locker_quest_badge_showcase/:path*"
     },
     {
       "source": "/qb_gameplay_action_cannon_blast_splash_impact/:path*",
-      "destination": "/qbix_gameplay_action_cannon_blast_splash_impact/:path*"
+      "destination": "/qubix_gameplay_action_cannon_blast_splash_impact/:path*"
     },
     {
       "source": "/qb_gameplay_action_victory_treasure_chest_reward/:path*",
-      "destination": "/qbix_gameplay_action_victory_treasure_chest_reward/:path*"
+      "destination": "/qubix_gameplay_action_victory_treasure_chest_reward/:path*"
     },
     {
       "source": "/qb_interactive_learning_kits_logo/:path*",
-      "destination": "/qbix_interactive_learning_kits_logo/:path*"
+      "destination": "/qubix_interactive_learning_kits_logo/:path*"
     },
     {
       "source": "/qb_interactive_learning_platform/:path*",
-      "destination": "/qbix_interactive_learning_platform/:path*"
-    },
-    {
-      "source": "/qb_kids/:path*",
-      "destination": "/qbix_kids/:path*"
+      "destination": "/qubix_interactive_learning_platform/:path*"
     },
     {
       "source": "/qb_learning_kits_lion_mascot_logo/:path*",
-      "destination": "/qbix_learning_kits_lion_mascot_logo/:path*"
-    },
-    {
-      "source": "/qb_live_classroom_game_host_arena/:path*",
-      "destination": "/qbix_live_classroom_game_host_arena/:path*"
+      "destination": "/qubix_learning_kits_lion_mascot_logo/:path*"
     },
     {
       "source": "/qb_mascot_logo/:path*",
-      "destination": "/qbix_mascot_logo/:path*"
+      "destination": "/qubix_mascot_logo/:path*"
     },
     {
       "source": "/qb_master_interactive_demo_prototype_showcase/:path*",
-      "destination": "/qbix_master_interactive_demo_prototype_showcase/:path*"
+      "destination": "/qubix_master_interactive_demo_prototype_showcase/:path*"
     },
     {
       "source": "/qb_project_presentation_client_showcase/:path*",
-      "destination": "/qbix_project_presentation_client_showcase/:path*"
+      "destination": "/qubix_project_presentation_client_showcase/:path*"
     },
     {
       "source": "/qb_responsive_multi_device_learning_platform_1/:path*",
-      "destination": "/qbix_responsive_multi_device_learning_platform_1/:path*"
+      "destination": "/qubix_responsive_multi_device_learning_platform_1/:path*"
     },
     {
       "source": "/qb_responsive_multi_device_learning_platform_2/:path*",
-      "destination": "/qbix_responsive_multi_device_learning_platform_2/:path*"
+      "destination": "/qubix_responsive_multi_device_learning_platform_2/:path*"
     },
     {
       "source": "/qb_student_gameplay_ship_battle_arena/:path*",
-      "destination": "/qbix_student_gameplay_ship_battle_arena/:path*"
+      "destination": "/qubix_student_gameplay_ship_battle_arena/:path*"
     },
     {
       "source": "/qb_student_game_hub_rewards_arena/:path*",
-      "destination": "/qbix_student_game_hub_rewards_arena/:path*"
+      "destination": "/qubix_student_game_hub_rewards_arena/:path*"
     },
     {
       "source": "/qb_teacher_studio_question_editor/:path*",
-      "destination": "/qbix_teacher_studio_question_editor/:path*"
+      "destination": "/qubix_teacher_studio_question_editor/:path*"
     },
     {
       "source": "/qb_teacher_studio_question_engine/:path*",
-      "destination": "/qbix_teacher_studio_question_engine/:path*"
+      "destination": "/qubix_teacher_studio_question_engine/:path*"
     }
   ]
 }

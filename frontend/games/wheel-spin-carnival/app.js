@@ -3,14 +3,14 @@ import { randomIndex, eligibleMembers, targetRotation } from './core.js';
 const get = (id) => document.getElementById(id);
 const key = 'qb.wheel-spin-carnival.v1';
 const palette = [
-  '#4735a9',
-  '#a12762',
-  '#216471',
-  '#1e639f',
-  '#943e1e',
-  '#247048',
-  '#7c3a91',
-  '#8a4d0f'
+  '#6c58d9',
+  '#e8759d',
+  '#46b7ad',
+  '#4e9ed8',
+  '#e99a4e',
+  '#62b879',
+  '#a178d4',
+  '#e1b94f'
 ];
 const limit = 300;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -30,6 +30,11 @@ let spinPaused = false,
   spinFrame = null,
   frameId = null,
   spinGeneration = 0;
+
+function setSpinning(active) {
+  spinning = active;
+  document.querySelector('.wheel-app').dataset.roundActive = String(active);
+}
 const pauseButton = action('Pause', () => {
   if (!spinning) return;
   spinPaused = !spinPaused;
@@ -44,16 +49,17 @@ const pauseButton = action('Pause', () => {
     frameId = requestAnimationFrame(spinFrame);
   }
 });
-const restartButton = action('Restart spin', () => {
+const restartButton = action('Restart spin', resetSpin);
+function resetSpin() {
   spinGeneration++;
   cancelAnimationFrame(frameId);
   spinFrame = null;
   spinPaused = false;
-  spinning = false;
+  setSpinning(false);
   rotation = 0;
   render();
   toast('Spin reset. No member was selected.');
-});
+}
 pauseButton.hidden = restartButton.hidden = true;
 get('spin').after(pauseButton, restartButton);
 
@@ -150,7 +156,7 @@ function draw(members, angle) {
     ctx.save();
     ctx.rotate(start + step / 2);
     const fontSize = Math.max(8, Math.min(31, 1200 / segments.length));
-    ctx.font = '700 ' + fontSize + 'px system-ui';
+    ctx.font = QBTypography.canvasFont(fontSize, canvas);
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
@@ -306,7 +312,7 @@ function prepareAudio() {
 
 function finish(selected, end) {
   rotation = end % 360;
-  spinning = false;
+  setSpinning(false);
   pauseButton.hidden = restartButton.hidden = true;
   spinFrame = null;
   winner = selected;
@@ -339,7 +345,7 @@ function spin() {
   const index = randomIndex(group.length);
   const startAngle = rotation;
   const endAngle = targetRotation(startAngle, index, group.length);
-  spinning = true;
+  setSpinning(true);
   spinPaused = false;
   spinDelay = 0;
   const generation = ++spinGeneration;
@@ -444,5 +450,10 @@ window.addEventListener('pagehide', () => {
   spinGeneration++;
   cancelAnimationFrame(frameId);
 });
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted && spinning) resetSpin();
+});
 syncSound();
 render();
+
+void QBTypography.ready(canvas).then(() => { if (!spinning) draw(eligible(), rotation); }, () => {});
