@@ -108,7 +108,7 @@ See [deployment instructions](DEPLOYMENT.md) and [backend setup](backend/supabas
 
 ## Game matches
 
-Open /games/ for all seven activities. Alien Spelling Shuttle, Ship Battle, Rabbit Racing, Claw Machine Toy Drop, Potion Lab Alchemy, and Balloon Pop Math Sprint use the shared bot engine in frontend/assets/qubix-bot-engine.js. Wheel Spin Carnival is a local name picker with no competitors.
+The source retains seven games: Alien Spelling Shuttle, Ship Battle, Rabbit Racing, Claw Machine Toy Drop, Potion Lab Alchemy, Balloon Pop Math Sprint, and Wheel Spin Carnival. Five are enabled for the current release: Alien Spelling Shuttle, Ship Battle, Rabbit Racing, Balloon Pop Math Sprint, and Wheel Spin Carnival. Claw Machine Toy Drop and Potion Lab Alchemy remain marked Coming Soon; their source and assets are preserved for future release approval. The enabled competitive games use the shared bot engine in frontend/assets/qubix-bot-engine.js; Wheel Spin Carnival is a local name picker with no competitors.
 
 Guests can finish matches without signing in. Signed-in players save private bot-practice summaries through the existing Supabase client. These summaries live in practice_game_results and do not award verified classroom progress or rewards. A failed account save keeps the local result and offers a retry. Online Player vs Player remains unavailable.
 

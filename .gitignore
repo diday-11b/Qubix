@@ -15,5 +15,12 @@ __pycache__/
 Thumbs.db
 .codex/
 .agents/
+# Local QA screenshots, DOM captures, browser traces, and debug output
+.qa-artifacts/
+# Supabase CLI local state (generated; never release artifacts)
+supabase/.temp/
+supabase/.branches/
+# Local PostgreSQL backups; preserve locally, never include in Git
+backend/supabase/backups/
 backend/supabase/.temp/
 backend/supabase/.branches/
