@@ -11,6 +11,7 @@
     "check": "node scripts/check.mjs",
     "test": "node scripts/check.mjs",
     "preview": "node scripts/preview.mjs",
+    "test:e2e": "playwright test --config=playwright.config.cjs",
     "verify:build": "node scripts/verify-build.mjs",
     "check:fonts": "node scripts/check-typography.mjs"
   },
